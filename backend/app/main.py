@@ -1,5 +1,6 @@
 """Composición de la aplicación: núcleo + integraciones + módulos de dominio."""
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from enum import Enum
@@ -13,10 +14,22 @@ from app.core.config import Settings, get_settings
 from app.core.db import create_engine
 from app.core.errors import register_error_handlers
 from app.core.logging import CorrelationIdMiddleware, configure_logging, get_logger
-from app.core.modules import discover_modules, select_modules
+from app.core.modules import PeriodicTask, discover_modules, select_modules
 
 VERSION = "0.1.0"
 MODULES_PACKAGE = "app.modules"
+
+
+async def _run_periodically(app: FastAPI, task: PeriodicTask) -> None:
+    logger = get_logger("app.tasks")
+    while True:
+        try:
+            await task.run(app)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.exception("tarea_periodica_fallida", extra={"task": task.name})
+        await asyncio.sleep(task.interval_seconds(app))
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -36,7 +49,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "modules": [m.name for m in modules],
             },
         )
+        tasks = []
+        if settings.periodic_tasks_enabled:
+            tasks = [
+                asyncio.create_task(_run_periodically(app, t), name=t.name)
+                for m in modules
+                for t in m.periodic_tasks
+            ]
         yield
+        for t in tasks:
+            t.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
         await app.state.engine.dispose()
 
     app = FastAPI(
