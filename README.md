@@ -18,6 +18,9 @@ docker compose up --build
 | API (Swagger) | http://localhost:8000/docs |
 | Estado de la plataforma | http://localhost:8000/api/v1/health |
 
+En local, el login es simulado (`AUTH_MODE=mock`): `/login` muestra un usuario de prueba por rol
+(administrador, ingeniero de datos, analista, directivo, auditor y uno sin rol).
+
 ## Estructura
 
 | Carpeta | Contenido |
@@ -40,6 +43,7 @@ uv run ruff check . && uv run mypy app && uv run lint-imports
 cd frontend && npm install
 npm run dev
 npm run lint && npm run typecheck && npm test
+npm run e2e                                      # con el stack levantado (docker compose up)
 ```
 
 Reglas de trabajo, convenciones y definición de terminado: [`CLAUDE.md`](CLAUDE.md).

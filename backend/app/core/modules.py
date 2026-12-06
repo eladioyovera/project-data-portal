@@ -14,9 +14,17 @@ from fastapi import APIRouter
 
 @dataclass(frozen=True)
 class ModuleDefinition:
+    """Definición de un módulo.
+
+    `router` exige autenticación (seguro por defecto, RNF-02); cada endpoint añade
+    `require_role(...)` para la autorización fina. `public_router` es opcional y solo
+    para endpoints que deben responder sin sesión (p. ej. /health).
+    """
+
     name: str
     title: str
-    router: APIRouter
+    router: APIRouter | None = None
+    public_router: APIRouter | None = None
     description: str = ""
     tags: list[str] = field(default_factory=list)
 

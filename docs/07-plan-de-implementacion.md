@@ -52,6 +52,8 @@ La convocatoria cierra el 14-dic-2026 y exige un producto funcional. H1 ejecuta 
 
 **Terminado cuando:** un usuario por cada rol ve únicamente sus módulos y los tests de acceso denegado pasan.
 
+**Implementado** (rama `feat/fase-1-autenticacion`): OIDC con `openid-client` y sesión cifrada (ADR-0015); verificación de tokens en el backend; `require_role` y módulos protegidos por defecto; `GET /me`; menú por rol con esqueletos de los módulos de las fases 2 a 6; pruebas e2e con Playwright en CI (login por rol, acceso denegado, cierre de sesión, cookie alterada). El evento de auditoría `auth.login` se registra en la fase 2, cuando exista el módulo `auditoria` (S-15).
+
 ## Fase 2 — Pipelines
 **Tareas**
 1. Implementar `PipelineClient` real (ADF y Databricks Jobs) y su Mock.

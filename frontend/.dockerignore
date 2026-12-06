@@ -3,3 +3,6 @@ node_modules
 .env*
 npm-debug.log*
 coverage
+e2e
+test-results
+playwright-report

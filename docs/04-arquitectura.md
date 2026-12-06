@@ -43,7 +43,7 @@ Líneas continuas: flujo de datos. Líneas punteadas: control ejercido por el po
 
 ### 2.1 Frontend (Next.js)
 - App Router, TypeScript, renderizado híbrido (servidor para páginas, cliente para componentes interactivos).
-- Autenticación con Auth.js (NextAuth) usando el proveedor Microsoft Entra ID, o MSAL. Con `AUTH_MODE=mock` se muestra un selector de usuario de prueba por rol (solo en local y test).
+- Autenticación OIDC (Authorization Code + PKCE) con `openid-client` y sesión en cookie cifrada con `iron-session` ([ADR-0015](adr/0015-oidc-con-openid-client-y-sesion-cifrada.md)). Con `AUTH_MODE=mock` se muestra un selector de usuario de prueba por rol (solo en local y test).
 - **Solo consume el backend propio.** Nunca llama a ADF, Databricks ni Power BI. Las llamadas se hacen desde el servidor de Next.js, no desde el navegador ([ADR-0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md)).
 - Next.js 16 con `cacheComponents` (Partial Prerendering): los datos por petición van dentro de `<Suspense>`.
 - Páginas: Inicio, Pipelines, Calidad, Catálogo, Tableros, Auditoría, Administración.
@@ -128,6 +128,15 @@ sequenceDiagram
     B-->>F: Datos autorizados
 ```
 
+Detalle de la implementación (ADR-0015):
+1. Sin cookie de sesión, `proxy.ts` redirige a `/login?returnTo=…` (comprobación optimista).
+2. `GET /auth/login` construye la URL de autorización con PKCE, `state` y `nonce` (guardados en una cookie cifrada de 10 minutos) y redirige a Entra ID.
+3. `GET /auth/callback` valida `state`, `nonce` y PKCE, canjea el código por el token de acceso de la API y lo guarda en la cookie de sesión cifrada (`httpOnly`, `sameSite=lax`).
+4. El servidor de Next.js llama a `GET /api/v1/me` con el token para obtener usuario y roles, y arma el menú. Si el backend responde 401, `GET /auth/expirada` limpia la sesión y reinicia el login; si responde 403, se muestra `/sin-acceso`.
+5. `POST /auth/logout` borra la sesión y cierra la sesión de Entra ID (end session).
+
+Con `AUTH_MODE=mock`, los pasos 2 y 3 se reemplazan por el selector de usuarios de prueba de `/login`; el resto del flujo es idéntico.
+
 ### 3.2 Lanzar un pipeline bajo demanda
 ```mermaid
 sequenceDiagram
@@ -190,3 +199,4 @@ Las decisiones se registran como ADR en [`docs/adr/`](adr/README.md) (proceso en
 | [0012](adr/0012-fastapi-como-backend.md) | FastAPI como framework del backend |
 | [0013](adr/0013-monorepo.md) | Monorepo con frontend, backend, dbt e infraestructura |
 | [0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md) | El frontend consume el backend desde el servidor de Next.js (BFF) |
+| [0015](adr/0015-oidc-con-openid-client-y-sesion-cifrada.md) | OIDC con `openid-client` y sesión en cookie cifrada (sin Auth.js) |

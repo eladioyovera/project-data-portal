@@ -84,6 +84,7 @@ uv run ruff format . && uv run ruff check . && uv run mypy app && uv run lint-im
 # Frontend (Next.js 16: leer node_modules/next/dist/docs/ antes de usar APIs nuevas)
 cd frontend && npm install && npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
+npx playwright install chromium && npm run e2e      # e2e contra el stack de docker compose
 
 # dbt (local, DuckDB con datos sintéticos)
 cd dbt && dbt deps && dbt build --target local
