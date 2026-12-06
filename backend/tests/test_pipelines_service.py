@@ -1,4 +1,4 @@
-"""Servicio de pipelines: caché, degradación controlada y auditoría fail-closed."""
+"""Servicio de pipelines contra el adaptador Mock: caché, degradación y auditoría fail-closed."""
 
 from datetime import UTC, datetime, timedelta
 
