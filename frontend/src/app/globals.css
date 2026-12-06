@@ -287,3 +287,55 @@ h2 {
   color: var(--color-muted);
   font-size: 0.85rem;
 }
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.small {
+  font-size: 0.85rem;
+}
+.tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  background: #ddf4ff;
+  color: #0550ae;
+}
+.error-cell {
+  color: var(--color-error);
+  max-width: 28rem;
+  overflow-wrap: anywhere;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.facts dt {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+}
+.card--error {
+  border-color: var(--color-error);
+}
+.notice--ok {
+  background: #dafbe1;
+  border-color: #4ac26b;
+}
+.pager {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

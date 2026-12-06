@@ -14,11 +14,15 @@ export async function LoginPanel({ searchParams }: Props) {
   const returnTo = safeReturnTo(first(params.returnTo));
   const { authMode } = await getServerEnv();
 
-  const notice = first(params.error)
-    ? "No se pudo completar el inicio de sesión. Inténtelo de nuevo."
-    : first(params.expirada)
-      ? "Su sesión expiró. Vuelva a iniciar sesión."
-      : null;
+  const error = first(params.error);
+  const notice =
+    error === "auditoria"
+      ? "No se pudo registrar el inicio de sesión en la auditoría. Inténtelo más tarde."
+      : error
+        ? "No se pudo completar el inicio de sesión. Inténtelo de nuevo."
+        : first(params.expirada)
+          ? "Su sesión expiró. Vuelva a iniciar sesión."
+          : null;
 
   return (
     <>

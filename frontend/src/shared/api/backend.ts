@@ -21,6 +21,8 @@ type ErrorBody = { error?: { code?: string; message?: string; correlation_id?: s
 export type BackendRequestInit = RequestInit & {
   /** Adjunta el token de la sesión (por defecto true). Sin sesión válida lanza 401. */
   auth?: boolean;
+  /** Token explícito (p. ej. recién obtenido en el login, antes de que exista la cookie). */
+  token?: string;
 };
 
 /**
@@ -28,15 +30,20 @@ export type BackendRequestInit = RequestInit & {
  * El backend vuelve a validar el token en cada petición (RF-03).
  */
 export async function backendFetch<T>(path: string, init: BackendRequestInit = {}): Promise<T> {
-  const { auth = true, ...requestInit } = init;
+  const { auth = true, token, ...requestInit } = init;
   const { backendUrl } = await getServerEnv();
   const headers = new Headers(requestInit.headers);
   headers.set("Accept", "application/json");
-  if (auth) {
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  } else if (auth) {
     const session = await getSession();
     if (!session)
       throw new BackendError(401, "UNAUTHORIZED", "Sesión inexistente o expirada", null);
     headers.set("Authorization", `Bearer ${session.accessToken}`);
+  }
+  if (requestInit.body !== undefined && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
   }
 
   let response: Response;
@@ -58,5 +65,6 @@ export async function backendFetch<T>(path: string, init: BackendRequestInit = {
       body.error?.correlation_id ?? response.headers.get("X-Correlation-ID"),
     );
   }
+  if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
 }

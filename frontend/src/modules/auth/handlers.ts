@@ -7,6 +7,8 @@ import { endSessionUrl, finishLogin, startLogin } from "@/shared/auth/oidc";
 import { clearSession, saveSession } from "@/shared/auth/session";
 import { safeReturnTo } from "@/shared/auth/return-to";
 
+import { registerLogin } from "./api";
+
 /** Redirección a una ruta interna usando la URL pública del portal (APP_BASE_URL). */
 function to(path: string, status = 307): NextResponse {
   return NextResponse.redirect(new URL(path, getRequestEnv().appBaseUrl), status);
@@ -27,6 +29,11 @@ export async function callbackHandler(request: NextRequest): Promise<NextRespons
   await connection(); // siempre por petición: nunca se prerenderiza
   try {
     const result = await finishLogin(request.nextUrl);
+    try {
+      await registerLogin(result.accessToken); // fail-closed (ADR-0017)
+    } catch {
+      return to("/login?error=auditoria");
+    }
     await saveSession(result.accessToken, result.expiresIn);
     return to(result.returnTo);
   } catch {

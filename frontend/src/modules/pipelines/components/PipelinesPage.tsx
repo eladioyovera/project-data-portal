@@ -1,14 +1,19 @@
-import { Placeholder } from "@/shared/ui/Placeholder";
+import { Suspense } from "react";
+
+import { AutoRefresh } from "@/shared/ui/AutoRefresh";
 
 import { pipelinesModule } from "../module";
+import { StatusTable } from "./StatusTable";
 
 export function PipelinesPage() {
   return (
-    <Placeholder
-      title={pipelinesModule.title}
-      description={pipelinesModule.description}
-      phase="fase 2"
-      requirements="RF-04 a RF-07"
-    />
+    <>
+      <h1>{pipelinesModule.title}</h1>
+      <p className="lead">{pipelinesModule.description}</p>
+      <Suspense fallback={<p aria-busy="true">Consultando el estado de los pipelines…</p>}>
+        <StatusTable />
+      </Suspense>
+      <AutoRefresh seconds={30} />
+    </>
   );
 }

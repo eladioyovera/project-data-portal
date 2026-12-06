@@ -1,14 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** RF-01, RF-02, RF-03: login simulado, menú por rol y acceso denegado. */
+import { loginAs } from "./helpers";
 
-async function loginAs(page: Page, user: string, returnTo?: string) {
-  await page.goto(returnTo ?? "/");
-  await expect(page).toHaveURL(/\/login/);
-  await page.getByTestId(`login-${user}`).click();
-  // La Server Action fija la cookie y redirige: esperar a salir de /login.
-  await expect(page).not.toHaveURL(/\/login/);
-}
+/** RF-01, RF-02, RF-03: login simulado, menú por rol y acceso denegado. */
 
 async function navItems(page: Page): Promise<string[]> {
   const nav = page.getByTestId("module-nav");
