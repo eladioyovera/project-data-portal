@@ -29,6 +29,7 @@ Se obtienen del claim `roles` del token (App Roles de Entra ID) con esta corresp
 | Método | Ruta | Roles | RF | Descripción |
 |---|---|---|---|---|
 | GET | `/me` | Todos | RF-01, RF-02 | Usuario actual y sus roles: `{"oid", "name", "email", "roles": ["admin", …]}`. Módulo `auth` |
+| POST | `/auth/session` | Todos con al menos un rol | RF-22 | Registra `auth.login`; el frontend lo llama tras el login antes de crear la sesión. 204; 503 `AUDIT_UNAVAILABLE` si no se puede auditar, y entonces no se concede el acceso (ADR-0017, S-18) |
 | GET | `/auth/mock-users` | Público, solo `AUTH_MODE=mock` (404 en otro caso) | RF-01 | Usuarios de prueba para el login simulado: `[{"id", "name", "roles"}]` (ADR-0015) |
 | GET | `/health` | Público | RNF-26 | Estado del servicio y de cada dependencia (`database`, `pipelines`, `warehouse`, `catalog`, `dashboards`): `ok` o `degraded` (RNF-16). Módulo `salud` |
 
@@ -56,7 +57,13 @@ Ejemplo de respuesta de `GET /api/v1/health`:
 | GET | `/pipelines/{id}` | admin, data_engineer | RF-04 | Detalle y último estado |
 | GET | `/pipelines/{id}/runs` | admin, data_engineer | RF-05 | Historial de ejecuciones |
 | GET | `/pipelines/{id}/runs/{run_id}` | admin, data_engineer | RF-07 | Estado y errores de una ejecución |
-| POST | `/pipelines/{id}/run` | admin, data_engineer | RF-06 | Lanza una ejecución (202) |
+| POST | `/pipelines/{id}/run` | admin, data_engineer | RF-06 | Lanza una ejecución (202, cuerpo `RunItem`). Cuerpo opcional `{"parameters": {...}}`: hasta 20 claves `^[A-Za-z_][A-Za-z0-9_]{0,63}$` con valores escalares. Registra `pipeline.run` **antes** de lanzar; si no puede, 503 `AUDIT_UNAVAILABLE` y no se lanza (ADR-0017) |
+
+Notas (módulo `pipelines`):
+- `GET /pipelines` lee `pipeline_status_cache`, que una tarea periódica actualiza cada `PIPELINE_STATUS_REFRESH_SECONDS` (30 s; RNF-12, RNF-13). Si la caché está vacía se calcula y guarda; si PostgreSQL no responde se calcula en vivo desde la plataforma (RNF-16). `stale: true` indica que la captura tiene más de dos ciclos.
+- Semáforo (S-19): `error` si la última ejecución terminada falló; `warning` si fue cancelada o el último éxito supera `PIPELINE_STALE_HOURS`; `ok` en otro caso; `unknown` sin ejecuciones terminadas. `running` marca una ejecución en curso sin cambiar el color.
+- `GET /pipelines/{id}/runs` está paginado (`page`, `page_size`), más reciente primero, sobre las últimas 100 ejecuciones.
+- `RunItem`: `{"run_id", "pipeline_id", "status": "queued|in_progress|succeeded|failed|cancelled", "started_at", "ended_at", "duration_seconds", "rows_loaded", "error": {"activity", "message"} | null}`.
 
 Ejemplo de respuesta de `GET /pipelines`:
 ```json
@@ -64,12 +71,15 @@ Ejemplo de respuesta de `GET /pipelines`:
   "items": [
     {
       "id": "pl_sgp_usuarios",
+      "name": "SGP - Usuarios y hogares",
       "source": "SGP",
       "status": "ok",
+      "running": false,
       "last_success": "2026-12-05T14:30:00Z",
       "rows_loaded": 18432,
       "last_error": null,
-      "captured_at": "2026-12-06T16:00:00Z"
+      "captured_at": "2026-12-06T16:00:00Z",
+      "stale": false
     }
   ],
   "total": 1, "page": 1, "page_size": 50
@@ -104,12 +114,14 @@ Ejemplo de respuesta de `GET /pipelines`:
 ### 3.6 Auditoría y administración
 | Método | Ruta | Roles | RF | Descripción |
 |---|---|---|---|---|
-| GET | `/audit/events` | auditor, admin | RF-23 | Eventos con filtros (usuario, acción, fechas) |
+| GET | `/audit/events` | auditor, admin | RF-23 | Eventos paginados, más reciente primero. Filtros `user_oid`, `action`, `desde`, `hasta` (ISO 8601). No existen PUT, PATCH ni DELETE (RF-22) |
 | GET | `/admin/connections` | admin | RF-24 | Conexiones configuradas (sin secretos) |
 | PUT | `/admin/connections/{id}` | admin | RF-24 | Actualiza una conexión |
 | POST | `/ingest/upload` | admin, data_engineer | RF-25 | Carga un Excel y dispara su pipeline |
 
 ## 4. Eventos de auditoría
+Los registra `AuditLogger.registrar(...)`, la API pública del módulo `auditoria` (ADR-0017). El evento se escribe **antes** de la acción (fail-closed: 503 `AUDIT_UNAVAILABLE` si no se puede), lleva el `correlation_id` de la petición y es inmutable en PostgreSQL (trigger que rechaza UPDATE y DELETE de eventos con menos de 12 meses; RNF-09).
+
 | `action` | Se registra cuando |
 |---|---|
 | `auth.login` | El usuario inicia sesión |
@@ -163,6 +175,11 @@ POWERBI_WORKSPACE_ID=
 
 # Base propia
 DATABASE_URL=postgresql+asyncpg://portal:portal@localhost:5442/portal
+
+# Pipelines (módulo pipelines)
+PIPELINE_STATUS_REFRESH_SECONDS=30         # caché del semáforo (RNF-13, máximo 60)
+PIPELINE_STALE_HOURS=26                    # horas sin éxito para pasar a ámbar (S-19)
+PERIODIC_TASKS_ENABLED=true                # tareas periódicas de los módulos
 
 # Frontend (servidor de Next.js, ADR-0014, ADR-0015)
 BACKEND_URL=http://localhost:8000
