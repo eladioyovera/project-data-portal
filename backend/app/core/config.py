@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     enabled_modules: str = ""
     cors_origins: str = "http://localhost:3000"
 
-    database_url: str = "postgresql+asyncpg://portal:portal@localhost:5432/portal"
+    database_url: str = "postgresql+asyncpg://portal:portal@localhost:5442/portal"
     local_duckdb_path: str = ""
 
     # Entra ID (ADR-0007)
