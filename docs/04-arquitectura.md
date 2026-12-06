@@ -128,6 +128,15 @@ sequenceDiagram
     B-->>F: Datos autorizados
 ```
 
+Detalle de la implementación (ADR-0015):
+1. Sin cookie de sesión, `proxy.ts` redirige a `/login?returnTo=…` (comprobación optimista).
+2. `GET /auth/login` construye la URL de autorización con PKCE, `state` y `nonce` (guardados en una cookie cifrada de 10 minutos) y redirige a Entra ID.
+3. `GET /auth/callback` valida `state`, `nonce` y PKCE, canjea el código por el token de acceso de la API y lo guarda en la cookie de sesión cifrada (`httpOnly`, `sameSite=lax`).
+4. El servidor de Next.js llama a `GET /api/v1/me` con el token para obtener usuario y roles, y arma el menú. Si el backend responde 401, `GET /auth/expirada` limpia la sesión y reinicia el login; si responde 403, se muestra `/sin-acceso`.
+5. `POST /auth/logout` borra la sesión y cierra la sesión de Entra ID (end session).
+
+Con `AUTH_MODE=mock`, los pasos 2 y 3 se reemplazan por el selector de usuarios de prueba de `/login`; el resto del flujo es idéntico.
+
 ### 3.2 Lanzar un pipeline bajo demanda
 ```mermaid
 sequenceDiagram

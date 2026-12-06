@@ -11,7 +11,14 @@ Base: `/api/v1`. Autenticación: `Authorization: Bearer <token de Entra ID>`. Re
 - Fechas en ISO 8601 (UTC).
 - Códigos: 200, 201, 202 (acción asíncrona aceptada), 400, 401, 403, 404, 409, 429, 502 (plataforma externa no disponible).
 
-## 2. Roles
+## 2. Autenticación y roles
+- Todos los endpoints exigen `Authorization: Bearer <token>` salvo los marcados como **Público**. Los módulos son seguros por defecto: sus routers exigen autenticación y cada endpoint añade `require_role(...)` (ADR-0015).
+- Sin token, con un esquema distinto de `Bearer` o con token inválido o expirado: **401** con cabecera `WWW-Authenticate: Bearer`.
+- Token válido pero sin ningún rol del portal: **403**. Rol insuficiente para el endpoint: **403** (`"Rol insuficiente"`).
+- `AUTH_MODE=entra`: se valida la firma RS256 contra las claves públicas (JWKS) del tenant, `aud` (`ENTRA_AUDIENCE` o `ENTRA_CLIENT_ID`), `iss` (v1 o v2 del tenant), `exp`, `nbf` y la presencia de `oid`.
+- `AUTH_MODE=mock` (solo local y test): se aceptan tokens `mock.<id>` de los usuarios de prueba de `/auth/mock-users`.
+
+### Roles
 `admin`, `data_engineer`, `analyst`, `viewer`, `auditor`.
 
 Se obtienen del claim `roles` del token (App Roles de Entra ID) con esta correspondencia: `portal.admin` → `admin`, `portal.data_engineer` → `data_engineer`, `portal.analyst` → `analyst`, `portal.viewer` → `viewer`, `portal.auditor` → `auditor`. Un usuario sin ninguno de estos roles recibe 403. El data steward usa el rol `data_engineer`.
@@ -21,7 +28,8 @@ Se obtienen del claim `roles` del token (App Roles de Entra ID) con esta corresp
 ### 3.1 Sesión y salud
 | Método | Ruta | Roles | RF | Descripción |
 |---|---|---|---|---|
-| GET | `/me` | Todos | RF-01, RF-02 | Usuario actual y sus roles |
+| GET | `/me` | Todos | RF-01, RF-02 | Usuario actual y sus roles: `{"oid", "name", "email", "roles": ["admin", …]}`. Módulo `auth` |
+| GET | `/auth/mock-users` | Público, solo `AUTH_MODE=mock` (404 en otro caso) | RF-01 | Usuarios de prueba para el login simulado: `[{"id", "name", "roles"}]` (ADR-0015) |
 | GET | `/health` | Público | RNF-26 | Estado del servicio y de cada dependencia (`database`, `pipelines`, `warehouse`, `catalog`, `dashboards`): `ok` o `degraded` (RNF-16). Módulo `salud` |
 
 Además, fuera de `/api/v1`: `GET /health` (liveness para Docker y orquestadores, responde `{"status":"ok"}`), `GET /docs` (Swagger UI) y `GET /openapi.json` (RNF-22).
@@ -156,9 +164,14 @@ POWERBI_WORKSPACE_ID=
 # Base propia
 DATABASE_URL=postgresql+asyncpg://portal:portal@localhost:5442/portal
 
-# Frontend (servidor de Next.js, ADR-0014)
+# Frontend (servidor de Next.js, ADR-0014, ADR-0015)
 BACKEND_URL=http://localhost:8000
 CORS_ORIGINS=http://localhost:3000
+APP_BASE_URL=http://localhost:3000         # URL pública (redirecciones OIDC)
+SESSION_SECRET=                            # >= 32 caracteres; Key Vault fuera de local
+ENTRA_FRONTEND_CLIENT_ID=                  # cliente confidencial que inicia sesión
+ENTRA_FRONTEND_CLIENT_SECRET=
+ENTRA_API_SCOPE=                           # p. ej. api://portal-datos/access_as_user
 ```
 
 ## 6. Pruebas de contrato
