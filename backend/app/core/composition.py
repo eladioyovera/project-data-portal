@@ -5,7 +5,12 @@
 (`app.core.deps`) y solo conocen los puertos.
 """
 
-from app.core.config import IntegrationsMode, Settings
+from app.core.auth.verifiers import (
+    EntraTokenVerifier,
+    MockTokenVerifier,
+    TokenVerifier,
+)
+from app.core.config import AuthMode, IntegrationsMode, Settings
 from app.core.integrations import Integrations
 
 
@@ -34,3 +39,10 @@ def build_integrations(settings: Settings) -> Integrations:
         catalog=UnityCatalogClient(settings),
         dashboards=PowerBIDashboardClient(settings),
     )
+
+
+def build_token_verifier(settings: Settings) -> TokenVerifier:
+    """AUTH_MODE=mock solo llega aquí con ENVIRONMENT=local|test (lo valida Settings)."""
+    if settings.auth_mode is AuthMode.MOCK:
+        return MockTokenVerifier()
+    return EntraTokenVerifier(settings)

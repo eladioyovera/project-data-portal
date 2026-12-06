@@ -4,10 +4,11 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from enum import Enum
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.composition import build_integrations
+from app.core.auth import get_current_principal
+from app.core.composition import build_integrations, build_token_verifier
 from app.core.config import Settings, get_settings
 from app.core.db import create_engine
 from app.core.errors import register_error_handlers
@@ -48,6 +49,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.integrations = build_integrations(settings)
+    app.state.token_verifier = build_token_verifier(settings)
     app.state.engine = create_engine(settings.database_url)
     app.state.modules = modules
 
@@ -69,7 +71,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     for module in modules:
         tags: list[str | Enum] = [*module.tags] or [module.title]
-        app.include_router(module.router, prefix=settings.api_prefix, tags=tags)
+        if module.public_router is not None:
+            app.include_router(module.public_router, prefix=settings.api_prefix, tags=tags)
+        if module.router is not None:
+            app.include_router(
+                module.router,
+                prefix=settings.api_prefix,
+                tags=tags,
+                dependencies=[Depends(get_current_principal)],
+            )
 
     return app
 

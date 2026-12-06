@@ -2,6 +2,8 @@
 {"error": {"code": ..., "message": ..., "correlation_id": ...}}
 """
 
+from typing import ClassVar
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -15,6 +17,7 @@ logger = get_logger(__name__)
 class AppError(Exception):
     status_code = 500
     code = "INTERNAL_ERROR"
+    headers: ClassVar[dict[str, str] | None] = None
 
     def __init__(self, message: str, *, code: str | None = None) -> None:
         super().__init__(message)
@@ -36,6 +39,7 @@ class ForbiddenError(AppError):
 class UnauthorizedError(AppError):
     status_code = 401
     code = "UNAUTHORIZED"
+    headers: ClassVar[dict[str, str] | None] = {"WWW-Authenticate": "Bearer"}
 
 
 class ConflictError(AppError):
@@ -68,7 +72,11 @@ def error_body(code: str, message: str) -> dict[str, dict[str, str | None]]:
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:
-        return JSONResponse(status_code=exc.status_code, content=error_body(exc.code, exc.message))
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=error_body(exc.code, exc.message),
+            headers=exc.headers,
+        )
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:

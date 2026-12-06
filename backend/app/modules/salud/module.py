@@ -5,5 +5,5 @@ definition = ModuleDefinition(
     name="salud",
     title="Salud",
     description="Estado del servicio y de sus dependencias",
-    router=router,
+    public_router=router,
 )
