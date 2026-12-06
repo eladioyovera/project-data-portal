@@ -1,0 +1,143 @@
+# 05 — Modelo de datos
+
+Arquitectura de medallón sobre ADLS Gen2 con Delta Lake, gobernada por Unity Catalog. Las transformaciones se implementan con dbt.
+
+> **Aviso:** las entidades y campos son una propuesta inicial basada en el pliego. Deben validarse con FONCODES contra el esquema real del SGP y los instrumentos de línea base y salida. Registrar las diferencias en `docs/SUPUESTOS.md`.
+
+## 1. Catálogos y esquemas en Unity Catalog
+```
+foncodes_dev / foncodes_prod            (catálogo por entorno)
+├── bronze                              (datos crudos, tal como llegan)
+│   ├── sgp_*                           (tablas extraídas del SGP)
+│   ├── excel_*                         (archivos Excel cargados)
+│   └── correo_*                        (adjuntos procesados)
+├── silver                              (depurados y estandarizados)
+│   ├── dim_*  /  fact_*
+│   └── quality_*                       (resultados de calidad)
+└── gold                                (indicadores listos para consumo)
+    └── ind_*  /  mart_*
+```
+
+### 1.1 Entorno local (DuckDB)
+En local (target dbt `local`) se usa un archivo DuckDB con los mismos esquemas `bronze`, `silver` y `gold` y los mismos nombres de tabla. Bronze se llena con **datos sintéticos** (seeds de dbt o un generador en `dbt/scripts/`), nunca con datos reales. Las macros de dbt específicas de un motor se escriben con `adapter.dispatch` para que el proyecto compile en DuckDB y en Databricks.
+
+## 2. Capa bronze
+- Copia fiel de la fuente, sin transformar.
+- Columnas técnicas obligatorias en toda tabla bronze:
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `_ingest_id` | string | Identificador de la ejecución de ingesta |
+| `_ingest_ts` | timestamp | Momento de la ingesta |
+| `_source_system` | string | `sgp`, `excel`, `drive`, `correo` |
+| `_source_file` | string | Archivo o tabla de origen |
+| `_row_hash` | string | Hash de la fila para detectar cambios |
+
+## 3. Capa silver (entidades principales)
+
+### 3.1 Dimensiones
+| Tabla | Descripción | Clave | Campos clave (propuesta) |
+|---|---|---|---|
+| `dim_persona` | Usuarios y hogares (datos personales) | `persona_sk` | documento_hash, ubigeo, rol, fecha_registro |
+| `dim_agente` | Agentes de campo | `agente_sk` | nombre, tipo, ubigeo, estado |
+| `dim_nucleo_ejecutor` | Núcleos ejecutores | `nucleo_sk` | nombre, ubigeo, fecha_constitucion |
+| `dim_proyecto` | Proyectos productivos | `proyecto_sk` | nombre, linea, tipo, monto, estado |
+| `dim_emprendimiento` | Emprendimientos | `emprendimiento_sk` | linea, tipo, nivel_avance, proyecto_sk |
+| `dim_portafolio` | Portafolios (desde 2022) | `portafolio_sk` | anio, nombre, fecha_inicio, fecha_fin |
+| `dim_ubigeo` | Región, provincia, distrito | `ubigeo` | departamento, provincia, distrito |
+| `dim_tiempo` | Calendario | `fecha` | anio, mes, trimestre |
+
+### 3.2 Hechos
+| Tabla | Descripción | Granularidad |
+|---|---|---|
+| `fact_linea_base` | Variables medidas al inicio | Una fila por emprendimiento, portafolio y variable |
+| `fact_linea_salida` | Variables medidas al cierre | Una fila por emprendimiento, portafolio y variable |
+| `fact_avance_emprendimiento` | Historial de nivel de avance | Una fila por emprendimiento y fecha |
+| `fact_desembolso` | Transferencias y rendiciones | Una fila por desembolso |
+
+### 3.3 Reglas de depuración (dbt)
+- **Estandarización:** mayúsculas/minúsculas, tildes, espacios, formatos de fecha y de documento.
+- **Deduplicación:** clave natural (documento o código) y, si falta, coincidencia aproximada (nombre y ubigeo y fecha de nacimiento) con puntaje de similitud.
+- **Resolución de entidades:** tabla puente `bridge_entidad_fuente` que vincula cada registro de cada fuente con su entidad única.
+- **Seudonimización:** el documento de identidad se almacena como hash; el dato original solo en bronze con acceso restringido.
+- **Armonización de variables:** diccionario `ref_variable_armonizada` que mapea variables de línea base y salida entre portafolios.
+
+### 3.4 Tablas de calidad
+| Tabla | Descripción |
+|---|---|
+| `quality_test_results` | Resultado por test de dbt, modelo y ejecución |
+| `quality_metrics` | Duplicados, nulos, rangos y completitud por tabla y ejecución |
+| `quality_duplicate_candidates` | Pares candidatos con puntaje y estado (`pendiente`, `confirmado`, `descartado`) |
+
+## 4. Capa gold (indicadores)
+
+| Tabla | Descripción | Alimenta |
+|---|---|---|
+| `mart_emprendimientos_clasificacion` | Conteo y evolución por línea, tipo, nivel de avance, región y periodo | RF-18 |
+| `mart_resultados_portafolio` | Línea base vs. salida por variable y portafolio | RF-19 |
+| `ind_operativos` | Avance de ejecución, desembolsos, plazos y rendición | RF-20 |
+| `ind_resultado` | Cambios medidos entre línea base y salida | RF-20 |
+| `ref_indicador_definicion` | Nombre, fórmula, fuente, periodicidad y responsable de cada indicador | RF-20 |
+
+## 5. Pruebas de dbt obligatorias
+- `unique` y `not_null` en todas las claves.
+- `relationships` entre hechos y dimensiones.
+- `accepted_values` en campos categóricos (línea, tipo, nivel de avance).
+- Pruebas personalizadas: porcentaje de duplicados, rangos válidos y fechas coherentes.
+- Severidad `warn` para calidad blanda y `error` para integridad.
+
+## 6. Base propia del portal (PostgreSQL)
+Solo guarda datos del portal, no datos analíticos.
+
+```sql
+-- Auditoría (RF-22, RF-23)
+CREATE TABLE audit_event (
+    id            BIGSERIAL PRIMARY KEY,
+    occurred_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    user_oid      TEXT NOT NULL,          -- id de objeto en Entra ID
+    user_email    TEXT,
+    action        TEXT NOT NULL,          -- login, pipeline.run, data.view, report.export
+    resource_type TEXT,
+    resource_id   TEXT,
+    details       JSONB,
+    correlation_id TEXT
+);
+CREATE INDEX ON audit_event (occurred_at DESC);
+CREATE INDEX ON audit_event (user_oid, occurred_at DESC);
+
+-- Caché de estado de pipelines (RNF-12, RNF-13, RNF-16)
+CREATE TABLE pipeline_status_cache (
+    pipeline_id   TEXT PRIMARY KEY,
+    source_name   TEXT NOT NULL,
+    status        TEXT NOT NULL,          -- ok, warning, error, unknown
+    last_success  TIMESTAMPTZ,
+    rows_loaded   BIGINT,
+    last_error    TEXT,
+    captured_at   TIMESTAMPTZ NOT NULL
+);
+
+-- Conexiones configurables (RF-24); sin secretos
+CREATE TABLE connection_config (
+    id            SERIAL PRIMARY KEY,
+    platform      TEXT NOT NULL,          -- adf, databricks, unity_catalog, powerbi
+    display_name  TEXT NOT NULL,
+    base_url      TEXT NOT NULL,
+    secret_ref    TEXT NOT NULL,          -- nombre del secreto en Key Vault
+    enabled       BOOLEAN NOT NULL DEFAULT true
+);
+
+-- Tableros disponibles (RF-17)
+CREATE TABLE dashboard_registry (
+    id            SERIAL PRIMARY KEY,
+    title         TEXT NOT NULL,
+    platform      TEXT NOT NULL,          -- powerbi, databricks
+    external_id   TEXT NOT NULL,
+    allowed_roles TEXT[] NOT NULL
+);
+```
+
+## 7. Convenciones
+- Nombres de tablas y columnas en `snake_case`, en español, sin tildes.
+- Prefijos: `dim_`, `fact_`, `bridge_`, `ref_`, `mart_`, `ind_`, `quality_`.
+- Toda tabla silver y gold lleva descripción y propietario en Unity Catalog.
+- Columnas con datos personales etiquetadas como `sensible = true`.

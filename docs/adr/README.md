@@ -1,0 +1,20 @@
+# Registro de decisiones de arquitectura (ADR)
+
+Proceso definido en [ADR-0000](0000-registrar-decisiones-con-adr.md). Para una decisión nueva: copiar [`plantilla.md`](plantilla.md) con el siguiente número libre, escribirla **antes** de implementar y añadirla a este índice.
+
+| ADR | Título | Estado | Fecha |
+|---|---|---|---|
+| [ADR-0000](0000-registrar-decisiones-con-adr.md) | Registrar las decisiones de arquitectura con ADR | Aceptado | 2026-12-06 |
+| [ADR-0001](0001-portal-como-capa-de-control-delgada.md) | Portal como capa de control delgada | Aceptado | 2026-12-06 |
+| [ADR-0002](0002-frontend-solo-habla-con-backend.md) | El frontend solo habla con el backend propio | Aceptado | 2026-12-06 |
+| [ADR-0003](0003-integraciones-con-puertos-y-adaptadores.md) | Integraciones detrás de puertos con adaptadores Mock y Real | Aceptado | 2026-12-06 |
+| [ADR-0004](0004-unity-catalog-gobierno-adls-almacenamiento.md) | Unity Catalog como gobierno y ADLS Gen2 como almacenamiento | Aceptado | 2026-12-06 |
+| [ADR-0005](0005-postgresql-solo-para-datos-del-portal.md) | PostgreSQL propio solo para datos del portal | Aceptado | 2026-12-06 |
+| [ADR-0006](0006-plan-b-liviano.md) | Plan B liviano documentado | Aceptado | 2026-12-06 |
+| [ADR-0007](0007-roles-por-app-roles-de-entra-id.md) | Roles por App Roles de Entra ID (claim `roles`) | Aceptado | 2026-12-06 |
+| [ADR-0008](0008-auth-mode-separado-de-integrations-mode.md) | `AUTH_MODE` separado de `INTEGRATIONS_MODE` | Aceptado | 2026-12-06 |
+| [ADR-0009](0009-dbt-sobre-duckdb-en-local.md) | dbt sobre DuckDB en local (target `local`) | Aceptado | 2026-12-06 |
+| [ADR-0010](0010-vista-de-demostracion-de-tableros-en-mock.md) | Vista de demostración de tableros en modo mock | Aceptado | 2026-12-06 |
+| [ADR-0011](0011-monolito-modular-por-dominio.md) | Monolito modular organizado por dominio | Aceptado | 2026-12-06 |
+| [ADR-0012](0012-fastapi-como-backend.md) | FastAPI como framework del backend | Aceptado | 2026-12-06 |
+| [ADR-0013](0013-monorepo.md) | Monorepo con frontend, backend, dbt e infraestructura | Aceptado | 2026-12-06 |

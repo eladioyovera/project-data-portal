@@ -1,0 +1,40 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# dbt / DuckDB
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+*.duckdb
+*.duckdb.wal
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+
+# Material de la convocatoria (no se versiona)
+req-original/
