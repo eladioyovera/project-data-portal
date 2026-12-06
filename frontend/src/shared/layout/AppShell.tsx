@@ -1,10 +1,15 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type NavItem = { id: string; title: string; href: string };
-
-/** Estructura del portal: cabecera, menú lateral y contenido. */
-export function AppShell({ nav, children }: { nav: readonly NavItem[]; children: ReactNode }) {
+/** Estructura del portal: cabecera, menú lateral y contenido. Recibe el menú y el usuario como slots. */
+export function AppShell({
+  nav,
+  user,
+  children,
+}: {
+  nav: ReactNode;
+  user: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div className="shell">
       <a className="skip-link" href="#contenido">
@@ -13,15 +18,10 @@ export function AppShell({ nav, children }: { nav: readonly NavItem[]; children:
       <header className="shell__header">
         <span className="shell__brand">Portal Maestro de Datos</span>
         <span className="shell__subtitle">FONCODES</span>
+        <div className="shell__user">{user}</div>
       </header>
       <nav className="shell__nav" aria-label="Módulos del portal">
-        <ul>
-          {nav.map((item) => (
-            <li key={item.id}>
-              <Link href={item.href}>{item.title}</Link>
-            </li>
-          ))}
-        </ul>
+        {nav}
       </nav>
       <main id="contenido" className="shell__main">
         {children}

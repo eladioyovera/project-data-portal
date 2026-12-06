@@ -15,5 +15,5 @@ export type Health = {
 };
 
 export function getHealth(): Promise<Health> {
-  return backendFetch<Health>("/health");
+  return backendFetch<Health>("/health", { auth: false });
 }

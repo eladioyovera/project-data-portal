@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getServerEnv } from "../config/server-env";
+import { getSession } from "../auth/session";
 
 /** Error con el formato uniforme del backend (doc 06 §1). */
 export class BackendError extends Error {
@@ -17,18 +18,33 @@ export class BackendError extends Error {
 
 type ErrorBody = { error?: { code?: string; message?: string; correlation_id?: string | null } };
 
+export type BackendRequestInit = RequestInit & {
+  /** Adjunta el token de la sesión (por defecto true). Sin sesión válida lanza 401. */
+  auth?: boolean;
+};
+
 /**
- * Llama al backend propio desde el servidor de Next.js. El frontend nunca habla
- * con ADF, Databricks ni Power BI (ADR-0002). La sesión se añadirá en la fase 1.
+ * Llama al backend propio desde el servidor de Next.js (ADR-0002, ADR-0014).
+ * El backend vuelve a validar el token en cada petición (RF-03).
  */
-export async function backendFetch<T>(path: string, init?: RequestInit): Promise<T> {
+export async function backendFetch<T>(path: string, init: BackendRequestInit = {}): Promise<T> {
+  const { auth = true, ...requestInit } = init;
   const { backendUrl } = await getServerEnv();
+  const headers = new Headers(requestInit.headers);
+  headers.set("Accept", "application/json");
+  if (auth) {
+    const session = await getSession();
+    if (!session)
+      throw new BackendError(401, "UNAUTHORIZED", "Sesión inexistente o expirada", null);
+    headers.set("Authorization", `Bearer ${session.accessToken}`);
+  }
+
   let response: Response;
   try {
     response = await fetch(`${backendUrl}/api/v1${path}`, {
-      ...init,
-      headers: { Accept: "application/json", ...init?.headers },
-      signal: init?.signal ?? AbortSignal.timeout(5000),
+      ...requestInit,
+      headers,
+      signal: requestInit.signal ?? AbortSignal.timeout(5000),
     });
   } catch {
     throw new BackendError(503, "BACKEND_UNAVAILABLE", "No se pudo contactar al backend", null);
