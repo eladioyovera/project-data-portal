@@ -7,9 +7,19 @@ Agregar un módulo nuevo no requiere tocar el núcleo ni otros módulos.
 
 import importlib
 import pkgutil
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
-from fastapi import APIRouter
+from fastapi import APIRouter, FastAPI
+
+
+@dataclass(frozen=True)
+class PeriodicTask:
+    """Tarea que la aplicación ejecuta cada `interval_seconds` mientras está activa (ADR-0016)."""
+
+    name: str
+    interval_seconds: Callable[[FastAPI], float]
+    run: Callable[[FastAPI], Awaitable[None]]
 
 
 @dataclass(frozen=True)
@@ -27,6 +37,7 @@ class ModuleDefinition:
     public_router: APIRouter | None = None
     description: str = ""
     tags: list[str] = field(default_factory=list)
+    periodic_tasks: list[PeriodicTask] = field(default_factory=list)
 
 
 def discover_modules(package: str) -> list[ModuleDefinition]:

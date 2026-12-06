@@ -64,6 +64,8 @@ La convocatoria cierra el 14-dic-2026 y exige un producto funcional. H1 ejecuta 
 
 **Terminado cuando:** se lanza un pipeline desde el portal contra el Mock y se ve su estado final; los tests de contrato pasan.
 
+**Implementado** (rama `feat/fase-2-pipelines`): módulos `pipelines` y `auditoria`; persistencia con SQLAlchemy Core y Alembic (ADR-0016), con migraciones al arrancar el contenedor; caché del semáforo con tarea periódica y degradación controlada; auditoría fail-closed e inmutable (ADR-0017), incluido `auth.login` vía `POST /auth/session`; pantallas de semáforo, detalle con historial y ejecución con seguimiento; e2e de lanzar pipeline; pruebas contra PostgreSQL real en CI. Los clientes reales de ADF y Databricks Jobs (tarea 1) quedan para H2: en H1 solo existe el Mock (doc 02 §9).
+
 ## Fase 3 — Modelo de datos con dbt
 **Tareas**
 1. Crear el proyecto dbt con `sources` para bronze y dos targets: `local` (dbt-duckdb) y `dev` (dbt-databricks).

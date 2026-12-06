@@ -47,6 +47,11 @@ class ConflictError(AppError):
     code = "CONFLICT"
 
 
+class ServiceUnavailableError(AppError):
+    status_code = 503
+    code = "SERVICE_UNAVAILABLE"
+
+
 class ExternalPlatformError(AppError):
     """Una plataforma externa (ADF, Databricks, Unity Catalog, Power BI) no respondió."""
 

@@ -200,3 +200,5 @@ Las decisiones se registran como ADR en [`docs/adr/`](adr/README.md) (proceso en
 | [0013](adr/0013-monorepo.md) | Monorepo con frontend, backend, dbt e infraestructura |
 | [0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md) | El frontend consume el backend desde el servidor de Next.js (BFF) |
 | [0015](adr/0015-oidc-con-openid-client-y-sesion-cifrada.md) | OIDC con `openid-client` y sesión en cookie cifrada (sin Auth.js) |
+| [0016](adr/0016-persistencia-por-modulo-con-alembic.md) | Persistencia por módulo con SQLAlchemy Core, Alembic y repositorios |
+| [0017](adr/0017-auditoria-fail-closed-e-inmutable.md) | Auditoría *fail-closed* e inmutable en base de datos |

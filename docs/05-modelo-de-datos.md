@@ -104,12 +104,17 @@ CREATE TABLE audit_event (
 );
 CREATE INDEX ON audit_event (occurred_at DESC);
 CREATE INDEX ON audit_event (user_oid, occurred_at DESC);
+CREATE INDEX ON audit_event (action, occurred_at DESC);
+-- Inmutable (ADR-0017, RNF-09): un trigger rechaza UPDATE y el DELETE de eventos
+-- con menos de 12 meses. Migración 0001 en backend/migrations (ADR-0016).
 
 -- Caché de estado de pipelines (RNF-12, RNF-13, RNF-16)
 CREATE TABLE pipeline_status_cache (
     pipeline_id   TEXT PRIMARY KEY,
+    pipeline_name TEXT NOT NULL,
     source_name   TEXT NOT NULL,
     status        TEXT NOT NULL,          -- ok, warning, error, unknown
+    running       BOOLEAN NOT NULL DEFAULT false,
     last_success  TIMESTAMPTZ,
     rows_loaded   BIGINT,
     last_error    TEXT,

@@ -61,6 +61,8 @@ _PIPELINES = [
 
 # Pipeline que falla en el historial sintético y al lanzarse, para mostrar el semáforo rojo.
 _UNSTABLE = {"pl_drive_emprendimientos"}
+# Pipeline cuya última ejecución fue hace días, para mostrar el semáforo ámbar (datos no frescos).
+_LAST_RUN_DAYS_AGO = {"pl_excel_linea_base": 3}
 _ERROR = RunError(
     activity="CopyFromDrive",
     message="Columna 'nivel_avance' no encontrada en la hoja 'Seguimiento'",
@@ -85,10 +87,10 @@ class MockPipelineClient:
     def _seed_history(self, rng: random.Random) -> None:
         now = self._clock()
         for pipeline_id, runs in self._runs.items():
-            for day in range(10, 0, -1):
-                started = (now - timedelta(days=day)).replace(
-                    hour=6, minute=0, second=0, microsecond=0
-                )
+            for day in range(10, _LAST_RUN_DAYS_AGO.get(pipeline_id, 1) - 1, -1):
+                # Ejecución diaria anclada a la hora actual (la más reciente, hace 3 h), para que
+                # el semáforo no dependa de la hora del día en que se consulta.
+                started = (now - timedelta(days=day - 1, hours=3)).replace(second=0, microsecond=0)
                 failed = pipeline_id in _UNSTABLE and day <= 2
                 runs.insert(
                     0,

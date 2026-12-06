@@ -12,6 +12,7 @@ dependencies = [
     "asyncpg>=0.30",
     "duckdb>=2.0.1",
     "pyjwt[crypto]>=2.10",
+    "alembic>=1.20.1",
 ]
 
 [dependency-groups]
@@ -33,6 +34,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests", "app"]
 python_files = ["test_*.py"]
+markers = ["db: requiere PostgreSQL (TEST_DATABASE_URL); obligatorio en CI con REQUIRE_DB_TESTS=1"]
 
 [tool.ruff]
 line-length = 100

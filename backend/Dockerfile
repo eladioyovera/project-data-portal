@@ -12,9 +12,11 @@ FROM base AS runtime
 RUN useradd --create-home --uid 10001 portal
 COPY --from=deps /srv/.venv /srv/.venv
 COPY app ./app
+COPY alembic.ini start.sh ./
+COPY migrations ./migrations
 ENV PATH="/srv/.venv/bin:$PATH"
 USER portal
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --retries=5 \
   CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status==200 else 1)"
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+CMD ["./start.sh"]

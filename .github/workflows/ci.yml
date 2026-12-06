@@ -46,6 +46,21 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: portal
+          POSTGRES_PASSWORD: portal
+          POSTGRES_DB: portal_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portal -d portal_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+asyncpg://portal:portal@localhost:5432/portal_test
+      REQUIRE_DB_TESTS: "1"
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
@@ -60,7 +75,13 @@ jobs:
         run: uv run mypy app
       - name: Fronteras entre módulos (import-linter, ADR-0011)
         run: uv run lint-imports
-      - name: Pruebas unitarias, de contrato y fronteras (cobertura ≥ 70 %, RNF-20)
+      - name: Migraciones completas (alembic check, ADR-0016)
+        env:
+          DATABASE_URL: postgresql+asyncpg://portal:portal@localhost:5432/portal_test
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+      - name: Pruebas unitarias, de contrato, fronteras y PostgreSQL (cobertura ≥ 70 %, RNF-20)
         run: uv run pytest --cov --cov-report=term-missing --cov-fail-under=70
 
   frontend:

@@ -67,6 +67,13 @@ class Settings(BaseSettings):
     # Duración simulada de una ejecución de pipeline en modo mock (segundos).
     mock_run_duration_seconds: float = Field(default=8.0, ge=0)
 
+    # Pipelines (RNF-13: semáforo con máximo 60 s de retraso)
+    pipeline_status_refresh_seconds: float = Field(default=30.0, gt=0, le=60)
+    # Horas sin una ejecución exitosa a partir de las cuales el semáforo pasa a ámbar.
+    pipeline_stale_hours: float = Field(default=26.0, gt=0)
+    # 0 desactiva las tareas periódicas (útil en pruebas).
+    periodic_tasks_enabled: bool = True
+
     @field_validator("api_prefix")
     @classmethod
     def _prefix_sin_barra_final(cls, value: str) -> str:
