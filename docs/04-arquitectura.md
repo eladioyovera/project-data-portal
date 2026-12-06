@@ -44,7 +44,8 @@ Líneas continuas: flujo de datos. Líneas punteadas: control ejercido por el po
 ### 2.1 Frontend (Next.js)
 - App Router, TypeScript, renderizado híbrido (servidor para páginas, cliente para componentes interactivos).
 - Autenticación con Auth.js (NextAuth) usando el proveedor Microsoft Entra ID, o MSAL. Con `AUTH_MODE=mock` se muestra un selector de usuario de prueba por rol (solo en local y test).
-- **Solo consume el backend propio.** Nunca llama a ADF, Databricks ni Power BI.
+- **Solo consume el backend propio.** Nunca llama a ADF, Databricks ni Power BI. Las llamadas se hacen desde el servidor de Next.js, no desde el navegador ([ADR-0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md)).
+- Next.js 16 con `cacheComponents` (Partial Prerendering): los datos por petición van dentro de `<Suspense>`.
 - Páginas: Inicio, Pipelines, Calidad, Catálogo, Tableros, Auditoría, Administración.
 - **Modular** ([ADR-0011](adr/0011-monolito-modular-por-dominio.md)): `src/modules/<modulo>/` agrupa componentes, cliente de API tipado, hooks y la definición de navegación del módulo (ruta, etiqueta, roles). `src/app/` solo contiene rutas delgadas que montan componentes del módulo, y `src/shared/` el diseño, el layout, el cliente HTTP y la autenticación. El menú se construye desde el registro de módulos filtrado por rol. Las importaciones entre módulos se restringen con ESLint.
 - Embebido de Power BI mediante `powerbi-client` con tokens de embebido emitidos por el backend.
@@ -76,11 +77,13 @@ app/modules/<modulo>/
 └── tests/
 ```
 
-Reglas de dependencia (verificadas en CI con `import-linter`):
+Reglas de dependencia (verificadas en CI con `import-linter` y con `backend/tests/module_boundaries.py`, un análisis AST que comprueba que un módulo solo use el `__init__` de otro):
 - `modules/*` → `core`, `integrations/*/port.py` y la API pública (`__init__`) de otros módulos.
 - `core` no importa `modules` ni adaptadores concretos.
 - Los adaptadores concretos solo se importan en el punto de composición (`core/composition.py`).
 - `main.py` registra los módulos listados en `ENABLED_MODULES` (por defecto, todos).
+- `core/integrations.py` define el contenedor `Integrations` tipado por puertos; `core/composition.py` es el único que instancia adaptadores concretos.
+- El módulo `salud` es la plantilla de referencia para crear módulos nuevos.
 
 ### 2.3 Capa de integraciones (patrón puerto-adaptador)
 Ver [ADR-0003](adr/0003-integraciones-con-puertos-y-adaptadores.md). Cada plataforma externa se accede por una interfaz abstracta con dos implementaciones, en `backend/app/integrations/<plataforma>/` (`port.py`, `mock.py`, `real.py`):
@@ -186,3 +189,4 @@ Las decisiones se registran como ADR en [`docs/adr/`](adr/README.md) (proceso en
 | [0011](adr/0011-monolito-modular-por-dominio.md) | Monolito modular organizado por dominio |
 | [0012](adr/0012-fastapi-como-backend.md) | FastAPI como framework del backend |
 | [0013](adr/0013-monorepo.md) | Monorepo con frontend, backend, dbt e infraestructura |
+| [0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md) | El frontend consume el backend desde el servidor de Next.js (BFF) |

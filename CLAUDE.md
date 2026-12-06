@@ -74,22 +74,24 @@ Contexto: postulación a la convocatoria FONCODES x UTEC Ventures (Reto 2). El p
 - **Git:** remoto `origin` = `https://github.com/eladioyovera/project-data-portal.git`. Se trabaja en ramas por fase o funcionalidad (`feat/fase-0-fundaciones`, `feat/RF-04-semaforo`). **Claude nunca hace push ni crea PR**: los hace el responsable del repositorio de forma manual.
 - Si un requerimiento es ambiguo, anotar la suposición en `docs/SUPUESTOS.md` y continuar; no bloquearse.
 
-## Comandos (completar al crear el proyecto)
+## Comandos
 ```bash
 # Backend
 cd backend && uv sync && uv run pytest
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload            # requiere .env (copiar de .env.example)
+uv run ruff format . && uv run ruff check . && uv run mypy app && uv run lint-imports
 
-# Frontend
+# Frontend (Next.js 16: leer node_modules/next/dist/docs/ antes de usar APIs nuevas)
 cd frontend && npm install && npm run dev
+npm run lint && npm run typecheck && npm test && npm run build
 
 # dbt (local, DuckDB con datos sintéticos)
 cd dbt && dbt deps && dbt build --target local
 # dbt (Databricks, requiere credenciales)
 cd dbt && dbt build --target dev
 
-# Entorno local completo
-docker compose up
+# Entorno local completo (frontend :3000, backend :8000, PostgreSQL :5442)
+cp .env.example .env && docker compose up --build
 ```
 
 ## Definición de terminado (por funcionalidad)

@@ -1,0 +1,8 @@
+# Configuración de gitleaks (RNF-04): reglas por defecto + excepciones explícitas.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Valores de ejemplo para desarrollo local, no son secretos"
+paths = ['''\.env\.example$''']
+regexes = ['''postgresql\+asyncpg://portal:portal@''']

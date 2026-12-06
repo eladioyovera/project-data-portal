@@ -22,7 +22,24 @@ Se obtienen del claim `roles` del token (App Roles de Entra ID) con esta corresp
 | Método | Ruta | Roles | RF | Descripción |
 |---|---|---|---|---|
 | GET | `/me` | Todos | RF-01, RF-02 | Usuario actual y sus roles |
-| GET | `/health` | Público | RNF-26 | Estado del servicio y dependencias |
+| GET | `/health` | Público | RNF-26 | Estado del servicio y de cada dependencia (`database`, `pipelines`, `warehouse`, `catalog`, `dashboards`): `ok` o `degraded` (RNF-16). Módulo `salud` |
+
+Además, fuera de `/api/v1`: `GET /health` (liveness para Docker y orquestadores, responde `{"status":"ok"}`), `GET /docs` (Swagger UI) y `GET /openapi.json` (RNF-22).
+
+Todas las respuestas incluyen la cabecera `X-Correlation-ID` (RNF-24); si la petición la trae con un valor válido (alfanumérico, `-` o `_`, máximo 64 caracteres), se reutiliza.
+
+Ejemplo de respuesta de `GET /api/v1/health`:
+```json
+{
+  "status": "ok",
+  "version": "0.1.0",
+  "environment": "local",
+  "integrations_mode": "mock",
+  "auth_mode": "mock",
+  "modules": ["salud"],
+  "checks": {"database": "ok", "pipelines": "ok", "warehouse": "ok", "catalog": "ok", "dashboards": "ok"}
+}
+```
 
 ### 3.2 Pipelines
 | Método | Ruta | Roles | RF | Descripción |
@@ -95,12 +112,15 @@ Ejemplo de respuesta de `GET /pipelines`:
 | `quality.duplicate_decision` | Se confirma o descarta un duplicado |
 
 ## 5. Variables de entorno (`.env.example`)
+El archivo de referencia completo es `/.env.example`. En `.env`, los comentarios van en líneas propias: Docker Compose toma como valor un comentario escrito en la misma línea que una variable vacía.
 ```bash
 # Entorno
 ENVIRONMENT=local               # local | test | dev | pilot | prod
 
 # Modo de integraciones
 INTEGRATIONS_MODE=mock          # mock | real
+MOCK_RUN_DURATION_SECONDS=8     # duración simulada de una ejecución en modo mock
+ENABLED_MODULES=                # módulos del backend habilitados (vacío = todos)
 LOCAL_DUCKDB_PATH=./dbt/target/foncodes_local.duckdb   # solo en modo mock
 
 # Autenticación
@@ -134,7 +154,11 @@ UC_CATALOG=foncodes_dev
 POWERBI_WORKSPACE_ID=
 
 # Base propia
-DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/portal
+DATABASE_URL=postgresql+asyncpg://portal:portal@localhost:5442/portal
+
+# Frontend (servidor de Next.js, ADR-0014)
+BACKEND_URL=http://localhost:8000
+CORS_ORIGINS=http://localhost:3000
 ```
 
 ## 6. Pruebas de contrato
