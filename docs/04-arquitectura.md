@@ -43,7 +43,7 @@ Líneas continuas: flujo de datos. Líneas punteadas: control ejercido por el po
 
 ### 2.1 Frontend (Next.js)
 - App Router, TypeScript, renderizado híbrido (servidor para páginas, cliente para componentes interactivos).
-- Autenticación con Auth.js (NextAuth) usando el proveedor Microsoft Entra ID, o MSAL. Con `AUTH_MODE=mock` se muestra un selector de usuario de prueba por rol (solo en local y test).
+- Autenticación OIDC (Authorization Code + PKCE) con `openid-client` y sesión en cookie cifrada con `iron-session` ([ADR-0015](adr/0015-oidc-con-openid-client-y-sesion-cifrada.md)). Con `AUTH_MODE=mock` se muestra un selector de usuario de prueba por rol (solo en local y test).
 - **Solo consume el backend propio.** Nunca llama a ADF, Databricks ni Power BI. Las llamadas se hacen desde el servidor de Next.js, no desde el navegador ([ADR-0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md)).
 - Next.js 16 con `cacheComponents` (Partial Prerendering): los datos por petición van dentro de `<Suspense>`.
 - Páginas: Inicio, Pipelines, Calidad, Catálogo, Tableros, Auditoría, Administración.
@@ -190,3 +190,4 @@ Las decisiones se registran como ADR en [`docs/adr/`](adr/README.md) (proceso en
 | [0012](adr/0012-fastapi-como-backend.md) | FastAPI como framework del backend |
 | [0013](adr/0013-monorepo.md) | Monorepo con frontend, backend, dbt e infraestructura |
 | [0014](adr/0014-frontend-consume-backend-desde-servidor-nextjs.md) | El frontend consume el backend desde el servidor de Next.js (BFF) |
+| [0015](adr/0015-oidc-con-openid-client-y-sesion-cifrada.md) | OIDC con `openid-client` y sesión en cookie cifrada (sin Auth.js) |

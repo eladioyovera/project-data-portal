@@ -19,3 +19,4 @@ Proceso definido en [ADR-0000](0000-registrar-decisiones-con-adr.md). Para una d
 | [ADR-0012](0012-fastapi-como-backend.md) | FastAPI como framework del backend | Aceptado | 2026-12-06 |
 | [ADR-0013](0013-monorepo.md) | Monorepo con frontend, backend, dbt e infraestructura | Aceptado | 2026-12-06 |
 | [ADR-0014](0014-frontend-consume-backend-desde-servidor-nextjs.md) | El frontend consume el backend desde el servidor de Next.js (BFF) | Aceptado | 2026-12-06 |
+| [ADR-0015](0015-oidc-con-openid-client-y-sesion-cifrada.md) | OIDC con `openid-client` y sesión en cookie cifrada (sin Auth.js) | Aceptado | 2026-12-06 |
