@@ -6,7 +6,7 @@ FONCODES (programa del MIDIS) financia proyectos productivos y emprendimientos e
 La convocatoria FONCODES x UTEC Ventures (Reto 2, "Datos que deciden") pide convertir esa información en indicadores confiables para la toma de decisiones, integrándose al SGP y a la app móvil de campo, sin reemplazarlos.
 
 ## 2. Visión
-Un **portal maestro** que unifica en una sola interfaz el control de plataformas de datos robustas (ingesta, almacenamiento, gobierno, transformación y visualización), de modo que FONCODES pueda ver el estado de sus datos, confiar en su calidad y consumir indicadores sin depender de conocimiento técnico profundo.
+**Dark**, un producto de ARKMAPIX (S-20): un **portal maestro** que unifica en una sola interfaz el control de plataformas de datos robustas (ingesta, almacenamiento, gobierno, transformación y visualización), de modo que FONCODES pueda ver el estado de sus datos, confiar en su calidad y consumir indicadores sin depender de conocimiento técnico profundo.
 
 ## 3. Principio de diseño
 El portal es una **capa de control delgada**, no otra plataforma de datos.

@@ -1,6 +1,8 @@
-# CLAUDE.md — Portal Maestro de Datos (Reto 2: "Datos que deciden")
+# CLAUDE.md — Dark, portal maestro de datos (Reto 2: "Datos que deciden")
 
 ## Qué es este proyecto
+**Dark** es un producto de **ARKMAPIX** (S-20). Su identidad visual sigue el manual de ARKMAPIX en `docs/design/` en registro oscuro (ADR-0018): todos los colores salen de `frontend/src/shared/design/tokens.css` y una prueba rechaza colores fuera de esa paleta.
+
 Portal web que actúa como **capa de control** sobre plataformas de datos ya robustas. NO reemplaza ni reconstruye Azure Data Factory, Databricks, dbt, Unity Catalog ni Power BI: los orquesta, monitorea, gobierna y unifica su acceso.
 
 Contexto: postulación a la convocatoria FONCODES x UTEC Ventures (Reto 2). El portal debe integrarse al SGP y a la app móvil de campo de FONCODES, no reemplazarlos.

@@ -1,9 +1,12 @@
-# Portal Maestro de Datos — FONCODES (Reto 2: "Datos que deciden")
+# Dark — Portal maestro de datos para FONCODES (Reto 2: "Datos que deciden")
 
-Capa de control sobre las plataformas de datos de FONCODES: orquesta y monitorea la ingesta
+**Dark** es un producto de **ARKMAPIX**. Capa de control sobre las plataformas de datos de FONCODES: orquesta y monitorea la ingesta
 (Azure Data Factory, Databricks), muestra la calidad, el catálogo y el linaje (dbt, Unity
 Catalog), unifica el acceso a los tableros (Power BI) y audita el acceso a datos personales
 (Ley N° 29733). No reemplaza al SGP ni a la app de campo: se integra con ellos.
+
+Identidad visual: manual de ARKMAPIX en [`docs/design/`](docs/design/), aplicado en registro
+oscuro con tokens CSS en `frontend/src/shared/design/tokens.css` (ADR-0018).
 
 ## Arranque rápido (todo con mocks y datos sintéticos)
 

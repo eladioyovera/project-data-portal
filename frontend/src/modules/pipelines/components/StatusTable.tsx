@@ -44,14 +44,16 @@ export async function StatusTable() {
                 <TrafficLightBadge status={p.status} />
                 {p.running && <span className="tag">En ejecución</span>}
               </td>
-              <td>{formatDateTime(p.last_success)}</td>
+              <td className="figure">{formatDateTime(p.last_success)}</td>
               <td className="num">{formatNumber(p.rows_loaded)}</td>
               <td className="error-cell">{p.last_error ?? "—"}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="muted small">Estado capturado: {formatDateTime(capturedAt)}</p>
+      <p className="muted small">
+        Estado capturado: <span className="figure">{formatDateTime(capturedAt)}</span>
+      </p>
     </section>
   );
 }
