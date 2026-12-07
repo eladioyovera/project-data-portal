@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKMAPIX · Manual de identidad v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petroleo:#0E3B3E; --petroleo-deep:#0A2426; --petroleo-surface:#103235; --petroleo-border:#1E4A4C;
+  --hueso:#F4F1EA; --beige:#E9E0D2; --grafito:#1C1F1E;
+  --verdegris:#6E8480; --verdegris-dark:#4E6360; --verdegris-light:#8FA5A1;
+  --cobre:#B87333; --cobre-dark:#8A5522; --cobre-light:#D99A4E;
+  --rojo-tierra:#A8402A;
+  --rule:rgba(110,132,128,.30);
+  --sans:'Instrument Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hueso);color:var(--grafito);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+@media(max-width:640px){.wrap{padding:0 22px}}
+h1,h2,h3{font-weight:500;color:var(--petroleo);margin:0}
+a{color:var(--cobre-dark)}
+p{margin:0 0 1rem}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cobre-dark);margin:0 0 10px}
+.lead{font-size:18px;line-height:1.65;color:var(--verdegris-dark);max-width:64ch}
+.muted{color:var(--verdegris-dark)}
+.small{font-size:14px;line-height:1.6}
+.mono{font-family:var(--mono)}
+
+.cover{background:var(--petroleo-deep);color:var(--hueso);padding:88px 0 80px}
+.cover h1{color:var(--hueso);font-size:50px;line-height:1.08;letter-spacing:-.02em;max-width:18ch;margin:0 0 20px}
+.cover .kicker{color:var(--cobre-light)}
+.cover p{color:var(--verdegris-light);max-width:58ch;font-size:17px}
+.cover-mark{display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.cover-mark span{font-size:17px;font-weight:500;letter-spacing:.09em;color:var(--hueso)}
+.cover-meta{margin-top:52px;padding-top:20px;border-top:.5px solid var(--petroleo-border);display:flex;gap:44px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--verdegris-light)}
+
+.toc{background:var(--beige);padding:24px 0;position:sticky;top:0;z-index:10;border-bottom:.5px solid var(--rule)}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.toc a{font-family:var(--mono);font-size:12px;color:var(--petroleo);text-decoration:none}
+.toc a:hover{color:var(--cobre-dark)}
+
+section{padding:68px 0;border-bottom:.5px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;margin-bottom:34px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--cobre-dark);padding-top:12px}
+.sec-head h2{font-size:32px;line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+.body{margin-left:88px}
+@media(max-width:760px){.body{margin-left:0}.sec-head{grid-template-columns:1fr;gap:4px}}
+h3{font-size:19px;margin:40px 0 12px}
+h3:first-child{margin-top:0}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:#fff;border:.5px solid var(--rule);border-radius:10px;padding:20px 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 8px}
+th{text-align:left;font-weight:500;color:var(--verdegris-dark);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:0 12px 10px 0;border-bottom:.5px solid var(--rule)}
+td{padding:11px 12px 11px 0;border-bottom:.5px solid var(--rule);vertical-align:top}
+td.hex{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.chip{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:8px;border:.5px solid rgba(0,0,0,.12)}
+.note{border-left:2px solid var(--cobre);background:var(--beige);padding:16px 20px;margin:24px 0}
+.note p:last-child{margin:0}
+.note strong{font-weight:500;color:var(--petroleo)}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:20px 0 8px}
+.sw-chip{height:84px;border-radius:8px;border:.5px solid rgba(0,0,0,.10)}
+.sw-name{font-size:13px;margin:8px 0 0}
+.sw-hex{font-family:var(--mono);font-size:11px;color:var(--verdegris-dark);margin:1px 0 0}
+.sw-role{font-size:12px;color:var(--verdegris-dark);margin:2px 0 0;line-height:1.45}
+
+.ratio{display:flex;height:54px;border-radius:8px;overflow:hidden;margin:16px 0 8px;border:.5px solid rgba(0,0,0,.10)}
+.ratio div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px}
+
+.type-row{display:grid;grid-template-columns:148px 1fr;gap:20px;align-items:baseline;padding:16px 0;border-bottom:.5px solid var(--rule)}
+.type-spec{font-family:var(--mono);font-size:11px;color:var(--verdegris-dark);line-height:1.5}
+@media(max-width:680px){.type-row{grid-template-columns:1fr;gap:6px}}
+
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.logo-box{border-radius:10px;padding:26px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:148px}
+.logo-cap{font-family:var(--mono);font-size:11px;color:var(--verdegris-dark);text-align:center;margin:8px 0 0;line-height:1.45}
+.wm{font-size:15px;font-weight:500;letter-spacing:.09em;margin-top:12px}
+
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px;margin:20px 0}
+.dd-item{border:.5px solid var(--rule);border-radius:10px;padding:16px 18px;background:#fff}
+.dd-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.ok .dd-tag{color:#1D7A72}
+.no .dd-tag{color:#A8402A}
+
+.reg{border-radius:12px;padding:24px;min-height:220px}
+code{font-family:var(--mono);font-size:13px;background:var(--beige);padding:2px 6px;border-radius:4px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.65;background:var(--petroleo-deep);color:var(--verdegris-light);padding:20px 22px;border-radius:10px;overflow-x:auto}
+pre .k{color:var(--cobre-light)}
+footer{background:var(--petroleo-deep);color:var(--verdegris-light);padding:44px 0;font-size:14px}
+footer strong{color:var(--hueso);font-weight:500}
+@media print{.toc{display:none}body{background:#fff}section{page-break-inside:avoid;padding:34px 0}.cover{padding:44px 0}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-mark">
+      <svg width="42" height="42" viewBox="0 0 64 64" role="img" aria-label="Símbolo ARKMAPIX">
+        <path d="M15 54 L32 12 L49 54" fill="none" stroke="#F4F1EA" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#F4F1EA" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="52" cy="38.5" r="4.5" fill="#D99A4E"/>
+      </svg>
+      <span>ARKMAPIX</span>
+    </div>
+    <p class="kicker">Manual de identidad · v2.0</p>
+    <h1>Sistema Petróleo y Cobre</h1>
+    <p>Identidad visual de ARKMAPIX, consultora latinoamericana de arquitectura de datos, analítica e inteligencia artificial. Dirigida a corporativo grande, scale-ups y formación corporativa.</p>
+    <div class="cover-meta">
+      <span>Instrument Sans · JetBrains Mono</span>
+      <span>#0E3B3E · #B87333</span>
+      <span>WCAG 2.1 AA</span>
+      <span>ES · EN</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <ol>
+      <li><a href="#s1">01 Posición</a></li>
+      <li><a href="#s2">02 Marca gráfica</a></li>
+      <li><a href="#s3">03 Color</a></li>
+      <li><a href="#s4">04 Accesibilidad</a></li>
+      <li><a href="#s5">05 Tipografía</a></li>
+      <li><a href="#s6">06 Registros</a></li>
+      <li><a href="#s7">07 Datos</a></li>
+      <li><a href="#s8">08 Ecosistema</a></li>
+      <li><a href="#s9">09 Aplicaciones</a></li>
+      <li><a href="#s10">10 Voz</a></li>
+      <li><a href="#s11">11 Entrega</a></li>
+      <li><a href="#s12">12 Migración</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- 01 -->
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <h2>Qué defiende esta identidad</h2>
+        <p class="lead">ARKMAPIX diseña arquitecturas de datos sobre stack Microsoft para tres audiencias que compran cosas distintas. El sistema existe para hablarles a las tres sin construir tres marcas.</p>
+      </div>
+    </div>
+    <div class="body">
+      <p>La categoría está saturada de azul. Azul marino, degradados de cian a azul, violeta eléctrico: no son decisiones de diseño, son el valor por defecto. Una marca construida sobre ese default no comunica nada porque no se distingue de nada.</p>
+      <p>En el caso de ARKMAPIX hay dos razones adicionales, y las dos son técnicas más que estéticas.</p>
+      <p>La primera es que la consultora vive de visualizaciones. Si el color de marca es un azul saturado, compite con cada dashboard de Power BI que produce: el gráfico tiene que pelear contra la identidad en lugar de apoyarse en ella. Un sistema anclado en verde azulado profundo deja todo el espectro saturado libre para codificar datos.</p>
+      <p>La segunda es el ecosistema. El trabajo se entrega sobre Azure, Databricks, Fabric y Power BI, así que la marca aparece permanentemente junto a logos de Microsoft. Una marca azul al lado del azul de Azure se lee como una extensión del proveedor, no como un socio con criterio propio. El petróleo convive sin competir y sin desaparecer. Esto se desarrolla en la sección 08.</p>
+
+      <h3>Las tres audiencias</h3>
+      <div class="grid3" style="margin-top:16px">
+        <div class="card">
+          <p class="kicker">Audiencia 01</p>
+          <p style="margin:0 0 6px;font-weight:500;color:var(--petroleo)">Corporativo grande</p>
+          <p class="small muted" style="margin:0">Comité de compras, área de riesgo, procurement. Compra permanencia, gobierno y evidencia. Ve el registro claro.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Audiencia 02</p>
+          <p style="margin:0 0 6px;font-weight:500;color:var(--petroleo)">Scale-ups</p>
+          <p class="small muted" style="margin:0">CTO y liderazgo técnico. Compra criterio de ingeniería y velocidad. Ve el registro oscuro.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Audiencia 03</p>
+          <p style="margin:0 0 6px;font-weight:500;color:var(--petroleo)">Academy</p>
+          <p class="small muted" style="margin:0">Recursos humanos y formación corporativa. Compra transferencia de capacidad. Registro claro con lockup propio.</p>
+        </div>
+      </div>
+
+      <h3>Los tres principios</h3>
+      <div class="grid3" style="margin-top:16px">
+        <div class="card">
+          <p class="kicker">Principio 01</p>
+          <p style="margin:0 0 6px;font-weight:500;color:var(--petroleo)">Permanencia sobre novedad</p>
+          <p class="small muted" style="margin:0">El petróleo profundo lee como institución, no como campaña. Sobrevive al ciclo de rebranding de un cliente.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Principio 02</p>
+          <p style="margin:0 0 6px;font-weight:500;color:var(--petroleo)">El acento se gana</p>
+          <p class="small muted" style="margin:0">El cobre marca acción y punto de decisión. Si aparece como decoración, deja de significar que algo se puede hacer clic.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Principio 03</p>
+          <p style="margin:0 0 6px;font-weight:500;color:var(--petroleo)">El dato tiene voz propia</p>
+          <p class="small muted" style="margin:0">La monoespaciada carga cifras, etiquetas y código. Señala competencia técnica sin gastar un pixel de color.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>Marca gráfica</h2>
+        <p class="lead">La geometría existente se conserva: la A de arquitectura, la trayectoria que la cruza y el nodo terminal. Lo que se elimina es el degradado.</p>
+      </div>
+    </div>
+    <div class="body">
+
+      <p>El concepto del símbolo es correcto y no se toca. La A construye, la curva es el flujo del dato y el nodo es el punto donde ese flujo se convierte en una decisión. Es exactamente el proceso de cinco etapas que ARKMAPIX vende, resumido en una forma.</p>
+      <p>El degradado de cian a azul sí se elimina, por cuatro razones concretas: es el default cromático del que esta identidad busca salir; no existe en monocromo, bordado, grabado ni tinta plana; a 16 px se convierte en una mancha azul indistinguible de cualquier ícono de aplicación; y obliga a mantener un logo "principal" y otro "para cuando no se puede", que en contextos corporativos termina siendo el que más se usa.</p>
+      <p>Al aplanarlo, el nodo queda como único portador del cobre. El acento cae solo en el punto que representa la conclusión —el resultado que el cliente compra— y la proporción del 10% se cumple por construcción.</p>
+
+      <div class="logo-grid">
+        <div>
+          <div class="logo-box" style="background:var(--hueso);border:2px solid var(--cobre)">
+            <svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="Versión principal">
+              <path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#0E3B3E" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="52" cy="38.5" r="4.5" fill="#B87333"/>
+            </svg>
+            <p class="wm" style="color:var(--petroleo)">ARKMAPIX</p>
+          </div>
+          <p class="logo-cap">Principal<br>petróleo · nodo cobre</p>
+        </div>
+        <div>
+          <div class="logo-box" style="background:var(--petroleo-deep)">
+            <svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="Versión negativa">
+              <path d="M15 54 L32 12 L49 54" fill="none" stroke="#F4F1EA" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#F4F1EA" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="52" cy="38.5" r="4.5" fill="#D99A4E"/>
+            </svg>
+            <p class="wm" style="color:var(--hueso)">ARKMAPIX</p>
+          </div>
+          <p class="logo-cap">Negativo<br>hueso · nodo cobre claro</p>
+        </div>
+        <div>
+          <div class="logo-box" style="background:#fff;border:.5px solid var(--rule)">
+            <svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="Versión monocromática">
+              <path d="M15 54 L32 12 L49 54" fill="none" stroke="#1C1F1E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#1C1F1E" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="52" cy="38.5" r="4.5" fill="#1C1F1E"/>
+            </svg>
+            <p class="wm" style="color:var(--grafito)">ARKMAPIX</p>
+          </div>
+          <p class="logo-cap">Monocromo<br>contratos, sellos, grabado</p>
+        </div>
+        <div>
+          <div class="logo-box" style="background:var(--beige)">
+            <svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="Versión en petróleo plano">
+              <path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#0E3B3E" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="52" cy="38.5" r="4.5" fill="#0E3B3E"/>
+            </svg>
+            <p class="wm" style="color:var(--petroleo)">ARKMAPIX</p>
+          </div>
+          <p class="logo-cap">Tinta plana<br>una sola tinta petróleo</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Sobre el aplanado.</strong> Las versiones de este manual son una reconstrucción de la geometría para fijar reglas, no un trazado del archivo original. El aplanado definitivo se ejecuta sobre el vectorial de ARKMAPIX conservando las proporciones reales del asta, la curvatura de la trayectoria y el diámetro del nodo.</p>
+      </div>
+
+      <h3>Construcción</h3>
+      <p>El símbolo se construye sobre una retícula de 64 × 64 unidades.</p>
+      <table>
+        <tr><th>Elemento</th><th>Medida</th></tr>
+        <tr><td>Vértice de la A</td><td class="hex">32, 12</td></tr>
+        <tr><td>Pies de la A</td><td class="hex">15, 54 · 49, 54</td></tr>
+        <tr><td>Grosor del asta</td><td class="hex">8.5 · terminaciones redondeadas</td></tr>
+        <tr><td>Trayectoria</td><td class="hex">8, 53 → 50, 38.5 · grosor 3.5</td></tr>
+        <tr><td>Nodo</td><td class="hex">centro 52, 38.5 · radio 4.5</td></tr>
+        <tr><td>Relación nodo / asta</td><td class="hex">0.53</td></tr>
+        <tr><td>Área de resguardo</td><td class="hex">8 unidades · 12.5% del lado</td></tr>
+      </table>
+      <p class="small muted">Nada invade el área de resguardo: ni texto, ni bordes de contenedor, ni logos de partner, ni el borde de una lámina.</p>
+
+      <h3>Tamaños mínimos</h3>
+      <div style="display:flex;align-items:center;gap:28px;margin:20px 0;padding:18px 22px;background:var(--beige);border-radius:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="16" height="16" viewBox="0 0 64 64" role="img" aria-label="16 píxeles"><path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="38.5" r="6" fill="#B87333"/></svg>
+          <span class="small muted">16 px · sin arco</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="24" height="24" viewBox="0 0 64 64" role="img" aria-label="24 píxeles"><path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#0E3B3E" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="38.5" r="5" fill="#B87333"/></svg>
+          <span class="small muted">24 px · mínimo con arco</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="34 píxeles"><path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#0E3B3E" stroke-width="3.5" stroke-linecap="round"/><circle cx="52" cy="38.5" r="4.5" fill="#B87333"/></svg>
+          <span class="small muted">34 px · avatar</span>
+        </div>
+      </div>
+      <table>
+        <tr><th>Contexto</th><th>Mínimo</th><th>Ajuste</th></tr>
+        <tr><td>Favicon y app icon</td><td class="hex">16 px</td><td class="muted">Se elimina la trayectoria; asta a 10, nodo a radio 6</td></tr>
+        <tr><td>Símbolo con arco</td><td class="hex">24 px</td><td class="muted">Asta a 9, trayectoria a 4.5, nodo a radio 5</td></tr>
+        <tr><td>Avatar social</td><td class="hex">34 px</td><td class="muted">Proporciones originales, sin logotipo</td></tr>
+        <tr><td>Lockup digital</td><td class="hex">120 px de ancho</td><td class="muted">Sin ajuste</td></tr>
+        <tr><td>Lockup impreso</td><td class="hex">28 mm de ancho</td><td class="muted">Sin ajuste</td></tr>
+      </table>
+      <p class="small muted">Por debajo de 24 px la trayectoria cae por debajo de un píxel y se cierra en impresión. Para esos tamaños existe la variante de dos elementos, no una reducción del original.</p>
+
+      <h3>Logotipo</h3>
+      <p>ARKMAPIX se compone en Instrument Sans peso 500, versales, con tracking de +0.09em. El logotipo se alinea al centro óptico del símbolo con una separación equivalente a una altura de nodo.</p>
+      <div class="note">
+        <p><strong>Excepción sancionada.</strong> El sistema prohíbe versales en toda la comunicación (sección 05), con una sola excepción: el nombre ARKMAPIX, que es nombre propio y se escribe siempre en versales, tanto en el logotipo como en texto corrido, en español y en inglés. Ninguna otra palabra recibe este tratamiento.</p>
+      </div>
+
+      <h3>Lockup de Academy</h3>
+      <p>ARKMAPIX Academy no es una marca aparte: es un lockup. El símbolo y el nombre no cambian; se agrega un filete vertical de 0.5 px en verdegrís con la altura de la versal, y la palabra Academy en peso 400, caja baja con inicial mayúscula, en verdegrís oscuro y sin tracking adicional.</p>
+      <div style="background:#fff;border:.5px solid var(--rule);border-radius:10px;padding:26px;display:flex;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap">
+        <svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Lockup de Academy">
+          <path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#0E3B3E" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="52" cy="38.5" r="4.5" fill="#B87333"/>
+        </svg>
+        <span style="font-size:16px;font-weight:500;letter-spacing:.09em;color:var(--petroleo)">ARKMAPIX</span>
+        <span style="width:.5px;height:20px;background:var(--verdegris)"></span>
+        <span style="font-size:16px;font-weight:400;color:var(--verdegris-dark)">Academy</span>
+      </div>
+      <p class="small muted">La misma estructura aplica a cualquier submarca de servicio que necesite nombrarse por separado. Nunca se crean símbolos, colores ni tipografías alternativas por línea de negocio: la diferenciación se resuelve con el descriptor, no con la identidad.</p>
+
+      <h3>Usos incorrectos</h3>
+      <div class="dd">
+        <div class="dd-item no"><p class="dd-tag">Nunca</p><p class="small" style="margin:0">Reintroducir degradados, sombras, brillos o efectos de profundidad.</p></div>
+        <div class="dd-item no"><p class="dd-tag">Nunca</p><p class="small" style="margin:0">Colorear el asta en cobre. El cobre vive solo en el nodo.</p></div>
+        <div class="dd-item no"><p class="dd-tag">Nunca</p><p class="small" style="margin:0">Rotar, inclinar, estirar o poner en perspectiva el símbolo.</p></div>
+        <div class="dd-item no"><p class="dd-tag">Nunca</p><p class="small" style="margin:0">Colocarlo sobre fotografía o video sin un plano de color detrás.</p></div>
+        <div class="dd-item no"><p class="dd-tag">Nunca</p><p class="small" style="margin:0">Cambiar la tipografía del logotipo o su interletrado.</p></div>
+        <div class="dd-item no"><p class="dd-tag">Nunca</p><p class="small" style="margin:0">Encerrarlo en círculos, marcos o contenedores adicionales.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>Color</h2>
+        <p class="lead">Nueve valores de núcleo y cuatro de soporte. Cada uno tiene un rol asignado; ninguno es intercambiable con otro.</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>Paleta núcleo</h3>
+      <div class="swatches">
+        <div><div class="sw-chip" style="background:#0E3B3E"></div><p class="sw-name">Petróleo</p><p class="sw-hex">#0E3B3E</p><p class="sw-role">Color de marca. Símbolo, titulares, superficies.</p></div>
+        <div><div class="sw-chip" style="background:#0A2426"></div><p class="sw-name">Petróleo profundo</p><p class="sw-hex">#0A2426</p><p class="sw-role">Fondo del registro oscuro: producto, docs, footers.</p></div>
+        <div><div class="sw-chip" style="background:#103235"></div><p class="sw-name">Superficie oscura</p><p class="sw-hex">#103235</p><p class="sw-role">Cards y bloques elevados sobre petróleo profundo.</p></div>
+        <div><div class="sw-chip" style="background:#F4F1EA"></div><p class="sw-name">Hueso</p><p class="sw-hex">#F4F1EA</p><p class="sw-role">Fondo dominante del registro claro.</p></div>
+        <div><div class="sw-chip" style="background:#E9E0D2"></div><p class="sw-name">Beige</p><p class="sw-hex">#E9E0D2</p><p class="sw-role">Superficie secundaria: bloques alternos, destacados.</p></div>
+        <div><div class="sw-chip" style="background:#1C1F1E"></div><p class="sw-name">Grafito</p><p class="sw-hex">#1C1F1E</p><p class="sw-role">Texto de cuerpo sobre fondos claros. Nunca negro puro.</p></div>
+        <div><div class="sw-chip" style="background:#6E8480"></div><p class="sw-name">Verdegrís</p><p class="sw-hex">#6E8480</p><p class="sw-role">Bordes, íconos, filetes. No para texto pequeño.</p></div>
+        <div><div class="sw-chip" style="background:#B87333"></div><p class="sw-name">Cobre</p><p class="sw-hex">#B87333</p><p class="sw-role">Acento. Nodo del símbolo, botones, barras.</p></div>
+        <div><div class="sw-chip" style="background:#8A5522"></div><p class="sw-name">Cobre oscuro</p><p class="sw-hex">#8A5522</p><p class="sw-role">Acento en texto: links, kickers, cifras destacadas.</p></div>
+      </div>
+
+      <h3>Variantes de soporte</h3>
+      <table>
+        <tr><th>Token</th><th>Hex</th><th>Existe porque</th></tr>
+        <tr><td><span class="chip" style="background:#D99A4E"></span>Cobre claro</td><td class="hex">#D99A4E</td><td class="muted">El cobre base no alcanza contraste sobre superficies oscuras.</td></tr>
+        <tr><td><span class="chip" style="background:#4E6360"></span>Verdegrís oscuro</td><td class="hex">#4E6360</td><td class="muted">Texto secundario pequeño sobre hueso, con contraste válido.</td></tr>
+        <tr><td><span class="chip" style="background:#8FA5A1"></span>Verdegrís claro</td><td class="hex">#8FA5A1</td><td class="muted">Texto secundario sobre el registro oscuro.</td></tr>
+        <tr><td><span class="chip" style="background:#1E4A4C"></span>Borde oscuro</td><td class="hex">#1E4A4C</td><td class="muted">Divisores y bordes dentro del registro oscuro.</td></tr>
+      </table>
+
+      <h3>Proporción de uso</h3>
+      <div class="ratio">
+        <div style="background:#F4F1EA;flex:60;color:#4E6360">60 · hueso</div>
+        <div style="background:#0E3B3E;flex:30;color:#8FA5A1">30 · petróleo</div>
+        <div style="background:#B87333;flex:10;color:#FFF6EC">10 · cobre</div>
+      </div>
+      <p class="small muted">El beige y las variantes de verdegrís se reparten dentro del 60 y el 30. El cobre nunca supera el 10%: cuando lo supera, deja de leerse como acento y la marca empieza a parecer una campaña estacional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>Accesibilidad</h2>
+        <p class="lead">Las licitaciones corporativas auditan contraste. Estas combinaciones están verificadas contra WCAG 2.1; las que no aparecen, no están aprobadas.</p>
+      </div>
+    </div>
+    <div class="body">
+      <table>
+        <tr><th>Combinación</th><th>Ratio</th><th>Válido para</th></tr>
+        <tr><td>Grafito sobre hueso</td><td class="hex">14.8:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Petróleo sobre hueso</td><td class="hex">10.7:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Hueso sobre petróleo</td><td class="hex">10.7:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Cobre claro sobre petróleo profundo</td><td class="hex">6.8:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Verdegrís claro sobre petróleo profundo</td><td class="hex">6.4:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Verdegrís oscuro sobre hueso</td><td class="hex">5.5:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Cobre oscuro sobre hueso</td><td class="hex">5.4:1</td><td class="muted">Todo</td></tr>
+        <tr><td>Verdegrís sobre hueso</td><td class="hex">3.5:1</td><td class="muted">Solo bordes, íconos y texto ≥24 px</td></tr>
+        <tr><td>Cobre sobre hueso</td><td class="hex">3.3:1</td><td class="muted">Solo elementos gráficos y texto ≥24 px</td></tr>
+      </table>
+      <div class="note">
+        <p><strong>El error que va a cometer el equipo.</strong> Usar <code>#B87333</code> en un link de texto normal. Da 3.3:1 sobre hueso y falla AA. El cobre base es para el nodo del símbolo, botones, barras y bloques de color; para cualquier texto pequeño de acento la respuesta es siempre <code>#8A5522</code>. Lo mismo con el verdegrís: <code>#6E8480</code> dibuja bordes, <code>#4E6360</code> escribe texto.</p>
+      </div>
+      <p class="small muted">Foco de teclado: anillo de 2 px en cobre oscuro sobre fondos claros y cobre claro sobre fondos oscuros, con 2 px de separación del elemento. Nunca se elimina el indicador de foco. El color nunca es el único portador de significado: los estados en gráficos y tablas se acompañan de forma, trama o etiqueta directa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>Tipografía</h2>
+        <p class="lead">Una grotesca neutra para todo lo que se lee y una monoespaciada para todo lo que se mide. Ese contraste es el rasgo más reconocible del sistema.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="grid2" style="margin-bottom:30px">
+        <div class="card">
+          <p class="kicker">Principal</p>
+          <p style="font-size:30px;font-weight:500;color:var(--petroleo);margin:0 0 4px">Instrument Sans</p>
+          <p class="small muted" style="margin:0">Pesos 400 y 500. Titulares, cuerpo, interfaz. Licencia SIL Open Font, libre para uso comercial. Google Fonts.</p>
+        </div>
+        <div class="card">
+          <p class="kicker">Utilitaria</p>
+          <p class="mono" style="font-size:28px;font-weight:500;color:var(--petroleo);margin:0 0 4px">JetBrains Mono</p>
+          <p class="small muted" style="margin:0">Pesos 400 y 500. Kickers, cifras, etiquetas, código. Cifras tabulares nativas. Licencia SIL Open Font.</p>
+        </div>
+      </div>
+
+      <h3>Escala</h3>
+      <div class="type-row"><div class="type-spec">Display<br>44 / 1.1 / 500<br>tracking −0.02em</div><div style="font-size:44px;font-weight:500;line-height:1.1;letter-spacing:-.02em;color:var(--petroleo)">Arquitecturas que escalan</div></div>
+      <div class="type-row"><div class="type-spec">Título 1<br>32 / 1.15 / 500</div><div style="font-size:32px;font-weight:500;line-height:1.15;color:var(--petroleo)">Medallion en Azure Databricks</div></div>
+      <div class="type-row"><div class="type-spec">Título 2<br>24 / 1.25 / 500</div><div style="font-size:24px;font-weight:500;color:var(--petroleo)">Modelos en producción</div></div>
+      <div class="type-row"><div class="type-spec">Título 3<br>19 / 1.35 / 500</div><div style="font-size:19px;font-weight:500;color:var(--petroleo)">Alcance del diagnóstico</div></div>
+      <div class="type-row"><div class="type-spec">Cuerpo<br>16 / 1.7 / 400</div><div style="max-width:52ch">Diseñamos la capa de datos, entrenamos los modelos y entregamos el software que los sostiene en producción.</div></div>
+      <div class="type-row"><div class="type-spec">Secundario<br>14 / 1.6 / 400</div><div style="font-size:14px;color:var(--verdegris-dark)">Constructora · 15 fuentes · Azure Databricks</div></div>
+      <div class="type-row"><div class="type-spec">Kicker mono<br>11 / 0.14em / versales</div><div class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cobre-dark)">Caso de éxito</div></div>
+      <div class="type-row" style="border-bottom:none"><div class="type-spec">Cifra mono<br>26 / 500 / tabular</div><div class="mono" style="font-size:26px;font-weight:500;color:var(--petroleo)">70<span style="color:var(--cobre-dark)">%</span> <span style="font-size:13px;color:var(--verdegris-dark)">menos tiempo de procesamiento</span></div></div>
+
+      <h3>Composición bilingüe</h3>
+      <p>El sitio y los materiales existen en español e inglés. Los titulares en inglés corren entre 15% y 20% más cortos que su equivalente en español, así que la misma caja produce dos composiciones distintas.</p>
+      <table>
+        <tr><th>Regla</th><th>Español</th><th>Inglés</th></tr>
+        <tr><td>Ancho máximo del display</td><td class="hex">16 ch</td><td class="hex">20 ch</td></tr>
+        <tr><td>Ancho de cuerpo</td><td class="hex">60–70 ch</td><td class="hex">55–65 ch</td></tr>
+        <tr><td>Líneas del display</td><td class="muted" colspan="2">Entre 2 y 3 en ambos idiomas. Si el inglés cae a 1 línea, se reescribe el titular, no se agranda el tipo.</td></tr>
+      </table>
+      <p class="small muted">Los tamaños de la escala no cambian entre idiomas: cambia el ancho de la caja. Las cifras y unidades se mantienen idénticas en ambas versiones para que un mismo caso sea verificable en los dos idiomas.</p>
+
+      <h3>Reglas de composición</h3>
+      <div class="dd">
+        <div class="dd-item ok"><p class="dd-tag">Sí</p><p class="small" style="margin:0">Solo dos pesos: 400 y 500. El 600 y el 700 rompen la sobriedad del sistema.</p></div>
+        <div class="dd-item ok"><p class="dd-tag">Sí</p><p class="small" style="margin:0">Toda cifra que el lector vaya a comparar va en monoespaciada, para que las columnas alineen.</p></div>
+        <div class="dd-item ok"><p class="dd-tag">Sí</p><p class="small" style="margin:0">Versales solo en kickers monoespaciados de 11 px y en el nombre ARKMAPIX.</p></div>
+        <div class="dd-item no"><p class="dd-tag">No</p><p class="small" style="margin:0">Títulos en versales, cursivas para enfatizar, ni subrayado fuera de links.</p></div>
+        <div class="dd-item no"><p class="dd-tag">No</p><p class="small" style="margin:0">Nombres de servicio en Title Case: es "Ingeniería de software", no "Ingeniería de Software".</p></div>
+        <div class="dd-item no"><p class="dd-tag">No</p><p class="small" style="margin:0">Sustituir las familias en plantillas de Office sin actualizar la escala.</p></div>
+      </div>
+      <p class="small muted">Sustitutos donde no se pueden incrustar fuentes: <code>Aptos</code> o <code>Segoe UI</code> para la grotesca y <code>Consolas</code> para la monoespaciada en Windows y Office; <code>Helvetica Neue</code> y <code>SF Mono</code> en macOS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <h2>Los dos registros</h2>
+        <p class="lead">Un solo sistema, dos temperaturas. Es el mecanismo que permite hablarle a un comité de compras y a un equipo de ingeniería sin construir dos marcas.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="grid2">
+        <div>
+          <div class="reg" style="background:var(--hueso);border:.5px solid var(--rule)">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:20px">
+              <svg width="20" height="20" viewBox="0 0 64 64" role="img" aria-label="Símbolo"><path d="M15 54 L32 12 L49 54" fill="none" stroke="#0E3B3E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#0E3B3E" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="38.5" r="5" fill="#B87333"/></svg>
+              <span style="font-size:13px;font-weight:500;letter-spacing:.09em;color:var(--petroleo)">ARKMAPIX</span>
+            </div>
+            <p class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cobre-dark);margin:0 0 8px">PROPUESTA · 2026</p>
+            <p style="font-size:21px;font-weight:500;line-height:1.2;color:var(--petroleo);margin:0 0 16px">Plataforma de datos unificada</p>
+            <div style="border-top:.5px solid var(--rule);padding-top:12px">
+              <div style="display:flex;justify-content:space-between;padding:5px 0"><span class="small">Diagnóstico</span><span class="mono small muted">4 sem</span></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0"><span class="small">Arquitectura</span><span class="mono small muted">6 sem</span></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0"><span class="small">Implementación</span><span class="mono small muted">16 sem</span></div>
+            </div>
+            <div style="margin-top:18px"><span style="background:var(--cobre);color:#FFF8F0;font-size:13px;padding:8px 16px;border-radius:6px">Ver alcance</span></div>
+          </div>
+          <p class="logo-cap" style="text-align:left">Registro claro · propuestas, contratos, comité, papelería, Academy</p>
+        </div>
+        <div>
+          <div class="reg" style="background:var(--petroleo-deep)">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:20px">
+              <svg width="20" height="20" viewBox="0 0 64 64" role="img" aria-label="Símbolo"><path d="M15 54 L32 12 L49 54" fill="none" stroke="#F4F1EA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#F4F1EA" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="38.5" r="5" fill="#D99A4E"/></svg>
+              <span style="font-size:13px;font-weight:500;letter-spacing:.09em;color:var(--hueso)">ARKMAPIX</span>
+            </div>
+            <p class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--cobre-light);margin:0 0 8px">PIPELINE · LIVE</p>
+            <p style="font-size:21px;font-weight:500;line-height:1.2;color:var(--hueso);margin:0 0 16px">Ingesta en tiempo real</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+              <div style="background:var(--petroleo-surface);border-radius:7px;padding:10px 12px"><p style="font-size:11px;color:var(--verdegris-light);margin:0 0 4px">Eventos/s</p><p class="mono" style="font-size:19px;font-weight:500;color:var(--hueso);margin:0">42.8k</p></div>
+              <div style="background:var(--petroleo-surface);border-radius:7px;padding:10px 12px"><p style="font-size:11px;color:var(--verdegris-light);margin:0 0 4px">Errores</p><p class="mono" style="font-size:19px;font-weight:500;color:var(--cobre-light);margin:0">0.03%</p></div>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:5px;height:44px">
+              <div style="flex:1;background:#1D7A72;height:40%;border-radius:2px 2px 0 0"></div>
+              <div style="flex:1;background:#1D7A72;height:66%;border-radius:2px 2px 0 0"></div>
+              <div style="flex:1;background:#1D7A72;height:52%;border-radius:2px 2px 0 0"></div>
+              <div style="flex:1;background:#D99A4E;height:84%;border-radius:2px 2px 0 0"></div>
+              <div style="flex:1;background:#D99A4E;height:100%;border-radius:2px 2px 0 0"></div>
+            </div>
+          </div>
+          <p class="logo-cap" style="text-align:left">Registro oscuro · producto, documentación técnica, demos, eventos</p>
+        </div>
+      </div>
+
+      <table style="margin-top:30px">
+        <tr><th>Decisión</th><th>Registro claro</th><th>Registro oscuro</th></tr>
+        <tr><td>Fondo</td><td class="hex">#F4F1EA</td><td class="hex">#0A2426</td></tr>
+        <tr><td>Texto principal</td><td class="hex">#1C1F1E</td><td class="hex">#F4F1EA</td></tr>
+        <tr><td>Texto secundario</td><td class="hex">#4E6360</td><td class="hex">#8FA5A1</td></tr>
+        <tr><td>Acento</td><td class="hex">#B87333 / #8A5522</td><td class="hex">#D99A4E</td></tr>
+        <tr><td>Superficie elevada</td><td class="hex">#FFFFFF o #E9E0D2</td><td class="hex">#103235</td></tr>
+        <tr><td>Borde</td><td class="hex">rgba(110,132,128,.30)</td><td class="hex">#1E4A4C</td></tr>
+        <tr><td>Nodo del símbolo</td><td class="hex">#B87333</td><td class="hex">#D99A4E</td></tr>
+      </table>
+      <p class="small muted">Los dos registros no se mezclan dentro de una misma pieza. Una propuesta comercial puede cerrar con una sección oscura, pero como bloque completo, nunca como parches alternados. El sitio institucional usa el claro por defecto; servicios técnicos y documentación usan el oscuro por sección completa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <div>
+        <h2>Visualización de datos</h2>
+        <p class="lead">La paleta de datos extiende la marca sin invadirla, y está calibrada para no confundirse con el cromo de Power BI.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="swatches">
+        <div><div class="sw-chip" style="background:#1D7A72"></div><p class="sw-name">Serie 1</p><p class="sw-hex">#1D7A72</p></div>
+        <div><div class="sw-chip" style="background:#B87333"></div><p class="sw-name">Serie 2</p><p class="sw-hex">#B87333</p></div>
+        <div><div class="sw-chip" style="background:#A8781C"></div><p class="sw-name">Serie 3</p><p class="sw-hex">#A8781C</p></div>
+        <div><div class="sw-chip" style="background:#6B4256"></div><p class="sw-name">Serie 4</p><p class="sw-hex">#6B4256</p></div>
+        <div><div class="sw-chip" style="background:#45607A"></div><p class="sw-name">Serie 5</p><p class="sw-hex">#45607A</p></div>
+        <div><div class="sw-chip" style="background:#8C8578"></div><p class="sw-name">Serie 6</p><p class="sw-hex">#8C8578</p></div>
+      </div>
+      <div class="note">
+        <p><strong>Cambio respecto a la v1.0.</strong> La serie 3 pasó de mostaza <code>#D9A521</code> a ocre profundo <code>#A8781C</code>. El valor anterior quedaba demasiado cerca del amarillo corporativo de Power BI, y en un dashboard entregado al cliente nadie podía distinguir si ese color codificaba una categoría o era cromo de la herramienta.</p>
+      </div>
+      <p>El azul pizarra de la serie 5 es deliberado: como categoría de dato funciona, como identidad no. Esa asimetría es la ventaja central del sistema —la marca no compite con sus propios gráficos.</p>
+
+      <h3>Reglas de gráfico</h3>
+      <table>
+        <tr><th>Situación</th><th>Regla</th></tr>
+        <tr><td>Serie única</td><td class="muted">Petróleo <span class="mono">#0E3B3E</span>. El cobre solo destaca el punto que se está argumentando.</td></tr>
+        <tr><td>Comparación de dos</td><td class="muted">Serie 1 y serie 2. Nunca dos verdes ni dos cálidos juntos.</td></tr>
+        <tr><td>Más de seis categorías</td><td class="muted">Agrupar en "otros". La paleta no se amplía con hexadecimales improvisados.</td></tr>
+        <tr><td>Secuencial</td><td class="muted">Rampa de petróleo, cinco pasos: <span class="mono">#0A2426 · #1D4B4D · #4E6360 · #A8A99C · #E9E0D2</span></td></tr>
+        <tr><td>Divergente</td><td class="muted">Petróleo a cobre, con beige como punto neutro central.</td></tr>
+        <tr><td>Alerta o negativo</td><td class="muted">Rojo tierra <span class="mono">#A8402A</span>, reservado y fuera de la escala categórica.</td></tr>
+      </table>
+      <p class="small muted">Toda categoría se acompaña de una segunda señal —etiqueta directa, trama o forma de marcador— para no depender solo del color. Ejes y grillas en verdegrís al 30%; nunca en negro. El tema debe cargarse como archivo de tema en Power BI, no aplicarse gráfico por gráfico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08</div>
+      <div>
+        <h2>Coexistencia con el ecosistema</h2>
+        <p class="lead">ARKMAPIX entrega sobre stack Microsoft, así que la marca convive permanentemente con logos y colores que no controla. Esta sección fija cómo.</p>
+      </div>
+    </div>
+    <div class="body">
+      <p>Azure, Databricks, Fabric y Power BI aparecen en propuestas, láminas de arquitectura, casos y firmas de correo. Sus colores son fuertes, saturados y de uso obligatorio en sus versiones oficiales. El sistema de ARKMAPIX está construido para no competir con ellos, pero hay dos adyacencias que sí generan conflicto.</p>
+
+      <table>
+        <tr><th>Color externo</th><th>Referencia</th><th>Conflicto y regla</th></tr>
+        <tr><td><span class="chip" style="background:#0078D4"></span>Azure</td><td class="hex">#0078D4</td><td class="muted">Sin conflicto. El petróleo se diferencia con claridad; esta distancia es la razón principal de la elección cromática.</td></tr>
+        <tr><td><span class="chip" style="background:#FF3621"></span>Databricks</td><td class="hex">#FF3621</td><td class="muted">Conflicto. Junto al cobre se leen como versiones del mismo color. Nunca adyacentes: mínimo 32 px de separación, y los logos de partner van sobre hueso o blanco.</td></tr>
+        <tr><td><span class="chip" style="background:#F2C811"></span>Power BI</td><td class="hex">#F2C811</td><td class="muted">Conflicto resuelto. Motivó el cambio de la serie 3 a ocre profundo <span class="mono">#A8781C</span> en la paleta de datos.</td></tr>
+        <tr><td><span class="chip" style="background:#117865"></span>Fabric</td><td class="hex">#117865</td><td class="muted">Atención. Es un verde azulado cercano al petróleo. Nunca en el mismo bloque de color: el logo de Fabric va sobre neutro, jamás sobre superficie petróleo.</td></tr>
+      </table>
+
+      <h3>Reglas de convivencia</h3>
+      <div class="dd">
+        <div class="dd-item ok"><p class="dd-tag">Sí</p><p class="small" style="margin:0">Logos de partner en sus colores oficiales, sobre hueso o blanco, en una fila propia.</p></div>
+        <div class="dd-item ok"><p class="dd-tag">Sí</p><p class="small" style="margin:0">Alternativa válida: todos los logos de partner en gris uniforme, tratados como una familia.</p></div>
+        <div class="dd-item ok"><p class="dd-tag">Sí</p><p class="small" style="margin:0">Badges de certificación agrupados en un bloque sobre beige, separados de la marca.</p></div>
+        <div class="dd-item no"><p class="dd-tag">No</p><p class="small" style="margin:0">Recolorear logos de terceros al sistema. Es incorrecto y suele violar sus normas de marca.</p></div>
+        <div class="dd-item no"><p class="dd-tag">No</p><p class="small" style="margin:0">Colocar logos de partner dentro del área de resguardo del símbolo.</p></div>
+        <div class="dd-item no"><p class="dd-tag">No</p><p class="small" style="margin:0">Adoptar el azul de Azure como color de acento propio en láminas técnicas.</p></div>
+      </div>
+
+      <h3>Diagramas de arquitectura</h3>
+      <p>Es el soporte donde más se rompe el sistema, porque los íconos oficiales de servicios de Azure ya vienen coloreados. La regla es que el diagrama se estructura con la marca y se puebla con los íconos del proveedor: contenedores, agrupadores, flechas y etiquetas en petróleo y verdegrís sobre hueso; íconos de servicio en sus colores originales, sin alterar; y el cobre reservado exclusivamente para señalar el componente que se está explicando.</p>
+      <p class="small muted">Un diagrama donde el cobre marca cinco cosas no marca ninguna. Si hay que destacar varios elementos, se secuencian en láminas sucesivas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="s9">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09</div>
+      <div>
+        <h2>Aplicaciones</h2>
+        <p class="lead">Decisiones ya tomadas para los soportes que más se usan, de modo que nadie improvise durante una entrega.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="grid2">
+        <div class="card"><p class="kicker">Sitio web</p><p class="small" style="margin:0">Registro claro por defecto. Hero sobre hueso, un solo botón cobre por vista. Páginas de servicio técnico y documentación en registro oscuro, por sección completa. Radio 8 px en controles, 12 px en cards. Bordes de 0.5 px, nunca sombras difusas.</p></div>
+        <div class="card"><p class="kicker">Presentaciones</p><p class="small" style="margin:0">Portada y cierre en petróleo profundo; cuerpo en hueso. Kicker monoespaciado con sección y fecha arriba a la izquierda. Numeración en mono de 10 px, verdegrís oscuro. Un mensaje por lámina.</p></div>
+        <div class="card"><p class="kicker">Propuestas comerciales</p><p class="small" style="margin:0">Blanco para impresión, hueso para pantalla. Titulares en petróleo, cuerpo en grafito a 11 pt, márgenes de 25 mm. Tablas sin bordes verticales: solo filetes horizontales de 0.5 px en verdegrís. Las cinco etapas del proceso siempre en el mismo orden y con los mismos nombres.</p></div>
+        <div class="card"><p class="kicker">Firma de correo</p><p class="small" style="margin:0">Símbolo a 32 px, nombre en 14 px petróleo, cargo en 13 px verdegrís oscuro, filete de 0.5 px y contacto en 12 px con fuentes sustitutas. Sin banners, sin frases motivacionales, sin logos de partner.</p></div>
+        <div class="card"><p class="kicker">Perfiles sociales</p><p class="small" style="margin:0">Avatar: símbolo sobre petróleo, sin logotipo. Portada de LinkedIn en petróleo profundo con una línea de posicionamiento en hueso. El cobre solo aparece en el nodo.</p></div>
+        <div class="card"><p class="kicker">Academy</p><p class="small" style="margin:0">Registro claro siempre, con beige como superficie de módulo. Lockup de Academy en toda pieza formativa. Certificados en blanco con filete petróleo y nodo cobre; nunca en registro oscuro.</p></div>
+        <div class="card"><p class="kicker">Power BI y notebooks</p><p class="small" style="margin:0">Tema cargado como archivo, no aplicado gráfico por gráfico. Fondo hueso en reportes ejecutivos, petróleo profundo en monitoreo. Cifras en monoespaciada tabular.</p></div>
+        <div class="card"><p class="kicker">Formularios de proveedor</p><p class="small" style="margin:0">Entregar siempre el paquete monocromo en vectorial, EPS y SVG, positivo y negativo, con valores Pantone y CMYK. Es el soporte donde más marcas se rompen.</p></div>
+      </div>
+
+      <h3>Equivalencias de impresión</h3>
+      <table>
+        <tr><th>Color</th><th>HEX</th><th>CMYK aprox.</th><th>Pantone aprox.</th></tr>
+        <tr><td><span class="chip" style="background:#0E3B3E"></span>Petróleo</td><td class="hex">#0E3B3E</td><td class="hex">88 / 51 / 55 / 47</td><td class="hex">3305 C</td></tr>
+        <tr><td><span class="chip" style="background:#B87333"></span>Cobre</td><td class="hex">#B87333</td><td class="hex">24 / 60 / 96 / 8</td><td class="hex">7573 C</td></tr>
+        <tr><td><span class="chip" style="background:#F4F1EA"></span>Hueso</td><td class="hex">#F4F1EA</td><td class="hex">3 / 3 / 8 / 0</td><td class="hex">9184 C</td></tr>
+        <tr><td><span class="chip" style="background:#1C1F1E"></span>Grafito</td><td class="hex">#1C1F1E</td><td class="hex">72 / 61 / 63 / 62</td><td class="hex">Black 6 C</td></tr>
+      </table>
+      <p class="small muted">Los valores Pantone son de referencia. Antes de la primera tirada, validar con prueba de color física sobre el papel definitivo: el cobre vira notablemente en papeles no estucados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10</div>
+      <div>
+        <h2>Voz</h2>
+        <p class="lead">La identidad se cae si el texto no la acompaña. ARKMAPIX tiene los datos para hablar con especificidad; el copy actual todavía no los usa.</p>
+      </div>
+    </div>
+    <div class="body">
+      <p>El material existente contiene resultados verificables —una migración de quince fuentes a arquitectura Medallion con 70% menos tiempo de procesamiento, un agente de revisión de código con 80% menos tiempo de despliegue— pero los titulares principales todavía se apoyan en promesas de categoría que cualquier competidor podría firmar. Esa es la brecha más rentable de cerrar.</p>
+
+      <div class="dd">
+        <div class="dd-item no">
+          <p class="dd-tag">Así no</p>
+          <p class="small" style="margin:0 0 8px">"Transformamos datos en ventajas competitivas."</p>
+          <p class="small muted" style="margin:0">Verdadero para cualquier consultora del mundo. No aporta información.</p>
+        </div>
+        <div class="dd-item ok">
+          <p class="dd-tag">Así</p>
+          <p class="small" style="margin:0 0 8px">"Migramos 15 fuentes a una arquitectura Medallion y bajamos 70% el tiempo de procesamiento."</p>
+          <p class="small muted" style="margin:0">Cifra, alcance y tecnología. Se puede verificar y se puede repetir.</p>
+        </div>
+        <div class="dd-item no">
+          <p class="dd-tag">Así no</p>
+          <p class="small" style="margin:0 0 8px">"Descubre cómo acelerar tu transformación digital."</p>
+          <p class="small muted" style="margin:0">Vocabulario de catálogo. No dice qué pasa si el lector hace clic.</p>
+        </div>
+        <div class="dd-item ok">
+          <p class="dd-tag">Así</p>
+          <p class="small" style="margin:0 0 8px">"Agenda un diagnóstico de arquitectura de 4 semanas."</p>
+          <p class="small muted" style="margin:0">Nombra el entregable y su duración. El lector sabe a qué se compromete.</p>
+        </div>
+      </div>
+
+      <h3>Reglas</h3>
+      <table>
+        <tr><th>Regla</th><th>Detalle</th></tr>
+        <tr><td>Cifra antes que adjetivo</td><td class="muted">Si una afirmación no tiene número, contexto o plazo, se reescribe o se elimina.</td></tr>
+        <tr><td>Nombrar la tecnología</td><td class="muted">Databricks, Fabric, Power BI y Terraform son señales de competencia. Se nombran, no se esconden tras "soluciones cloud".</td></tr>
+        <tr><td>Sentence case</td><td class="muted">Títulos, botones y etiquetas en mayúscula inicial. Única excepción: ARKMAPIX.</td></tr>
+        <tr><td>Verbo primero en acciones</td><td class="muted">"Agendar diagnóstico", no "Contacto". "Ver alcance", no "Más información".</td></tr>
+        <tr><td>Sin vocabulario de catálogo</td><td class="muted">Fuera: potenciar, disruptivo, holístico, de vanguardia, end-to-end, sinergia, journey, transformación digital como promesa suelta.</td></tr>
+        <tr><td>El cliente es el sujeto</td><td class="muted">"Tu equipo opera el modelo sin nosotros", no "entregamos capacitación".</td></tr>
+        <tr><td>Nombrar el límite</td><td class="muted">Decir qué no hace una solución aumenta la credibilidad técnica, no la reduce.</td></tr>
+        <tr><td>Paridad bilingüe</td><td class="muted">Las cifras y los nombres de tecnología son idénticos en ES y EN. Solo cambia la sintaxis.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11</div>
+      <div>
+        <h2>Entrega y gobierno</h2>
+        <p class="lead">El sistema se define en tokens antes de que alguien maquete la primera pantalla. Ese es el punto donde estas identidades se conservan o se degradan.</p>
+      </div>
+    </div>
+    <div class="body">
+      <pre><span class="k">:root</span> {
+  --brand-petroleo: #0E3B3E;
+  --brand-cobre:    #B87333;
+  --text-primary:   #1C1F1E;
+  --text-secondary: #4E6360;
+  --text-accent:    #8A5522;
+  --surface-base:   #F4F1EA;
+  --surface-alt:    #E9E0D2;
+  --border:         rgba(110,132,128,.30);
+}</pre>
+      <p class="small muted" style="margin-top:12px">Archivos completos: <code>tokens.css</code> con las variables de ambos registros y <code>tokens.json</code> en formato de design tokens, listo para Figma, Style Dictionary o Tailwind.</p>
+
+      <h3>Qué debe existir antes de publicar</h3>
+      <table>
+        <tr><th>Entregable</th><th>Formato</th></tr>
+        <tr><td>Símbolo aplanado: principal, negativo, monocromo, tinta plana, favicon</td><td class="muted">SVG y EPS vectorial, más PNG a 1×, 2× y 3×</td></tr>
+        <tr><td>Lockup horizontal y lockup de Academy</td><td class="muted">SVG y EPS, versiones ES y EN idénticas</td></tr>
+        <tr><td>Tokens de color y tipografía</td><td class="muted">CSS, JSON y librería de estilos en Figma</td></tr>
+        <tr><td>Plantillas de presentación</td><td class="muted">Google Slides y PowerPoint: portada, cuerpo, datos, arquitectura, cierre</td></tr>
+        <tr><td>Plantilla de propuesta comercial</td><td class="muted">Google Docs y Word con estilos aplicados, no formato manual</td></tr>
+        <tr><td>Firma de correo</td><td class="muted">HTML con fuentes sustitutas del sistema</td></tr>
+        <tr><td>Tema de Power BI</td><td class="muted">Archivo JSON de tema, versión clara y versión oscura</td></tr>
+        <tr><td>Hoja de estilo para notebooks</td><td class="muted">Matplotlib rcParams o equivalente, con la paleta categórica</td></tr>
+        <tr><td>Plantilla de certificado Academy</td><td class="muted">Formato imprimible y versión digital verificable</td></tr>
+      </table>
+
+      <div class="note">
+        <p><strong>Cómo se degrada un sistema.</strong> No por una decisión mala, sino por tres cobres distintos conviviendo en producción porque nadie definió cuál era el correcto. Asigná una persona responsable de aprobar cualquier valor nuevo, y que la regla sea que un color que no está en este documento no existe.</p>
+      </div>
+      <p class="small muted">Este manual se revisa una vez al año o cuando cambie el posicionamiento comercial. Los cambios se versionan; las excepciones puntuales que no se documentan no se conservan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">12</div>
+      <div>
+        <h2>Migración</h2>
+        <p class="lead">Orden de ejecución para pasar del sistema actual a este, y los arreglos que conviene resolver antes de aplicar identidad nueva encima.</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>Secuencia</h3>
+      <table>
+        <tr><th>Paso</th><th>Acción</th><th>Por qué en este orden</th></tr>
+        <tr><td class="hex">01</td><td>Aplanar el símbolo y generar el paquete completo de versiones</td><td class="muted">Todo lo demás depende del vectorial definitivo</td></tr>
+        <tr><td class="hex">02</td><td>Publicar <code>tokens.css</code> y <code>tokens.json</code> en el repositorio</td><td class="muted">Evita que la primera maqueta fije valores sueltos</td></tr>
+        <tr><td class="hex">03</td><td>Migrar el sitio, empezando por el hero y la navegación</td><td class="muted">Es la pieza más vista y la que fija la percepción</td></tr>
+        <tr><td class="hex">04</td><td>Reescribir el copy de home y servicios con las reglas de la sección 10</td><td class="muted">Se hace junto al rediseño, no después</td></tr>
+        <tr><td class="hex">05</td><td>Plantillas de propuesta y presentación</td><td class="muted">Son las piezas que generan ingreso</td></tr>
+        <tr><td class="hex">06</td><td>Tema de Power BI, firma de correo, perfiles sociales</td><td class="muted">Cierran la coherencia del día a día</td></tr>
+        <tr><td class="hex">07</td><td>Academy: lockup, materiales y certificados</td><td class="muted">Depende de que el sistema base esté estable</td></tr>
+      </table>
+
+      <h3>Arreglos previos detectados</h3>
+      <p>Tres hallazgos del sitio actual que conviene resolver antes o durante la migración, porque afectan cómo se percibe la marca con independencia del diseño.</p>
+      <table>
+        <tr><th>Hallazgo</th><th>Impacto</th></tr>
+        <tr><td>Los contadores de proyectos, países y años de experiencia renderizan en cero en el HTML del servidor</td><td class="muted">Buscadores, crawlers y previsualizaciones leen cero experiencia. Las cifras deben venir en el HTML inicial y animarse desde ahí, no desde cero.</td></tr>
+        <tr><td>Las URL de dos casos no corresponden a su contenido: la constructora vive en <code>retailco-data-platform</code> y el agente de CI/CD en <code>ai-supply-chain</code></td><td class="muted">Afecta la credibilidad si alguien mira la barra de direcciones, y afecta SEO. Corregir con redirección 301 desde las actuales.</td></tr>
+        <tr><td>Erratas en el título y la descripción del caso del agente de CI/CD, incluida una preposición duplicada y una tilde faltante</td><td class="muted">En una consultora que vende rigor técnico, una errata en la página de casos cuesta más que en cualquier otro sitio.</td></tr>
+      </table>
+      <p class="small muted">Ninguno de los tres es un problema de identidad, pero los tres se leen como parte de ella. Vale la pena resolverlos en el mismo ciclo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <svg width="26" height="26" viewBox="0 0 64 64" role="img" aria-label="Símbolo ARKMAPIX"><path d="M15 54 L32 12 L49 54" fill="none" stroke="#F4F1EA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 53 C24 44 40 34 50 38.5" fill="none" stroke="#F4F1EA" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="38.5" r="5" fill="#D99A4E"/></svg>
+      <strong style="letter-spacing:.09em">ARKMAPIX</strong>
+    </div>
+    <p style="margin:0 0 6px">Manual de identidad · Sistema Petróleo y Cobre · v2.0</p>
+    <p class="mono" style="margin:0;font-size:12px">#0E3B3E · #B87333 · Instrument Sans · JetBrains Mono</p>
+  </div>
+</footer>
+
+</body>
+</html>

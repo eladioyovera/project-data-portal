@@ -32,7 +32,8 @@ async function Run({ params, searchParams }: Props) {
       <p>
         <Link href={`/pipelines/${id}`}>← Volver al pipeline</Link>
       </p>
-      <h1>Ejecución {run.run_id}</h1>
+      <p className="kicker">Ejecución</p>
+      <h1 className="mono">{run.run_id}</h1>
       {query.lanzada && (
         <p className="notice notice--ok" role="status" data-testid="run-launched">
           Ejecución lanzada. El estado se actualiza automáticamente.
@@ -45,13 +46,13 @@ async function Run({ params, searchParams }: Props) {
             <RunStatusBadge status={run.status} />
           </dd>
           <dt>Inicio</dt>
-          <dd>{formatDateTime(run.started_at)}</dd>
+          <dd className="figure">{formatDateTime(run.started_at)}</dd>
           <dt>Fin</dt>
-          <dd>{formatDateTime(run.ended_at)}</dd>
+          <dd className="figure">{formatDateTime(run.ended_at)}</dd>
           <dt>Duración</dt>
-          <dd>{formatDuration(run.duration_seconds)}</dd>
+          <dd className="figure">{formatDuration(run.duration_seconds)}</dd>
           <dt>Filas cargadas</dt>
-          <dd>{formatNumber(run.rows_loaded)}</dd>
+          <dd className="figure">{formatNumber(run.rows_loaded)}</dd>
         </dl>
       </section>
       {run.error && (
