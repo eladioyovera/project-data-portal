@@ -33,6 +33,7 @@ class AuditEvent(NewAuditEvent):
 
 class AuditFilters(BaseModel):
     user_oid: str | None = None
+    user_email: str | None = None  # exacto, sin distinguir mayúsculas
     action: AuditAction | None = None
     desde: datetime | None = None
     hasta: datetime | None = None

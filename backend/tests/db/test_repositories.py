@@ -59,6 +59,8 @@ async def test_auditoria_insertar_y_buscar_con_filtros(audit_repository: AuditRe
 
     items, total = await audit_repository.search(AuditFilters(user_oid="u1"), 0, 10)
     assert total == 2
+    _, total = await audit_repository.search(AuditFilters(user_email="U2@Example.org"), 0, 10)
+    assert total == 1  # RF-23: por correo, sin distinguir mayúsculas
     items, total = await audit_repository.search(AuditFilters(action=AuditAction.AUTH_LOGIN), 0, 1)
     assert (total, len(items)) == (2, 1)
     future = datetime.now(UTC) + timedelta(days=1)
