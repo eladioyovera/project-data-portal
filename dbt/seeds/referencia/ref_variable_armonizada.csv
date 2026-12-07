@@ -1,0 +1,21 @@
+portafolio,variable_origen,variable_codigo,variable_nombre,unidad,rango_min,rango_max
+2022,Ventas mensuales (S/),ventas_mensuales,Ventas mensuales,S/,0,20000
+2022,Ingreso mensual del hogar,ingreso_hogar,Ingreso mensual del hogar,S/,0,10000
+2022,N° de clientes,numero_clientes,Número de clientes al mes,clientes,0,500
+2022,Valor activos productivos,activos_productivos,Valor de activos productivos,S/,0,100000
+2022,¿Accedió a crédito? (1=Sí),acceso_credito,Acceso a crédito,1 = sí,0,1
+2023,VENTAS MES S/.,ventas_mensuales,Ventas mensuales,S/,0,20000
+2023,INGRESO HOGAR,ingreso_hogar,Ingreso mensual del hogar,S/,0,10000
+2023,NRO CLIENTES,numero_clientes,Número de clientes al mes,clientes,0,500
+2023,ACTIVOS (S/),activos_productivos,Valor de activos productivos,S/,0,100000
+2023,CREDITO (1/0),acceso_credito,Acceso a crédito,1 = sí,0,1
+2024,ventas_mensuales,ventas_mensuales,Ventas mensuales,S/,0,20000
+2024,ingreso_hogar_mensual,ingreso_hogar,Ingreso mensual del hogar,S/,0,10000
+2024,clientes_mes,numero_clientes,Número de clientes al mes,clientes,0,500
+2024,activos_productivos,activos_productivos,Valor de activos productivos,S/,0,100000
+2024,acceso_credito,acceso_credito,Acceso a crédito,1 = sí,0,1
+2025,Ventas mensuales (S/),ventas_mensuales,Ventas mensuales,S/,0,20000
+2025,Ingreso mensual del hogar,ingreso_hogar,Ingreso mensual del hogar,S/,0,10000
+2025,N° de clientes,numero_clientes,Número de clientes al mes,clientes,0,500
+2025,Valor activos productivos,activos_productivos,Valor de activos productivos,S/,0,100000
+2025,¿Accedió a crédito? (1=Sí),acceso_credito,Acceso a crédito,1 = sí,0,1

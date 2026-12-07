@@ -1,0 +1,10 @@
+codigo,nombre,tipo,formula,fuente,periodicidad,responsable,unidad
+IO-01,Avance financiero,operativo,Monto desembolsado / monto aprobado,fact_desembolso; dim_proyecto,Mensual,Unidad de proyectos,%
+IO-02,Rendición de cuentas,operativo,Monto rendido / monto desembolsado,fact_desembolso,Mensual,Unidad de administración,%
+IO-03,Días promedio de rendición,operativo,Promedio de (fecha de rendición − fecha de desembolso) en rendiciones coherentes,fact_desembolso,Mensual,Unidad de administración,días
+IO-04,Proyectos paralizados,operativo,Proyectos paralizados / proyectos en ejecución o paralizados,dim_proyecto,Mensual,Unidad de proyectos,%
+IO-05,Emprendimientos consolidados,operativo,Emprendimientos con nivel Consolidado / emprendimientos,dim_emprendimiento,Mensual,Unidad de emprendimientos,%
+IR-01,Variación de ventas mensuales,resultado,(Promedio salida − promedio base) / promedio base en emprendimientos con ambas mediciones válidas,fact_linea_base; fact_linea_salida,Por portafolio,Unidad de seguimiento y evaluación,%
+IR-02,Variación del ingreso del hogar,resultado,(Promedio salida − promedio base) / promedio base,fact_linea_base; fact_linea_salida,Por portafolio,Unidad de seguimiento y evaluación,%
+IR-03,Emprendimientos que mejoran sus ventas,resultado,Emprendimientos con ventas de salida > ventas de base / emprendimientos con ambas mediciones,fact_linea_base; fact_linea_salida,Por portafolio,Unidad de seguimiento y evaluación,%
+IR-04,Cambio en acceso a crédito,resultado,% con crédito en la salida − % con crédito en la base,fact_linea_base; fact_linea_salida,Por portafolio,Unidad de seguimiento y evaluación,puntos porcentuales

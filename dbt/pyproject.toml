@@ -1,0 +1,25 @@
+[project]
+name = "portal-datos-dbt"
+version = "0.1.0"
+description = "Modelo de datos bronze → silver → gold de Dark (ADR-0009, ADR-0019)"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core>=1.12,<1.13",
+    "dbt-duckdb>=1.11,<1.12",
+    "dbt-databricks>=1.13,<1.14",
+    # Misma versión que el backend: el archivo DuckDB debe ser legible por él (ADR-0019).
+    "duckdb==2.0.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
