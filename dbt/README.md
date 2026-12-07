@@ -28,6 +28,18 @@ Los problemas inyectados a propósito (formatos, duplicados, nulos, fuera de ran
 calidad variable) hacen que el build termine con **4 advertencias esperadas** (`WARN`): son las
 que el portal muestra en calidad (RF-09, RF-10).
 
+## Catálogo mock del backend
+El Mock de Unity Catalog del backend se genera desde este proyecto (ADR-0021): descripciones,
+propietarios (`meta.propietario`), columnas con su etiqueta `sensible` y linaje entre tablas
+físicas. Después de cambiar modelos, fuentes o su documentación:
+
+```bash
+uv run dbt docs generate --target local
+uv run python scripts/exportar_catalogo.py   # escribe backend/app/integrations/catalog/mock_catalog.json
+```
+
+La CI ejecuta `--check` y falla si el JSON no coincide con el proyecto.
+
 ## Estructura
 - `models/staging/`: estandarización por fuente (efímeros, no crean tablas).
 - `models/silver/`: dimensiones, hechos, `bridge_entidad_fuente`, `quality_metrics`,

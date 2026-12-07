@@ -91,6 +91,7 @@ npx playwright install chromium && npm run e2e      # e2e contra el stack de doc
 # dbt (local, DuckDB con datos sintéticos; ADR-0019)
 cd dbt && uv sync && export DBT_PROFILES_DIR=. && uv run dbt deps && uv run dbt build --target local
 uv run python scripts/generar_sinteticos.py         # regenerar seeds (no editar los CSV a mano)
+uv run dbt docs generate --target local && uv run python scripts/exportar_catalogo.py  # catálogo mock del backend (ADR-0021)
 # dbt (Databricks, requiere credenciales y DBT_HASH_SALT)
 cd dbt && uv run dbt build --target dev
 

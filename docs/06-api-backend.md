@@ -89,10 +89,17 @@ Ejemplo de respuesta de `GET /pipelines`:
 ### 3.3 Calidad
 | Método | Ruta | Roles | RF | Descripción |
 |---|---|---|---|---|
-| GET | `/quality/tests` | admin, data_engineer, analyst | RF-09 | Resultados de tests dbt (filtros: modelo, estado, fecha) |
-| GET | `/quality/metrics` | admin, data_engineer, analyst | RF-10 | Métricas por tabla y ejecución |
-| GET | `/quality/duplicates` | admin, data_engineer | RF-11 | Candidatos a duplicado; datos personales enmascarados salvo para `data_engineer`, que genera `data.view_sensitive` |
+| GET | `/quality/runs` | admin, data_engineer, analyst | RF-09 | Últimas 20 ejecuciones de dbt con totales por estado (S-30) |
+| GET | `/quality/tests` | admin, data_engineer, analyst | RF-09 | Pruebas de una ejecución, paginadas (filtros: `invocation_id`, que por defecto es la última; `status`; `model`) |
+| GET | `/quality/metrics` | admin, data_engineer, analyst | RF-10 | Métricas por tabla en el último lote, con la tendencia de los 6 últimos lotes |
+| GET | `/quality/duplicates` | admin, data_engineer | RF-11 | Candidatos a duplicado, paginados y **enmascarados por defecto**. Con `revelar=true` (solo `data_engineer`; otro rol recibe 403) se devuelven sin máscara tras registrar `data.view_sensitive` (ADR-0020, S-28) |
 | PATCH | `/quality/duplicates/{id}` | admin, data_engineer | RF-12 | Confirmar o descartar (`{"status":"confirmado"}`) |
+
+Notas (módulo `calidad`):
+- Lee del almacén (`WarehouseClient`) las tablas que escribe dbt: `silver.quality_test_results`, `silver.quality_metrics`, `silver.quality_duplicate_candidates` con `dim_persona` y `dim_ubigeo` (ADR-0019). En modo mock es el DuckDB del servicio `dbt` de compose (ADR-0021). Si el almacén no responde, 502 `EXTERNAL_PLATFORM_UNAVAILABLE` sin detalles del motor.
+- `TestPage`: `{"items": [{"test", "model", "column", "status": "pass|warn|fail|error|skipped", "severity", "failures", "message", "duration_seconds"}], "total", "page", "page_size", "run": RunSummary | null, "models": [...]}`; fallas y errores primero. `RunSummary`: `{"invocation_id", "executed_at", "total", "passed", "warnings", "failed"}`.
+- `TableMetrics`: `{"table", "source", "latest": Metric, "trend": [Metric]}`, con `Metric` = `{"ingest_id", "ingest_ts", "rows", "duplicates", "rows_with_nulls", "out_of_range", "pct_duplicates", "pct_nulls", "pct_out_of_range", "pct_completeness"}`.
+- `DuplicatePage`: `{"items": [{"id", "score", "ubigeo", "district", "status", "detected_at", "person_a": PersonView, "person_b": PersonView}], "total", "page", "page_size", "masked", "can_reveal"}`. `PersonView`: `{"name", "birth", "has_document", "sources"}`. Enmascarado: iniciales de cada palabra (`Q••• M••• R•••`) y solo el año de nacimiento. El evento de auditoría guarda página y cantidad de registros, nunca los valores. Si la auditoría falla, 503 y no se devuelven datos.
 
 ### 3.4 Catálogo
 | Método | Ruta | Roles | RF | Descripción |
@@ -100,7 +107,14 @@ Ejemplo de respuesta de `GET /pipelines`:
 | GET | `/catalog/tree` | Todos excepto viewer | RF-13 | Catálogos, esquemas y tablas |
 | GET | `/catalog/tables/{full_name}` | Todos excepto viewer | RF-13, RF-16 | Metadatos, columnas y etiquetas |
 | GET | `/catalog/tables/{full_name}/lineage` | Todos excepto viewer | RF-14 | Linaje aguas arriba y abajo |
-| GET | `/catalog/search?q=` | Todos excepto viewer | RF-15 | Búsqueda de tablas y columnas |
+| GET | `/catalog/search?q=` | Todos excepto viewer | RF-15 | Búsqueda de tablas y columnas (2 a 100 caracteres; sin distinguir tildes ni mayúsculas; hasta 20 resultados) |
+
+Notas (módulo `catalogo`):
+- Solo metadatos, nunca valores: ver el catálogo no genera `data.view_sensitive` (ADR-0020, S-06, S-29). En modo mock, el catálogo se genera desde los artefactos de dbt (`dbt/scripts/exportar_catalogo.py`, ADR-0021).
+- `full_name` es `catalogo.esquema.tabla` (cada parte `[A-Za-z0-9_]`); otro formato devuelve 400 y una tabla inexistente, 404.
+- `TableDetail`: `{"full_name", "name", "catalog", "schema_name", "description", "owner", "has_sensitive_columns", "columns": [{"name", "data_type", "description", "sensitive", "restricted"}]}`. `restricted` es `true` en las columnas sensibles para todo rol distinto de `data_engineer`.
+- `Lineage`: `{"table", "nodes": [{"full_name", "name", "schema_name", "level"}], "edges": [{"source", "target"}]}`. `level` < 0 aguas arriba, 0 la tabla consultada, > 0 aguas abajo; es el camino más largo, así cada arista avanza al menos un nivel. Los modelos efímeros de dbt no aparecen: el linaje une las tablas físicas.
+- `SearchResult`: `{"full_name", "name", "schema_name", "description", "matched_columns"}`; primero las tablas cuyo nombre coincide.
 
 ### 3.5 Tableros y reportes
 | Método | Ruta | Roles | RF | Descripción |
