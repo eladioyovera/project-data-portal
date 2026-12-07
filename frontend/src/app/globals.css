@@ -479,3 +479,184 @@ td.num,
   color: var(--text-muted);
   font-size: 13px;
 }
+
+/* Subnavegación de un módulo (calidad) */
+.subnav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border-bottom: var(--rule);
+}
+.subnav a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.subnav a:hover {
+  color: var(--text);
+}
+.subnav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: var(--weight-medium);
+  border-bottom-color: var(--accent);
+}
+
+/* Filtros y búsqueda (formularios GET) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.25rem;
+}
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.filters select,
+.filters input {
+  min-width: 12rem;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--rule);
+  border-radius: var(--radius-control);
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: 14px;
+}
+.filters input[type="search"] {
+  min-width: 22rem;
+}
+
+/* Cifras resumen */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 0;
+}
+.stats dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.stats dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.6rem;
+}
+
+/* Tendencia por lote (RF-10) */
+.sparkline polyline {
+  stroke: var(--data-1);
+  stroke-width: 1.5;
+}
+.sparkline circle {
+  fill: var(--accent);
+}
+
+/* Datos personales (RF-11, ADR-0020) */
+.privacy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.privacy p {
+  margin: 0;
+  max-width: 48rem;
+}
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.person__name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* Catálogo (RF-13, RF-15) */
+.schema summary {
+  cursor: pointer;
+}
+.catalog-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.catalog-list li {
+  padding: 0.55rem 0;
+  border-top: var(--rule);
+}
+.catalog-list p {
+  margin: 0.2rem 0 0;
+}
+.tag--sensitive {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tag--restricted {
+  border-color: var(--state-error);
+  color: var(--text);
+}
+
+/* Linaje (RF-14) */
+.lineage {
+  overflow-x: auto;
+  padding: 0.75rem 0;
+}
+.lineage__edge {
+  fill: none;
+  stroke: var(--verdegris);
+  stroke-width: 1.25;
+}
+.lineage__node {
+  fill: var(--surface-strong);
+  stroke: var(--border);
+}
+.lineage__node--bronze {
+  stroke: var(--data-2);
+}
+.lineage__node--silver {
+  stroke: var(--verdegris-light);
+}
+.lineage__node--gold {
+  stroke: var(--data-3);
+}
+.lineage__node--current {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.lineage__schema {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lineage__name {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.lineage-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+.lineage-lists h3 {
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+}
+.lineage-lists ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
