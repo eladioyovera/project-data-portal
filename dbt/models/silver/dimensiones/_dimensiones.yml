@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: dim_persona
+    description: >
+      Usuarios y hogares únicos tras la resolución de entidades. Contiene datos personales:
+      el documento solo como hash; nombre y fecha de nacimiento marcados sensibles (RF-16).
+    config: {meta: {sensible: true}}
+    columns:
+      - name: persona_sk
+        data_tests: [unique, not_null]
+      - name: documento_hash
+        description: SHA-256 con sal del documento (RNF-03). Nulo si ninguna fuente lo trae.
+        config: {meta: {sensible: true}}
+        data_tests:
+          - unique
+      - name: nombre_completo
+        description: Apellidos y nombres normalizados (mayúsculas, sin tildes).
+        config: {meta: {sensible: true}}
+        data_tests: [not_null]
+      - name: fecha_nacimiento
+        config: {meta: {sensible: true}}
+      - name: ubigeo
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_ubigeo')
+                field: ubigeo
+      - name: fuentes_origen
+        description: Número de fuentes distintas en que aparece la persona.
+    data_tests:
+      - porcentaje_maximo:
+          name: dim_persona_pct_sin_documento
+          arguments:
+            condicion: documento_hash is null
+            maximo: 2
+          config: {severity: warn}
+
+  - name: dim_ubigeo
+    columns:
+      - name: ubigeo
+        data_tests: [unique, not_null]
+
+  - name: dim_tiempo
+    columns:
+      - name: fecha
+        data_tests: [unique, not_null]
+
+  - name: dim_agente
+    columns:
+      - name: agente_sk
+        data_tests: [unique, not_null]
+      - name: tipo
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Promotor, Supervisor, Yachachiq]
+
+  - name: dim_nucleo_ejecutor
+    columns:
+      - name: nucleo_sk
+        data_tests: [unique, not_null]
+
+  - name: dim_portafolio
+    columns:
+      - name: portafolio_sk
+        data_tests: [unique, not_null]
+      - name: anio
+        data_tests: [unique, not_null]
+
+  - name: dim_proyecto
+    columns:
+      - name: proyecto_sk
+        data_tests: [unique, not_null]
+      - name: nucleo_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_nucleo_ejecutor')
+                field: nucleo_sk
+      - name: portafolio_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_portafolio')
+                field: portafolio_sk
+      - name: agente_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_agente')
+                field: agente_sk
+      - name: estado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [EN EJECUCION, PARALIZADO, CONCLUIDO]
+      - name: fecha_inicio
+        data_tests:
+          - fechas_coherentes:
+              name: dim_proyecto_fin_posterior_al_inicio
+              arguments:
+                fecha_posterior: fecha_fin_programada
+
+  - name: dim_emprendimiento
+    columns:
+      - name: emprendimiento_sk
+        data_tests: [unique, not_null]
+      - name: codigo_emprendimiento
+        data_tests: [unique, not_null]
+      - name: linea
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Agropecuaria, Transformación, Servicios, Comercio]
+      - name: tipo
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Individual, Asociativo]
+      - name: nivel_avance
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Inicial, En desarrollo, Consolidado]
+      - name: proyecto_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_proyecto')
+                field: proyecto_sk
+      - name: persona_sk_responsable
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_persona')
+                field: persona_sk

@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: fact_linea_base
+    description: Variables de línea base por emprendimiento, portafolio y variable armonizada.
+    columns: &columnas_linea
+      - name: emprendimiento_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_emprendimiento')
+                field: emprendimiento_sk
+      - name: portafolio_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_portafolio')
+                field: portafolio_sk
+      - name: variable_codigo
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ventas_mensuales, ingreso_hogar, numero_clientes, activos_productivos, acceso_credito]
+      - name: valor
+        description: Valor numérico; nulo si el original es no numérico o está fuera de rango.
+      - name: fuera_de_rango
+        description: El valor original no es numérico o está fuera del rango de ref_variable_armonizada.
+    data_tests: &tests_linea
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [emprendimiento_sk, portafolio_sk, variable_codigo]
+      - porcentaje_maximo:
+          arguments:
+            condicion: fuera_de_rango
+            maximo: 1
+          config: {severity: warn}
+
+  - name: fact_linea_salida
+    description: Variables de línea de salida por emprendimiento, portafolio y variable armonizada.
+    columns: *columnas_linea
+    data_tests: *tests_linea
+
+  - name: fact_avance_emprendimiento
+    description: Historial de nivel de avance (visitas de seguimiento).
+    columns:
+      - name: emprendimiento_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_emprendimiento')
+                field: emprendimiento_sk
+      - name: fecha
+        data_tests: [not_null]
+      - name: nivel_avance
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Inicial, En desarrollo, Consolidado]
+      - name: agente_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_agente')
+                field: agente_sk
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [emprendimiento_sk, fecha]
+
+  - name: fact_desembolso
+    description: Transferencias y rendiciones, una fila por desembolso.
+    columns:
+      - name: desembolso_sk
+        data_tests: [unique, not_null]
+      - name: proyecto_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_proyecto')
+                field: proyecto_sk
+      - name: monto_desembolsado
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: fecha_desembolso
+        data_tests:
+          - not_null
+          - fechas_coherentes:
+              name: fact_desembolso_rendicion_posterior
+              arguments:
+                fecha_posterior: fecha_rendicion
+              config: {severity: warn}

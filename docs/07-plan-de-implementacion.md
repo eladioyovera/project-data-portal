@@ -77,6 +77,8 @@ La convocatoria cierra el 14-dic-2026 y exige un producto funcional. H1 ejecuta 
 
 **Terminado cuando:** `dbt build --target local` corre completo con datos sintéticos y los tests pasan; el proyecto compila también para el target `dev` (Databricks).
 
+**Implementado** (rama `feat/fase-3-dbt`, ADR-0019): proyecto `dbt/` con `uv`; generador determinista de bronze sintético (10 tablas, ≈ 7 900 filas, 6 lotes de ingesta); staging efímero; 8 dimensiones, 4 hechos, `bridge_entidad_fuente` con resolución por documento, coincidencia exacta o sin resolver; `quality_metrics`, `quality_duplicate_candidates` y `quality_test_results` (hook); 4 modelos gold y definiciones de indicadores; 103 pruebas de datos (4 advertencias de calidad esperadas) y 2 unit tests; compilación para Databricks sin conexión; job `dbt` en CI.
+
 ## Fase 4 — Calidad y catálogo
 **Tareas**
 1. `quality`: endpoints y pantallas de tests, métricas y duplicados.

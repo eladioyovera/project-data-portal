@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: quality_metrics
+    description: >
+      RF-10: duplicados, nulos, fuera de rango y completitud por tabla bronze, fuente y lote de
+      ingesta (S-24). La tendencia se lee ordenando por ingest_ts.
+    columns:
+      - name: metrica_id
+        data_tests: [unique, not_null]
+      - name: filas
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: >-
+              pct_duplicados between 0 and 100 and pct_nulos between 0 and 100
+              and pct_fuera_de_rango between 0 and 100 and pct_completitud between 0 and 100
+
+  - name: quality_duplicate_candidates
+    description: >
+      RF-11: pares de personas posiblemente duplicadas con su puntaje (S-25). El portal enmascara
+      los datos personales salvo para data_engineer y audita su consulta sin enmascarar.
+    columns:
+      - name: candidato_id
+        data_tests: [unique, not_null]
+      - name: persona_sk_a
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_persona')
+                field: persona_sk
+      - name: persona_sk_b
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_persona')
+                field: persona_sk
+      - name: puntaje
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: "{{ var('umbral_duplicado') }}"
+                max_value: 1
+      - name: estado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pendiente, confirmado, descartado]
+
+unit_tests:
+  - name: candidatos_solo_con_nombre_similar_en_el_mismo_bloque
+    description: >
+      S-25: mismo distrito y año de nacimiento, al menos uno sin documento y nombre similar.
+    model: quality_duplicate_candidates
+    given:
+      - input: ref('dim_persona')
+        rows:
+          - {persona_sk: a, documento_hash: h1, nombre_completo: QUISPE MAMANI ROSA, ubigeo: "050101", fecha_nacimiento: 1980-01-02, fuentes_origen: 1}
+          - {persona_sk: b, documento_hash: null, nombre_completo: QUISPE MAMAMI ROSA, ubigeo: "050101", fecha_nacimiento: 1980-06-30, fuentes_origen: 1}
+          - {persona_sk: c, documento_hash: h3, nombre_completo: QUISPE MAMANI ROSA, ubigeo: "050101", fecha_nacimiento: 1980-03-03, fuentes_origen: 1}
+          - {persona_sk: d, documento_hash: null, nombre_completo: QUISPE MAMANI ROSA, ubigeo: "090101", fecha_nacimiento: 1980-01-02, fuentes_origen: 1}
+          - {persona_sk: e, documento_hash: null, nombre_completo: HUAMAN TORRES JUAN, ubigeo: "050101", fecha_nacimiento: 1980-01-02, fuentes_origen: 1}
+    expect:
+      rows:
+        - {persona_sk_a: a, persona_sk_b: b, puntaje: 0.944}
+        - {persona_sk_a: b, persona_sk_b: c, puntaje: 0.944}

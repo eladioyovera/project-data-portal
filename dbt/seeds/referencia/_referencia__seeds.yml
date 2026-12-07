@@ -1,0 +1,29 @@
+version: 2
+
+seeds:
+  - name: ref_ubigeo
+    description: Distritos de muestra (referenciales; validar contra el ubigeo del INEI, S-23).
+    config:
+      column_types:
+        ubigeo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+    columns:
+      - name: ubigeo
+        data_tests: [unique, not_null]
+  - name: ref_variable_armonizada
+    description: >
+      Diccionario que mapea las etiquetas de variables de cada portafolio a un código común,
+      con unidad y rango válido (doc 05 §3.3, S-26).
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [portafolio, variable_origen]
+  - name: ref_indicador_definicion
+    description: Definición de cada indicador operativo y de resultado (RF-20, S-27).
+    columns:
+      - name: codigo
+        data_tests: [unique, not_null]
+      - name: tipo
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [operativo, resultado]

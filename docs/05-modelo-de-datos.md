@@ -19,7 +19,9 @@ foncodes_dev / foncodes_prod            (catálogo por entorno)
 ```
 
 ### 1.1 Entorno local (DuckDB)
-En local (target dbt `local`) se usa un archivo DuckDB con los mismos esquemas `bronze`, `silver` y `gold` y los mismos nombres de tabla. Bronze se llena con **datos sintéticos** (seeds de dbt o un generador en `dbt/scripts/`), nunca con datos reales. Las macros de dbt específicas de un motor se escriben con `adapter.dispatch` para que el proyecto compile en DuckDB y en Databricks.
+En local (target dbt `local`) se usa un archivo DuckDB con los mismos esquemas `bronze`, `silver` y `gold` y los mismos nombres de tabla. Bronze se llena con **datos sintéticos**: seeds generados por `dbt/scripts/generar_sinteticos.py` (determinista, versionado), nunca con datos reales. Los modelos leen bronze con la macro `bronze()`: el seed en local y `source()` en Databricks. Las macros de dbt específicas de un motor se escriben con `adapter.dispatch` para que el proyecto compile en DuckDB y en Databricks (ADR-0019).
+
+Tablas bronze sintéticas (S-23): `sgp_usuarios`, `sgp_agentes`, `sgp_nucleos_ejecutores`, `sgp_proyectos`, `sgp_emprendimientos`, `sgp_desembolsos`, `excel_padron_participantes`, `excel_linea_base`, `excel_linea_salida`, `drive_seguimiento_emprendimientos`. Llegan en seis lotes de ingesta semanales con calidad variable.
 
 ## 2. Capa bronze
 - Copia fiel de la fuente, sin transformar.
@@ -58,16 +60,16 @@ En local (target dbt `local`) se usa un archivo DuckDB con los mismos esquemas `
 ### 3.3 Reglas de depuración (dbt)
 - **Estandarización:** mayúsculas/minúsculas, tildes, espacios, formatos de fecha y de documento.
 - **Deduplicación:** clave natural (documento o código) y, si falta, coincidencia aproximada (nombre y ubigeo y fecha de nacimiento) con puntaje de similitud.
-- **Resolución de entidades:** tabla puente `bridge_entidad_fuente` que vincula cada registro de cada fuente con su entidad única.
+- **Resolución de entidades:** tabla puente `bridge_entidad_fuente` que vincula cada registro de cada fuente con su entidad única y el método usado: `documento` (clave natural), `exacto` (sin documento, mismo nombre, fecha de nacimiento y ubigeo) o `unico` (sin resolver; puede generar un candidato a duplicado, S-25).
 - **Seudonimización:** el documento de identidad se almacena como hash; el dato original solo en bronze con acceso restringido.
 - **Armonización de variables:** diccionario `ref_variable_armonizada` que mapea variables de línea base y salida entre portafolios.
 
 ### 3.4 Tablas de calidad
 | Tabla | Descripción |
 |---|---|
-| `quality_test_results` | Resultado por test de dbt, modelo y ejecución |
-| `quality_metrics` | Duplicados, nulos, rangos y completitud por tabla y ejecución |
-| `quality_duplicate_candidates` | Pares candidatos con puntaje y estado (`pendiente`, `confirmado`, `descartado`) |
+| `quality_test_results` | Resultado por test de dbt, modelo y ejecución: `invocation_id`, `ejecutado_en`, `prueba`, `modelo`, `columna`, `estado` (pass/warn/fail/error), `severidad`, `fallas`, `mensaje`, `duracion_segundos`. La llenan los hooks del proyecto y se acumula entre ejecuciones |
+| `quality_metrics` | Por tabla bronze, fuente y lote de ingesta (S-24): `filas`, `duplicados`, `filas_con_nulos`, `fuera_de_rango` y sus porcentajes, y `pct_completitud` |
+| `quality_duplicate_candidates` | Pares `persona_sk_a`/`persona_sk_b` con `puntaje` (Levenshtein normalizado ≥ 0.85), `ubigeo`, `criterio`, `estado` (`pendiente`, `confirmado`, `descartado`) y `detectado_en` |
 
 ## 4. Capa gold (indicadores)
 
@@ -77,7 +79,9 @@ En local (target dbt `local`) se usa un archivo DuckDB con los mismos esquemas `
 | `mart_resultados_portafolio` | Línea base vs. salida por variable y portafolio | RF-19 |
 | `ind_operativos` | Avance de ejecución, desembolsos, plazos y rendición | RF-20 |
 | `ind_resultado` | Cambios medidos entre línea base y salida | RF-20 |
-| `ref_indicador_definicion` | Nombre, fórmula, fuente, periodicidad y responsable de cada indicador | RF-20 |
+| `ref_indicador_definicion` | Nombre, fórmula, fuente, periodicidad y responsable de cada indicador (propuesta, S-27) | RF-20 |
+
+`ind_operativos` e `ind_resultado` tienen una fila por indicador y portafolio, con `valor`, `unidad` y `fecha_corte` (variable `fecha_corte` de dbt, fija en la demo).
 
 ## 5. Pruebas de dbt obligatorias
 - `unique` y `not_null` en todas las claves.

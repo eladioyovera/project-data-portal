@@ -1,0 +1,161 @@
+# Seeds de dbt (ADR-0019). Bronze: todo texto, tal como llega de la fuente (doc 05 §2).
+# Generado por scripts/generar_sinteticos.py; no editar a mano los CSV.
+version: 2
+
+seeds:
+  - name: drive_seguimiento_emprendimientos
+    description: Bronze sintético de DRIVE (drive_seguimiento_emprendimientos).
+    config:
+      column_types:
+        codigo_emprendimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_visita: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nivel_avance: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        agente_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        observaciones: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: excel_linea_base
+    description: Bronze sintético de EXCEL (excel_linea_base).
+    config:
+      column_types:
+        codigo_emprendimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        portafolio: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        variable: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        valor: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_medicion: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: excel_linea_salida
+    description: Bronze sintético de EXCEL (excel_linea_salida).
+    config:
+      column_types:
+        codigo_emprendimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        portafolio: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        variable: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        valor: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_medicion: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: excel_padron_participantes
+    description: Bronze sintético de EXCEL (excel_padron_participantes).
+    config:
+      column_types:
+        fila: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        codigo_emprendimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        dni: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nombre_completo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_nac: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        ubigeo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: sgp_agentes
+    description: Bronze sintético de SGP (sgp_agentes).
+    config:
+      column_types:
+        agente_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nombres_apellidos: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        tipo_agente: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        ubigeo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        estado: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: sgp_desembolsos
+    description: Bronze sintético de SGP (sgp_desembolsos).
+    config:
+      column_types:
+        desembolso_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        proyecto_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_desembolso: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        monto_desembolsado: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        monto_rendido: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_rendicion: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: sgp_emprendimientos
+    description: Bronze sintético de SGP (sgp_emprendimientos).
+    config:
+      column_types:
+        emprendimiento_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        codigo_emprendimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        proyecto_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nombre_emprendimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        linea: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        tipo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nivel_avance: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_inicio: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        usuario_id_responsable: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: sgp_nucleos_ejecutores
+    description: Bronze sintético de SGP (sgp_nucleos_ejecutores).
+    config:
+      column_types:
+        nucleo_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nombre_nucleo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        ubigeo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_constitucion: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: sgp_proyectos
+    description: Bronze sintético de SGP (sgp_proyectos).
+    config:
+      column_types:
+        proyecto_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        codigo_proyecto: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nombre_proyecto: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nucleo_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        portafolio: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        monto_aprobado: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_inicio: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_fin_programada: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        estado: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        agente_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+  - name: sgp_usuarios
+    description: Bronze sintético de SGP (sgp_usuarios).
+    config:
+      column_types:
+        usuario_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        tipo_documento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        numero_documento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        nombres: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        apellido_paterno: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        apellido_materno: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_nacimiento: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        sexo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        ubigeo: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        rol_hogar: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        fecha_registro: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_id: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _ingest_ts: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_system: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _source_file: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
+        _row_hash: "{{ 'string' if target.type == 'databricks' else 'varchar' }}"
