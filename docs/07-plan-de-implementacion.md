@@ -87,6 +87,8 @@ La convocatoria cierra el 14-dic-2026 y exige un producto funcional. H1 ejecuta 
 
 **Terminado cuando:** un analista navega el catálogo, ve el linaje de un indicador y no puede ver columnas sensibles.
 
+**Estado H1 (6-dic-2026):** hecho el subconjunto H1 (RF-09, RF-10, RF-11, RF-13, RF-14, RF-15 y RF-16) contra Mock, con el catálogo generado desde dbt y el DuckDB servido por el servicio `dbt` de compose (ADR-0020, ADR-0021). La e2e `catalogo.spec.ts` verifica el criterio de terminado. Pendiente para después de H1: RF-12 (confirmar o descartar duplicados) y el `UnityCatalogClient` real.
+
 ## Fase 5 — Tableros y reportes
 **Tareas**
 1. `PowerBIClient`: tokens de embebido con alcance mínimo.

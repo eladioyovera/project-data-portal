@@ -1,0 +1,2227 @@
+{
+ "generado_desde": "dbt manifest.json + catalog.json (ADR-0021)",
+ "tables": [
+  {
+   "full_name": "{catalogo}.bronze.drive_seguimiento_emprendimientos",
+   "name": "drive_seguimiento_emprendimientos",
+   "description": "Fichas de visita de seguimiento con el nivel de avance (Drive).",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "codigo_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_visita",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nivel_avance",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "agente_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "observaciones",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.excel_linea_base",
+   "name": "excel_linea_base",
+   "description": "Instrumento de línea base por emprendimiento y variable (Excel, una hoja por portafolio).",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "codigo_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "valor",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_medicion",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.excel_linea_salida",
+   "name": "excel_linea_salida",
+   "description": "Instrumento de línea de salida por emprendimiento y variable (Excel).",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "codigo_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "valor",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_medicion",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.excel_padron_participantes",
+   "name": "excel_padron_participantes",
+   "description": "Padrón de participantes por emprendimiento (Excel). Contiene datos personales.",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "fila",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "codigo_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "dni",
+     "data_type": "string",
+     "description": "Documento de identidad tal como figura en el Excel.",
+     "sensitive": true
+    },
+    {
+     "name": "nombre_completo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "fecha_nac",
+     "data_type": "string",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.sgp_agentes",
+   "name": "sgp_agentes",
+   "description": "Agentes de campo (promotores, supervisores, yachachiq) del SGP.",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "agente_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombres_apellidos",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo_agente",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "estado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.sgp_desembolsos",
+   "name": "sgp_desembolsos",
+   "description": "Transferencias a los núcleos ejecutores y sus rendiciones (SGP).",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "desembolso_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "proyecto_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_desembolso",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "monto_desembolsado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "monto_rendido",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_rendicion",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.sgp_emprendimientos",
+   "name": "sgp_emprendimientos",
+   "description": "Emprendimientos por proyecto, con línea, tipo y nivel de avance (SGP).",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "emprendimiento_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "codigo_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "proyecto_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "linea",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nivel_avance",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_inicio",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "usuario_id_responsable",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.sgp_nucleos_ejecutores",
+   "name": "sgp_nucleos_ejecutores",
+   "description": "Núcleos ejecutores registrados en el SGP.",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "nucleo_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre_nucleo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_constitucion",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.sgp_proyectos",
+   "name": "sgp_proyectos",
+   "description": "Proyectos productivos por núcleo ejecutor y portafolio (SGP).",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "proyecto_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "codigo_proyecto",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre_proyecto",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nucleo_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "monto_aprobado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_inicio",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_fin_programada",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "estado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "agente_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.bronze.sgp_usuarios",
+   "name": "sgp_usuarios",
+   "description": "Usuarios y hogares registrados en el SGP. Contiene datos personales.",
+   "owner": "equipo-ingesta",
+   "columns": [
+    {
+     "name": "usuario_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo_documento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "numero_documento",
+     "data_type": "string",
+     "description": "Documento de identidad tal como se registró.",
+     "sensitive": true
+    },
+    {
+     "name": "nombres",
+     "data_type": "string",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "apellido_paterno",
+     "data_type": "string",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "apellido_materno",
+     "data_type": "string",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "fecha_nacimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "sexo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "rol_hogar",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_registro",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_ts",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_system",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_source_file",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_row_hash",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.gold.ind_operativos",
+   "name": "ind_operativos",
+   "description": "Indicadores operativos por portafolio, con numerador y denominador (RF-20).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "indicador_codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "indicador_nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "valor",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "unidad",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "numerador",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "denominador",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_corte",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.gold.ind_resultado",
+   "name": "ind_resultado",
+   "description": "Indicadores de resultado entre línea base y salida, por portafolio (RF-20).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "indicador_codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "indicador_nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "valor",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "unidad",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "emprendimientos",
+     "data_type": "bigint",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_corte",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.gold.mart_emprendimientos_clasificacion",
+   "name": "mart_emprendimientos_clasificacion",
+   "description": "Emprendimientos por mes, portafolio, región, línea, tipo y nivel de avance (RF-18).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "anio_mes",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "departamento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "linea",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nivel_avance",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "emprendimientos",
+     "data_type": "bigint",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.gold.mart_resultados_portafolio",
+   "name": "mart_resultados_portafolio",
+   "description": "Línea base vs. salida por variable y portafolio, solo con pares válidos (RF-19).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "portafolio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "unidad",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "emprendimientos",
+     "data_type": "bigint",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "promedio_base",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "promedio_salida",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "cambio_absoluto",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "cambio_porcentual",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.gold.ref_indicador_definicion",
+   "name": "ref_indicador_definicion",
+   "description": "Definición de cada indicador operativo y de resultado (RF-20, S-27).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "formula",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuente",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "periodicidad",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "responsable",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "unidad",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.bridge_entidad_fuente",
+   "name": "bridge_entidad_fuente",
+   "description": "Tabla puente de resolución de entidades (doc 05 §3.3): vincula cada registro de persona de cada fuente con su entidad única e indica el método (documento, exacto, unico).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "bridge_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "entidad_tipo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "entidad_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuente",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "registro_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "documento_hash",
+     "data_type": "string",
+     "description": "SHA-256 con sal del documento (RNF-03).",
+     "sensitive": true
+    },
+    {
+     "name": "metodo_resolucion",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_agente",
+   "name": "dim_agente",
+   "description": "Agentes de campo del SGP.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "agente_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "agente_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "estado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_emprendimiento",
+   "name": "dim_emprendimiento",
+   "description": "Emprendimientos con línea, tipo y nivel de avance actual, y su responsable.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "emprendimiento_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "emprendimiento_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "codigo_emprendimiento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "linea",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tipo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nivel_avance",
+     "data_type": "string",
+     "description": "Nivel de avance actual según el SGP (Inicial, En desarrollo, Consolidado).",
+     "sensitive": false
+    },
+    {
+     "name": "proyecto_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "persona_sk_responsable",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_inicio",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_nucleo_ejecutor",
+   "name": "dim_nucleo_ejecutor",
+   "description": "Núcleos ejecutores, con ubigeo y fecha de constitución.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "nucleo_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nucleo_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_constitucion",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_persona",
+   "name": "dim_persona",
+   "description": "Usuarios y hogares únicos tras la resolución de entidades. Contiene datos personales: el documento solo como hash; nombre y fecha de nacimiento marcados sensibles (RF-16).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "persona_sk",
+     "data_type": "string",
+     "description": "Clave de la persona única.",
+     "sensitive": false
+    },
+    {
+     "name": "documento_hash",
+     "data_type": "string",
+     "description": "SHA-256 con sal del documento (RNF-03). Nulo si ninguna fuente lo trae.",
+     "sensitive": true
+    },
+    {
+     "name": "nombre_completo",
+     "data_type": "string",
+     "description": "Apellidos y nombres normalizados (mayúsculas, sin tildes).",
+     "sensitive": true
+    },
+    {
+     "name": "fecha_nacimiento",
+     "data_type": "date",
+     "description": "",
+     "sensitive": true
+    },
+    {
+     "name": "sexo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "rol",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_registro",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "registros_origen",
+     "data_type": "bigint",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuentes_origen",
+     "data_type": "bigint",
+     "description": "Número de fuentes distintas en que aparece la persona.",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_portafolio",
+   "name": "dim_portafolio",
+   "description": "Portafolios anuales desde 2022, con el periodo de sus proyectos.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "portafolio_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "anio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_inicio",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_fin",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_proyecto",
+   "name": "dim_proyecto",
+   "description": "Proyectos productivos con núcleo ejecutor, portafolio, monto y estado.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "proyecto_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "proyecto_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "codigo_proyecto",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nucleo_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "agente_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "monto_aprobado",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_inicio",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_fin_programada",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "estado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_tiempo",
+   "name": "dim_tiempo",
+   "description": "Calendario diario 2022–2027 con año, mes, trimestre y marca de fin de mes.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "fecha",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "anio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "mes",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "trimestre",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "anio_mes",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "es_fin_de_mes",
+     "data_type": "boolean",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.dim_ubigeo",
+   "name": "dim_ubigeo",
+   "description": "Distritos con su provincia y departamento (ubigeo).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "departamento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "provincia",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "distrito",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.fact_avance_emprendimiento",
+   "name": "fact_avance_emprendimiento",
+   "description": "Historial de nivel de avance (visitas de seguimiento).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "emprendimiento_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nivel_avance",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "nivel_orden",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "agente_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "observaciones",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.fact_desembolso",
+   "name": "fact_desembolso",
+   "description": "Transferencias y rendiciones, una fila por desembolso.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "desembolso_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "desembolso_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "proyecto_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_desembolso",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "monto_desembolsado",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "monto_rendido",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_rendicion",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "rendicion_incoherente",
+     "data_type": "boolean",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.fact_linea_base",
+   "name": "fact_linea_base",
+   "description": "Variables de línea base por emprendimiento, portafolio y variable armonizada.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "emprendimiento_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "valor",
+     "data_type": "double",
+     "description": "Valor numérico; nulo si el original es no numérico o está fuera de rango.",
+     "sensitive": false
+    },
+    {
+     "name": "valor_original",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuera_de_rango",
+     "data_type": "boolean",
+     "description": "El valor original no es numérico o está fuera del rango de ref_variable_armonizada.",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_medicion",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.fact_linea_salida",
+   "name": "fact_linea_salida",
+   "description": "Variables de línea de salida por emprendimiento, portafolio y variable armonizada.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "emprendimiento_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "portafolio_sk",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "valor",
+     "data_type": "double",
+     "description": "Valor numérico; nulo si el original es no numérico o está fuera de rango.",
+     "sensitive": false
+    },
+    {
+     "name": "valor_original",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuera_de_rango",
+     "data_type": "boolean",
+     "description": "El valor original no es numérico o está fuera del rango de ref_variable_armonizada.",
+     "sensitive": false
+    },
+    {
+     "name": "fecha_medicion",
+     "data_type": "date",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "_ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.quality_duplicate_candidates",
+   "name": "quality_duplicate_candidates",
+   "description": "RF-11: pares de personas posiblemente duplicadas con su puntaje (S-25). El portal enmascara los datos personales salvo para data_engineer y audita su consulta sin enmascarar.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "candidato_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "persona_sk_a",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "persona_sk_b",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "puntaje",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "criterio",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "estado",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "detectado_en",
+     "data_type": "timestamp",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.quality_metrics",
+   "name": "quality_metrics",
+   "description": "RF-10: duplicados, nulos, fuera de rango y completitud por tabla bronze, fuente y lote de ingesta (S-24). La tendencia se lee ordenando por ingest_ts.",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "metrica_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "tabla",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuente",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ingest_id",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "ingest_ts",
+     "data_type": "timestamp",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "filas",
+     "data_type": "bigint",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "duplicados",
+     "data_type": "decimal(38,0)",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "filas_con_nulos",
+     "data_type": "decimal(38,0)",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "fuera_de_rango",
+     "data_type": "decimal(38,0)",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "pct_duplicados",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "pct_nulos",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "pct_fuera_de_rango",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "pct_completitud",
+     "data_type": "double",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.quality_test_results",
+   "name": "quality_test_results",
+   "description": "RF-09: resultado de cada prueba de dbt por ejecución, acumulado entre ejecuciones (macro guardar_resultados_tests, ADR-0019).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "invocation_id",
+     "data_type": "string",
+     "description": "Identificador de la ejecución de dbt.",
+     "sensitive": false
+    },
+    {
+     "name": "ejecutado_en",
+     "data_type": "timestamp",
+     "description": "Inicio de la ejecución.",
+     "sensitive": false
+    },
+    {
+     "name": "prueba",
+     "data_type": "string",
+     "description": "Nombre de la prueba.",
+     "sensitive": false
+    },
+    {
+     "name": "modelo",
+     "data_type": "string",
+     "description": "Modelo o seed al que pertenece la prueba.",
+     "sensitive": false
+    },
+    {
+     "name": "columna",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "estado",
+     "data_type": "string",
+     "description": "pass, warn, fail, error o skipped.",
+     "sensitive": false
+    },
+    {
+     "name": "severidad",
+     "data_type": "string",
+     "description": "error (integridad) o warn (calidad blanda).",
+     "sensitive": false
+    },
+    {
+     "name": "fallas",
+     "data_type": "int",
+     "description": "Filas que no cumplen la prueba.",
+     "sensitive": false
+    },
+    {
+     "name": "mensaje",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "duracion_segundos",
+     "data_type": "float",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.ref_ubigeo",
+   "name": "ref_ubigeo",
+   "description": "Distritos de muestra (referenciales; validar contra el ubigeo del INEI, S-23).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "ubigeo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "departamento",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "provincia",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "distrito",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  },
+  {
+   "full_name": "{catalogo}.silver.ref_variable_armonizada",
+   "name": "ref_variable_armonizada",
+   "description": "Diccionario que mapea las etiquetas de variables de cada portafolio a un código común, con unidad y rango válido (doc 05 §3.3, S-26).",
+   "owner": "equipo-datos",
+   "columns": [
+    {
+     "name": "portafolio",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_origen",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_codigo",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "variable_nombre",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "unidad",
+     "data_type": "string",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "rango_min",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    },
+    {
+     "name": "rango_max",
+     "data_type": "int",
+     "description": "",
+     "sensitive": false
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "{catalogo}.bronze.drive_seguimiento_emprendimientos",
+   "target": "{catalogo}.silver.fact_avance_emprendimiento"
+  },
+  {
+   "source": "{catalogo}.bronze.drive_seguimiento_emprendimientos",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_linea_base",
+   "target": "{catalogo}.silver.fact_linea_base"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_linea_base",
+   "target": "{catalogo}.silver.fact_linea_salida"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_linea_base",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_linea_salida",
+   "target": "{catalogo}.silver.fact_linea_base"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_linea_salida",
+   "target": "{catalogo}.silver.fact_linea_salida"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_linea_salida",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_padron_participantes",
+   "target": "{catalogo}.silver.bridge_entidad_fuente"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_padron_participantes",
+   "target": "{catalogo}.silver.dim_persona"
+  },
+  {
+   "source": "{catalogo}.bronze.excel_padron_participantes",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_agentes",
+   "target": "{catalogo}.silver.dim_agente"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_desembolsos",
+   "target": "{catalogo}.silver.fact_desembolso"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_desembolsos",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_emprendimientos",
+   "target": "{catalogo}.silver.dim_emprendimiento"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_emprendimientos",
+   "target": "{catalogo}.silver.fact_avance_emprendimiento"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_emprendimientos",
+   "target": "{catalogo}.silver.fact_linea_base"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_emprendimientos",
+   "target": "{catalogo}.silver.fact_linea_salida"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_emprendimientos",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_nucleos_ejecutores",
+   "target": "{catalogo}.silver.dim_nucleo_ejecutor"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_nucleos_ejecutores",
+   "target": "{catalogo}.silver.dim_proyecto"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_proyectos",
+   "target": "{catalogo}.silver.dim_portafolio"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_proyectos",
+   "target": "{catalogo}.silver.dim_proyecto"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_usuarios",
+   "target": "{catalogo}.silver.bridge_entidad_fuente"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_usuarios",
+   "target": "{catalogo}.silver.dim_persona"
+  },
+  {
+   "source": "{catalogo}.bronze.sgp_usuarios",
+   "target": "{catalogo}.silver.quality_metrics"
+  },
+  {
+   "source": "{catalogo}.gold.ref_indicador_definicion",
+   "target": "{catalogo}.gold.ind_operativos"
+  },
+  {
+   "source": "{catalogo}.gold.ref_indicador_definicion",
+   "target": "{catalogo}.gold.ind_resultado"
+  },
+  {
+   "source": "{catalogo}.silver.bridge_entidad_fuente",
+   "target": "{catalogo}.silver.dim_emprendimiento"
+  },
+  {
+   "source": "{catalogo}.silver.bridge_entidad_fuente",
+   "target": "{catalogo}.silver.dim_persona"
+  },
+  {
+   "source": "{catalogo}.silver.dim_emprendimiento",
+   "target": "{catalogo}.gold.ind_operativos"
+  },
+  {
+   "source": "{catalogo}.silver.dim_emprendimiento",
+   "target": "{catalogo}.gold.mart_emprendimientos_clasificacion"
+  },
+  {
+   "source": "{catalogo}.silver.dim_persona",
+   "target": "{catalogo}.silver.quality_duplicate_candidates"
+  },
+  {
+   "source": "{catalogo}.silver.dim_portafolio",
+   "target": "{catalogo}.gold.ind_operativos"
+  },
+  {
+   "source": "{catalogo}.silver.dim_portafolio",
+   "target": "{catalogo}.gold.ind_resultado"
+  },
+  {
+   "source": "{catalogo}.silver.dim_portafolio",
+   "target": "{catalogo}.gold.mart_emprendimientos_clasificacion"
+  },
+  {
+   "source": "{catalogo}.silver.dim_portafolio",
+   "target": "{catalogo}.gold.mart_resultados_portafolio"
+  },
+  {
+   "source": "{catalogo}.silver.dim_proyecto",
+   "target": "{catalogo}.gold.ind_operativos"
+  },
+  {
+   "source": "{catalogo}.silver.dim_proyecto",
+   "target": "{catalogo}.gold.mart_emprendimientos_clasificacion"
+  },
+  {
+   "source": "{catalogo}.silver.dim_tiempo",
+   "target": "{catalogo}.gold.mart_emprendimientos_clasificacion"
+  },
+  {
+   "source": "{catalogo}.silver.dim_ubigeo",
+   "target": "{catalogo}.gold.mart_emprendimientos_clasificacion"
+  },
+  {
+   "source": "{catalogo}.silver.fact_avance_emprendimiento",
+   "target": "{catalogo}.gold.mart_emprendimientos_clasificacion"
+  },
+  {
+   "source": "{catalogo}.silver.fact_desembolso",
+   "target": "{catalogo}.gold.ind_operativos"
+  },
+  {
+   "source": "{catalogo}.silver.fact_linea_base",
+   "target": "{catalogo}.gold.ind_resultado"
+  },
+  {
+   "source": "{catalogo}.silver.fact_linea_base",
+   "target": "{catalogo}.gold.mart_resultados_portafolio"
+  },
+  {
+   "source": "{catalogo}.silver.fact_linea_salida",
+   "target": "{catalogo}.gold.ind_resultado"
+  },
+  {
+   "source": "{catalogo}.silver.fact_linea_salida",
+   "target": "{catalogo}.gold.mart_resultados_portafolio"
+  },
+  {
+   "source": "{catalogo}.silver.ref_ubigeo",
+   "target": "{catalogo}.silver.dim_ubigeo"
+  },
+  {
+   "source": "{catalogo}.silver.ref_variable_armonizada",
+   "target": "{catalogo}.gold.mart_resultados_portafolio"
+  },
+  {
+   "source": "{catalogo}.silver.ref_variable_armonizada",
+   "target": "{catalogo}.silver.fact_linea_base"
+  },
+  {
+   "source": "{catalogo}.silver.ref_variable_armonizada",
+   "target": "{catalogo}.silver.fact_linea_salida"
+  }
+ ]
+}

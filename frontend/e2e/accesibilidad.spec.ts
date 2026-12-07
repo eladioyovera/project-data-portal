@@ -5,6 +5,8 @@ import { loginAs } from "./helpers";
 
 /** RNF-29: WCAG 2.1 AA (contraste incluido) en las pantallas con la identidad de Dark (ADR-0018). */
 async function expectNoViolations(page: Page) {
+  // Next transmite los metadatos en streaming: esperar al <title> antes de analizar.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
@@ -38,5 +40,26 @@ test("detalle de pipeline y ejecución fallida", async ({ page }) => {
   await expectNoViolations(page);
   await page.getByTestId("runs-table").getByRole("link", { name: "Ver" }).first().click();
   await page.getByTestId("run-error").waitFor();
+  await expectNoViolations(page);
+});
+
+test("calidad: pruebas, métricas y duplicados revelados", async ({ page }) => {
+  await loginAs(page, "ingeniero", "/calidad");
+  await page.getByTestId("tests-table").waitFor();
+  await expectNoViolations(page);
+  await page.goto("/calidad/metricas");
+  await page.getByTestId("metrics-table").waitFor();
+  await expectNoViolations(page);
+  await page.goto("/calidad/duplicados?revelar=1");
+  await page.getByTestId("duplicates-table").waitFor();
+  await expectNoViolations(page);
+});
+
+test("catálogo: árbol y tabla con linaje", async ({ page }) => {
+  await loginAs(page, "analista", "/catalogo");
+  await page.getByTestId("catalog-tree").waitFor();
+  await expectNoViolations(page);
+  await page.goto("/catalogo/foncodes_dev.silver.dim_persona");
+  await page.getByTestId("lineage-graph").waitFor();
   await expectNoViolations(page);
 });

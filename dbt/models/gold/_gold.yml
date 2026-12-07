@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: mart_emprendimientos_clasificacion
-    description: RF-18. Emprendimientos por mes, portafolio, región, línea, tipo y nivel de avance.
+    description: Emprendimientos por mes, portafolio, región, línea, tipo y nivel de avance (RF-18).
     columns:
       - name: emprendimientos
         data_tests:
@@ -15,14 +15,14 @@ models:
             combination_of_columns: [anio_mes, portafolio, departamento, linea, tipo, nivel_avance]
 
   - name: mart_resultados_portafolio
-    description: RF-19. Línea base vs. salida por variable y portafolio (solo pares válidos).
+    description: Línea base vs. salida por variable y portafolio, solo con pares válidos (RF-19).
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [portafolio, variable_codigo]
 
   - name: ind_operativos
-    description: RF-20. Indicadores operativos por portafolio con numerador y denominador.
+    description: Indicadores operativos por portafolio, con numerador y denominador (RF-20).
     columns:
       - name: indicador_codigo
         data_tests:
@@ -36,7 +36,7 @@ models:
             combination_of_columns: [indicador_codigo, portafolio]
 
   - name: ind_resultado
-    description: RF-20. Indicadores de resultado entre línea base y salida, por portafolio.
+    description: Indicadores de resultado entre línea base y salida, por portafolio (RF-20).
     columns:
       - name: indicador_codigo
         data_tests:

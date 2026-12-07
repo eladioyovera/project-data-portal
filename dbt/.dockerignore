@@ -1,0 +1,9 @@
+.venv
+dbt_packages
+target
+logs
+*.duckdb
+*.duckdb.wal
+.pytest_cache
+.ruff_cache
+.user.yml

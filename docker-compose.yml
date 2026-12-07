@@ -1,4 +1,5 @@
-# Entorno local completo (RNF-30): frontend, backend y PostgreSQL, con integraciones Mock.
+# Entorno local completo (RNF-30): frontend, backend, PostgreSQL y el DuckDB sintético de dbt,
+# con integraciones Mock.
 # Uso: cp .env.example .env && docker compose up --build
 name: portal-datos
 
@@ -19,6 +20,12 @@ services:
       timeout: 3s
       retries: 10
 
+  # Construye el DuckDB con datos sintéticos (dbt build --target local) y termina (ADR-0021).
+  dbt:
+    build: ./dbt
+    volumes:
+      - duckdb-data:/data
+
   backend:
     build: ./backend
     env_file:
@@ -27,11 +34,16 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-portal}:${POSTGRES_PASSWORD:-portal}@db:5432/${POSTGRES_DB:-portal}
       CORS_ORIGINS: http://localhost:3000
+      LOCAL_DUCKDB_PATH: /data/foncodes_local.duckdb
+    volumes:
+      - duckdb-data:/data:ro
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
+      dbt:
+        condition: service_completed_successfully
 
   frontend:
     build: ./frontend
@@ -53,3 +65,4 @@ services:
 
 volumes:
   db-data:
+  duckdb-data:

@@ -15,4 +15,9 @@ class WarehouseClient(Protocol):
         """Ejecuta una consulta de solo lectura con parámetros nombrados (`$nombre`)."""
         ...
 
+    def table(self, schema: str, name: str) -> str:
+        """Nombre completo de una tabla para este motor (ADR-0021): `silver.x` en DuckDB,
+        `<catálogo>.silver.x` en Databricks. Los módulos nunca arman el prefijo a mano."""
+        ...
+
     async def ping(self) -> bool: ...

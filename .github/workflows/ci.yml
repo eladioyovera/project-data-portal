@@ -37,11 +37,13 @@ jobs:
               - '.github/workflows/ci.yml'
             dbt:
               - 'dbt/**'
+              - 'backend/app/integrations/catalog/mock_catalog.json'
               - '.github/workflows/ci.yml'
             docker:
               - 'docker-compose.yml'
               - 'backend/Dockerfile'
               - 'frontend/Dockerfile'
+              - 'dbt/Dockerfile'
 
   backend:
     needs: changes
@@ -114,6 +116,10 @@ jobs:
       - run: uv run dbt deps
       - name: dbt build sobre DuckDB con datos sintéticos (ADR-0009)
         run: uv run dbt build --target local
+      - name: Catálogo mock del backend alineado con dbt (ADR-0021)
+        run: |
+          uv run dbt docs generate --target local
+          uv run python scripts/exportar_catalogo.py --check
       - name: Compilación para Databricks sin conexión (target dev)
         env:
           DBT_HASH_SALT: solo-compilacion-ci
@@ -147,7 +153,7 @@ jobs:
 
   docker:
     needs: changes
-    if: needs.changes.outputs.docker == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true'
+    if: needs.changes.outputs.docker == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.dbt == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -159,7 +165,7 @@ jobs:
 
   e2e:
     needs: changes
-    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.docker == 'true'
+    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.docker == 'true' || needs.changes.outputs.dbt == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -177,7 +183,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Pruebas e2e (login, menú por rol, acceso denegado)
+      - name: Pruebas e2e (login, pipelines, calidad, catálogo, accesibilidad)
         working-directory: frontend
         run: npx playwright test
       - name: Logs del stack si falla
