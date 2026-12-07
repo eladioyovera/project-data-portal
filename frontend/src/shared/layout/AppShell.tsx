@@ -1,4 +1,7 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+
+import { BrandLockup, PRODUCT_CREDIT } from "../brand";
 
 /** Estructura del portal: cabecera, menú lateral y contenido. Recibe el menú y el usuario como slots. */
 export function AppShell({
@@ -16,12 +19,15 @@ export function AppShell({
         Saltar al contenido
       </a>
       <header className="shell__header">
-        <span className="shell__brand">Portal Maestro de Datos</span>
-        <span className="shell__subtitle">FONCODES</span>
+        <Link href="/" className="shell__brand">
+          <BrandLockup />
+        </Link>
+        <span className="shell__context">FONCODES</span>
         <div className="shell__user">{user}</div>
       </header>
       <nav className="shell__nav" aria-label="Módulos del portal">
         {nav}
+        <p className="shell__footer">{PRODUCT_CREDIT}</p>
       </nav>
       <main id="contenido" className="shell__main">
         {children}

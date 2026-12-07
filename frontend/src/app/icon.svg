@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon de Dark: variante de 16 px del símbolo ARKMAPIX sobre petróleo (manual §02, ADR-0018) -->
+  <rect width="64" height="64" rx="12" fill="#0E3B3E"/>
+  <path d="M17 52 L32 14 L47 52" fill="none" stroke="#F4F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="38" r="6.5" fill="#D99A4E"/>
+</svg>

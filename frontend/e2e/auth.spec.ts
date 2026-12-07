@@ -63,7 +63,7 @@ test("acceso directo a un módulo no permitido muestra acceso restringido", asyn
 test("usuario sin roles va a la página sin acceso", async ({ page }) => {
   await loginAs(page, "sin-rol");
   await expect(page).toHaveURL(/\/sin-acceso$/);
-  await expect(page.getByRole("heading", { name: "Sin acceso al portal" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sin acceso a Dark" })).toBeVisible();
 });
 
 test("cerrar sesión borra la sesión", async ({ page }) => {
@@ -81,4 +81,19 @@ test("una cookie de sesión alterada no da acceso", async ({ page, context }) =>
   ]);
   await page.goto("/");
   await expect(page).toHaveURL(/\/login/);
+});
+
+test("la marca Dark de ARKMAPIX aparece en el login y en el portal (ADR-0018)", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await expect(page).toHaveTitle(/^Dark · /);
+  await expect(page.getByTestId("brand-lockup")).toHaveText(/ARKMAPIX\s*Dark/);
+  await page.getByTestId("login-analista").click();
+  await expect(page).not.toHaveURL(/\/login/);
+  await expect(page.getByRole("link", { name: /ARKMAPIX\s+Dark/ })).toHaveAttribute("href", "/");
+  // El login queda oculto en el árbol (cacheComponents): se verifica el pie del portal.
+  await expect(
+    page.getByRole("navigation").getByText("Dark es un producto de ARKMAPIX"),
+  ).toBeVisible();
 });

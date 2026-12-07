@@ -61,9 +61,9 @@ async function Detail({ params, searchParams }: Props) {
             {pipeline.running && <span className="tag">En ejecución</span>}
           </dd>
           <dt>Último éxito</dt>
-          <dd>{formatDateTime(pipeline.last_success)}</dd>
+          <dd className="figure">{formatDateTime(pipeline.last_success)}</dd>
           <dt>Filas cargadas</dt>
-          <dd>{formatNumber(pipeline.rows_loaded)}</dd>
+          <dd className="figure">{formatNumber(pipeline.rows_loaded)}</dd>
           {pipeline.last_error && (
             <>
               <dt>Último error</dt>
@@ -94,8 +94,8 @@ async function Detail({ params, searchParams }: Props) {
           <tbody>
             {runs.items.map((r) => (
               <tr key={r.run_id}>
-                <td>{formatDateTime(r.started_at)}</td>
-                <td>{formatDuration(r.duration_seconds)}</td>
+                <td className="figure">{formatDateTime(r.started_at)}</td>
+                <td className="figure">{formatDuration(r.duration_seconds)}</td>
                 <td>
                   <RunStatusBadge status={r.status} />
                 </td>

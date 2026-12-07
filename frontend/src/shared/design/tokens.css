@@ -1,0 +1,66 @@
+/*
+ * Tokens de diseño de Dark (ADR-0018). Única fuente de colores, tipografía y forma.
+ * Origen: manual de identidad ARKMAPIX v2.0, sistema «Petróleo y Cobre» (docs/design/).
+ * Regla del manual: un color que no está en el manual no existe. Los componentes usan
+ * los tokens semánticos (--bg, --text, --accent…), nunca la paleta base directamente.
+ */
+:root {
+  /* Paleta núcleo (§03) */
+  --petroleo: #0e3b3e;
+  --petroleo-deep: #0a2426;
+  --petroleo-surface: #103235;
+  --petroleo-border: #1e4a4c;
+  --hueso: #f4f1ea;
+  --beige: #e9e0d2;
+  --grafito: #1c1f1e;
+  --verdegris: #6e8480;
+  --verdegris-dark: #4e6360;
+  --verdegris-light: #8fa5a1;
+  --cobre: #b87333;
+  --cobre-dark: #8a5522;
+  --cobre-light: #d99a4e;
+  --rojo-tierra: #a8402a;
+
+  /* Paleta de datos (§07): series categóricas, alerta y rampa secuencial */
+  --data-1: #1d7a72;
+  --data-2: #b87333;
+  --data-3: #a8781c;
+  --data-4: #6b4256;
+  --data-5: #45607a;
+  --data-6: #8c8578;
+  --data-alert: var(--rojo-tierra);
+  --data-seq-1: #0a2426;
+  --data-seq-2: #1d4b4d;
+  --data-seq-3: #4e6360;
+  --data-seq-4: #a8a99c;
+  --data-seq-5: #e9e0d2;
+
+  /* Registro oscuro (§06): el que el manual asigna a producto */
+  --bg: var(--petroleo-deep);
+  --surface: var(--petroleo-surface);
+  --surface-strong: var(--petroleo);
+  --border: var(--petroleo-border);
+  --text: var(--hueso);
+  --text-muted: var(--verdegris-light);
+  --accent: var(--cobre-light);
+  --on-accent: var(--petroleo-deep);
+  --focus: var(--cobre-light);
+
+  /* Estados (S-21): color del manual teñido sobre la superficie; el texto siempre es --text */
+  --state-ok: var(--data-1);
+  --state-warning: var(--data-3);
+  --state-error: var(--rojo-tierra);
+  --state-unknown: var(--verdegris);
+  --state-tint: 32%;
+
+  /* Tipografía (§05): solo pesos 400 y 500 */
+  --font-sans: "Instrument Sans", "Segoe UI", Aptos, "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "SF Mono", ui-monospace, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* Forma (§09): 8 px controles, 12 px tarjetas, bordes finos, sin sombras */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --rule: 1px solid var(--border);
+}
