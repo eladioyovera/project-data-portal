@@ -136,12 +136,15 @@ CREATE TABLE connection_config (
 );
 
 -- Tableros disponibles (RF-17)
-CREATE TABLE dashboard_registry (
-    id            SERIAL PRIMARY KEY,
+CREATE TABLE dashboard_registry (     -- S-31
+    id            TEXT PRIMARY KEY,       -- p. ej. clasificacion-emprendimientos
     title         TEXT NOT NULL,
-    platform      TEXT NOT NULL,          -- powerbi, databricks
-    external_id   TEXT NOT NULL,
-    allowed_roles TEXT[] NOT NULL
+    description   TEXT NOT NULL DEFAULT '',
+    platform      TEXT NOT NULL CHECK (platform IN ('powerbi', 'databricks')),
+    external_id   TEXT NOT NULL,          -- id del informe de Power BI o del dashboard
+    allowed_roles TEXT[] NOT NULL,
+    demo_report   TEXT,                   -- vista de demostración en modo mock (ADR-0010)
+    position      INTEGER NOT NULL DEFAULT 0
 );
 ```
 

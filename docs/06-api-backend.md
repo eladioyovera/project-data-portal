@@ -123,12 +123,20 @@ Notas (módulo `catalogo`):
 | GET | `/dashboards/{id}/embed` | Según `allowed_roles` | RF-17 | `embedUrl` y `embedToken` (Power BI) o enlace (Databricks). En modo mock responde `{"type": "demo"}` |
 | GET | `/dashboards/{id}/demo-data` | Según `allowed_roles` | RF-18, RF-19 | **Solo con `INTEGRATIONS_MODE=mock`** (404 en real): series agregadas de la capa gold sintética para la vista de demostración (filtros: portafolio, región, periodo) |
 | GET | `/indicators` | Todos | RF-20 | Definición de indicadores |
-| POST | `/reports/export` | admin, analyst, viewer | RF-21 | Exporta (`format`: `xlsx`; `pdf` en H2, con filtros); `viewer` solo datos agregados sin columnas sensibles; registra auditoría |
+| POST | `/reports/export` | admin, analyst, viewer | RF-21 | Exporta un reporte de gold a Excel con los filtros de la vista (ADR-0022). Cuerpo `{"report": "clasificacion|resultados|indicadores", "format": "xlsx", "filters": {...}}`; `pdf` en H2. Registra `report.export` **antes** de entregar el archivo; si no puede, 503 `AUDIT_UNAVAILABLE`. Más de 50 000 filas: 422 `REPORT_TOO_LARGE` |
+
+Notas (módulos `tableros` y `reportes`):
+- Los tableros salen de `dashboard_registry` (PostgreSQL, migración 0002, S-31): `GET /dashboards` lista solo los permitidos al rol (`allowed_roles`, S-32). Un tablero que no existe o que el rol no tiene responde 404 en todos sus endpoints, para no revelar cuáles hay.
+- Filtros (`GoldFilters`, S-33): `portafolio` (año), `departamento` (la región, en mayúsculas), `desde` y `hasta` (meses `AAAAMM`, ambos incluidos). Un valor fuera de formato devuelve 400. Los reportes `resultados` e `indicadores` solo usan `portafolio`; la auditoría registra solo los filtros aplicados.
+- `demo-data` de `clasificacion-emprendimientos`: `{"kind": "clasificacion", "filters", "options": {"portafolios", "departamentos", "mes_min", "mes_max"}, "corte", "total", "por_nivel", "por_linea", "por_tipo": [{"label", "value"}], "linea_por_nivel": [{"linea", "nivel", "value"}], "evolucion": [{"anio_mes", "nivel", "value"}]}`. Los totales son el estado al mes `corte` (el último del periodo), no la suma de meses.
+- `demo-data` de `resultados-portafolio`: `{"kind": "resultados", "filters", "options", "variables": [{"portafolio", "variable_codigo", "variable_nombre", "unidad", "emprendimientos", "promedio_base", "promedio_salida", "cambio_absoluto", "cambio_porcentual"}], "indicadores": [Indicator]}` con los indicadores de resultado.
+- `Indicator`: `{"codigo", "nombre", "tipo": "operativo|resultado", "formula", "fuente", "periodicidad", "responsable", "unidad", "valores": [{"portafolio", "valor", "numerador", "denominador", "emprendimientos", "fecha_corte"}]}`. `GET /indicators?portafolio=` filtra los valores.
+- El Excel trae la hoja «Datos» y la hoja «Acerca de» (reporte, fuente, filtros, filas, quién y cuándo). Los textos que empiezan por `=`, `+`, `-`, `@`, tabulador o retorno de carro llevan un apóstrofo delante. El frontend lo descarga por su Route Handler `POST /tableros/exportar`.
 
 ### 3.6 Auditoría y administración
 | Método | Ruta | Roles | RF | Descripción |
 |---|---|---|---|---|
-| GET | `/audit/events` | auditor, admin | RF-23 | Eventos paginados, más reciente primero. Filtros `user_oid`, `action`, `desde`, `hasta` (ISO 8601). No existen PUT, PATCH ni DELETE (RF-22) |
+| GET | `/audit/events` | auditor, admin | RF-23 | Eventos paginados, más reciente primero. Filtros `user_oid`, `user_email` (exacto, sin distinguir mayúsculas), `action`, `desde` (incluido) y `hasta` (excluido), en ISO 8601. No existen PUT, PATCH ni DELETE (RF-22) |
 | GET | `/admin/connections` | admin | RF-24 | Conexiones configuradas (sin secretos) |
 | PUT | `/admin/connections/{id}` | admin | RF-24 | Actualiza una conexión |
 | POST | `/ingest/upload` | admin, data_engineer | RF-25 | Carga un Excel y dispara su pipeline |
