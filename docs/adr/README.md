@@ -26,3 +26,4 @@ Proceso definido en [ADR-0000](0000-registrar-decisiones-con-adr.md). Para una d
 | [ADR-0019](0019-proyecto-dbt-datos-sinteticos-y-calidad.md) | Proyecto dbt con bronze sintético reproducible, resolución de entidades portable y calidad persistida por dbt | Aceptado | 2026-12-06 |
 | [ADR-0020](0020-datos-sensibles-enmascarados-por-defecto.md) | Datos sensibles enmascarados por defecto, revelado explícito y auditado, y catálogo sin valores | Aceptado | 2026-12-06 |
 | [ADR-0021](0021-catalogo-mock-desde-dbt-y-duckdb-en-compose.md) | Catálogo mock generado desde dbt y DuckDB servido en compose por un servicio dbt | Aceptado | 2026-12-06 |
+| [ADR-0022](0022-exportacion-de-reportes-a-excel.md) | Exportación de reportes a Excel generada por el backend desde gold, auditada y descargada por el BFF | Aceptado | 2026-12-06 |
