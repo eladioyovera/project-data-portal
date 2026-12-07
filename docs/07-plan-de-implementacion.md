@@ -99,6 +99,8 @@ La convocatoria cierra el 14-dic-2026 y exige un producto funcional. H1 ejecuta 
 
 **Terminado cuando:** un directivo abre ambos tableros desde el portal y un analista exporta un reporte. En H1 vale con la vista de demostración y Excel; el embebido de Power BI y el PDF se cierran antes del piloto.
 
+**Estado H1 (6-dic-2026):** hecho el subconjunto H1: listado de tableros por rol y vista de demostración de ambos tableros desde gold (RF-17 a RF-19), indicadores con definición (RF-20) y exportación a Excel auditada (RF-21, ADR-0022). También la consulta de auditoría de la fase 6 (RF-23). La e2e `tableros.spec.ts` verifica el criterio de terminado. Pendiente para después de H1: `PowerBIClient` real con renovación de token, PDF y el tablero en Power BI.
+
 ## Fase 6 — Auditoría y endurecimiento
 **Tareas**
 1. Auditoría completa de los eventos de la tabla del doc 06 y pantalla de consulta.

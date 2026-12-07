@@ -30,10 +30,32 @@ export type BackendRequestInit = RequestInit & {
  * El backend vuelve a validar el token en cada petición (RF-03).
  */
 export async function backendFetch<T>(path: string, init: BackendRequestInit = {}): Promise<T> {
-  const { auth = true, token, ...requestInit } = init;
+  const response = await backendRequest(path, init);
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+/** Descarga un archivo del backend (p. ej. un Excel, ADR-0022). Mismos errores que backendFetch. */
+export async function backendFile(
+  path: string,
+  init: BackendRequestInit = {},
+): Promise<{ body: ArrayBuffer; contentType: string; disposition: string | null }> {
+  const response = await backendRequest(path, { ...init, accept: "*/*" });
+  return {
+    body: await response.arrayBuffer(),
+    contentType: response.headers.get("Content-Type") ?? "application/octet-stream",
+    disposition: response.headers.get("Content-Disposition"),
+  };
+}
+
+async function backendRequest(
+  path: string,
+  init: BackendRequestInit & { accept?: string },
+): Promise<Response> {
+  const { auth = true, token, accept = "application/json", ...requestInit } = init;
   const { backendUrl } = await getServerEnv();
   const headers = new Headers(requestInit.headers);
-  headers.set("Accept", "application/json");
+  headers.set("Accept", accept);
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   } else if (auth) {
@@ -65,6 +87,5 @@ export async function backendFetch<T>(path: string, init: BackendRequestInit = {
       body.error?.correlation_id ?? response.headers.get("X-Correlation-ID"),
     );
   }
-  if (response.status === 204) return undefined as T;
-  return (await response.json()) as T;
+  return response;
 }

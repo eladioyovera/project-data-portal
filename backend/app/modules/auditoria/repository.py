@@ -42,6 +42,8 @@ class SqlAuditRepository:
         conditions = []
         if filters.user_oid:
             conditions.append(audit_event.c.user_oid == filters.user_oid)
+        if filters.user_email:
+            conditions.append(func.lower(audit_event.c.user_email) == filters.user_email.lower())
         if filters.action:
             conditions.append(audit_event.c.action == filters.action.value)
         if filters.desde:
@@ -85,6 +87,9 @@ class InMemoryAuditRepository:
             e
             for e in reversed(self.events)
             if (not filters.user_oid or e.user_oid == filters.user_oid)
+            and (
+                not filters.user_email or (e.user_email or "").lower() == filters.user_email.lower()
+            )
             and (not filters.action or e.action == filters.action)
             and (not filters.desde or e.occurred_at >= filters.desde)
             and (not filters.hasta or e.occurred_at < filters.hasta)

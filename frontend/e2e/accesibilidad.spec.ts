@@ -63,3 +63,18 @@ test("catálogo: árbol y tabla con linaje", async ({ page }) => {
   await page.getByTestId("lineage-graph").waitFor();
   await expectNoViolations(page);
 });
+
+test("tableros, indicadores y auditoría", async ({ page }) => {
+  await loginAs(page, "admin", "/tableros/clasificacion-emprendimientos");
+  await page.getByTestId("cross-table").waitFor();
+  await expectNoViolations(page);
+  await page.goto("/tableros/resultados-portafolio");
+  await page.getByTestId("variables-table").waitFor();
+  await expectNoViolations(page);
+  await page.goto("/tableros/indicadores");
+  await page.getByTestId("indicadores-operativo").waitFor();
+  await expectNoViolations(page);
+  await page.goto("/auditoria");
+  await page.getByTestId("audit-table").waitFor();
+  await expectNoViolations(page);
+});

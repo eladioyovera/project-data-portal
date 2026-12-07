@@ -1,10 +1,10 @@
 import { ModuleGate } from "@/modules/gate";
 import { auditoriaModule, AuditoriaPage } from "@/modules/auditoria";
 
-export default function Page() {
+export default function Page({ searchParams }: PageProps<"/auditoria">) {
   return (
     <ModuleGate module={auditoriaModule}>
-      <AuditoriaPage />
+      <AuditoriaPage searchParams={searchParams} />
     </ModuleGate>
   );
 }

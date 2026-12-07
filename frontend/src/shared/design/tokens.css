@@ -53,6 +53,11 @@
   --state-unknown: var(--verdegris);
   --state-tint: 32%;
 
+  /* Niveles de avance (ordinal): rampa de cobre de un tono, validada contra --surface */
+  --nivel-1: var(--cobre-dark);
+  --nivel-2: var(--cobre);
+  --nivel-3: var(--cobre-light);
+
   /* Tipografía (§05): solo pesos 400 y 500 */
   --font-sans: "Instrument Sans", "Segoe UI", Aptos, "Helvetica Neue", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, "SF Mono", ui-monospace, monospace;
