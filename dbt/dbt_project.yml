@@ -1,0 +1,60 @@
+# Modelo de datos de Dark: bronze → silver → gold (doc 05, ADR-0009, ADR-0019).
+name: foncodes
+version: "0.1.0"
+config-version: 2
+profile: foncodes
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target, dbt_packages, logs]
+
+vars:
+  # En DuckDB, bronze sale de los seeds sintéticos; en Databricks, de lo que carga ADF.
+  bronze_desde_seeds: "{{ target.type == 'duckdb' }}"
+  # Fecha de corte de los indicadores: fija para que la demo sea reproducible.
+  fecha_corte: "2026-12-01"
+  # S-25: umbral de similitud de nombres para candidatos a duplicado.
+  umbral_duplicado: 0.85
+
+on-run-start:
+  - "{{ crear_esquema_resultados_tests() }}"
+  - "{{ crear_tabla_resultados_tests() }}"
+on-run-end:
+  - "{{ guardar_resultados_tests(results) }}"
+
+seeds:
+  foncodes:
+    +quote_columns: false
+    bronze:
+      +schema: bronze
+      +tags: [bronze, sintetico]
+    referencia:
+      +schema: silver
+      +tags: [referencia]
+      ref_indicador_definicion:
+        +schema: gold
+
+models:
+  foncodes:
+    staging:
+      +materialized: ephemeral
+    silver:
+      +schema: silver
+      +materialized: table
+      +tags: [silver]
+      +meta: {propietario: equipo-datos}
+      # Descripciones como comentarios en Unity Catalog (doc 05 §7).
+      +persist_docs: {relation: true, columns: true}
+    gold:
+      +schema: gold
+      +materialized: table
+      +tags: [gold]
+      +meta: {propietario: equipo-datos}
+      +persist_docs: {relation: true, columns: true}
+
+data_tests:
+  foncodes:
+    +severity: error

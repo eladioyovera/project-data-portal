@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: bridge_entidad_fuente
+    description: >
+      Tabla puente de resolución de entidades (doc 05 §3.3): vincula cada registro de persona de
+      cada fuente con su entidad única e indica el método (documento, exacto, unico).
+    columns:
+      - name: bridge_sk
+        data_tests: [unique, not_null]
+      - name: entidad_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_persona')
+                field: persona_sk
+      - name: documento_hash
+        description: SHA-256 con sal del documento (RNF-03).
+        config: {meta: {sensible: true}}
+      - name: metodo_resolucion
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [documento, exacto, unico]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [fuente, registro_id]
+
+unit_tests:
+  - name: resolucion_por_documento_coincidencia_exacta_y_sin_resolver
+    description: Reglas de resolución de entidades (ADR-0019).
+    model: bridge_entidad_fuente
+    given:
+      - input: ref('int_personas_fuente')
+        format: sql
+        rows: |
+          select 'sgp' as fuente, 'U1' as registro_id, '01234567' as documento,
+                 'QUISPE MAMANI ROSA' as nombre_completo, cast('1980-01-02' as date) as fecha_nacimiento,
+                 '050101' as ubigeo, 'F' as sexo, 'Jefe de hogar' as rol_hogar,
+                 cast('2023-01-01' as date) as fecha_registro, cast('2026-11-01 06:00:00' as timestamp) as _ingest_ts
+          union all
+          select 'excel', 'fila-1', '01234567', 'QUISPE MAMANI ROSA', cast('1980-01-02' as date),
+                 '050101', null, null, null, cast('2026-11-02 06:00:00' as timestamp)
+          union all
+          select 'excel', 'fila-2', null, 'QUISPE MAMANI ROSA', cast('1980-01-02' as date),
+                 '050101', null, null, null, cast('2026-11-02 06:00:00' as timestamp)
+          union all
+          select 'excel', 'fila-3', null, 'QUISPE MAMAMI ROSA', cast('1980-01-02' as date),
+                 '050101', null, null, null, cast('2026-11-02 06:00:00' as timestamp)
+    expect:
+      rows:
+        - {fuente: sgp, registro_id: U1, metodo_resolucion: documento}
+        - {fuente: excel, registro_id: fila-1, metodo_resolucion: documento}
+        - {fuente: excel, registro_id: fila-2, metodo_resolucion: exacto}
+        - {fuente: excel, registro_id: fila-3, metodo_resolucion: unico}

@@ -22,6 +22,7 @@ jobs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
       docker: ${{ steps.filter.outputs.docker }}
+      dbt: ${{ steps.filter.outputs.dbt }}
     steps:
       - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
@@ -33,6 +34,9 @@ jobs:
               - '.github/workflows/ci.yml'
             frontend:
               - 'frontend/**'
+              - '.github/workflows/ci.yml'
+            dbt:
+              - 'dbt/**'
               - '.github/workflows/ci.yml'
             docker:
               - 'docker-compose.yml'
@@ -83,6 +87,37 @@ jobs:
           uv run alembic check
       - name: Pruebas unitarias, de contrato, fronteras y PostgreSQL (cobertura ≥ 70 %, RNF-20)
         run: uv run pytest --cov --cov-report=term-missing --cov-fail-under=70
+
+  dbt:
+    needs: changes
+    if: needs.changes.outputs.dbt == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dbt
+    env:
+      DBT_PROFILES_DIR: .
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Formato y lint del generador (ruff)
+        run: |
+          uv run ruff format --check scripts
+          uv run ruff check scripts
+      - name: Datos sintéticos reproducibles (ADR-0019)
+        run: |
+          uv run python scripts/generar_sinteticos.py --check
+          uv run pytest -q scripts
+      - run: uv run dbt deps
+      - name: dbt build sobre DuckDB con datos sintéticos (ADR-0009)
+        run: uv run dbt build --target local
+      - name: Compilación para Databricks sin conexión (target dev)
+        env:
+          DBT_HASH_SALT: solo-compilacion-ci
+        run: uv run dbt compile --target dev --no-populate-cache
 
   frontend:
     needs: changes

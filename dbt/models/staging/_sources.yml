@@ -1,0 +1,23 @@
+version: 2
+
+# Bronze (doc 05 §2): copia fiel de cada fuente, cargada por ADF en Databricks y por los seeds
+# sintéticos en local. Los modelos la leen con la macro bronze() (ADR-0019).
+sources:
+  - name: bronze
+    schema: bronze
+    description: Datos crudos tal como llegan de SGP, Excel y Drive.
+    tables:
+      - name: sgp_usuarios
+        description: Usuarios y hogares registrados en el SGP. Contiene datos personales.
+        config: {meta: {sensible: true}}
+      - name: sgp_agentes
+      - name: sgp_nucleos_ejecutores
+      - name: sgp_proyectos
+      - name: sgp_emprendimientos
+      - name: sgp_desembolsos
+      - name: excel_padron_participantes
+        description: Padrón de participantes por emprendimiento (Excel). Contiene datos personales.
+        config: {meta: {sensible: true}}
+      - name: excel_linea_base
+      - name: excel_linea_salida
+      - name: drive_seguimiento_emprendimientos

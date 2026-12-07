@@ -1,0 +1,17 @@
+# Perfiles de dbt (ADR-0009). Sin secretos: todo por variables de entorno (CLAUDE.md).
+foncodes:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # Archivo que lee el backend en modo mock (LOCAL_DUCKDB_PATH).
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'foncodes_local.duckdb') }}"
+      threads: 4
+    dev:
+      type: databricks
+      catalog: "{{ env_var('UC_CATALOG', 'foncodes_dev') }}"
+      schema: silver
+      host: "{{ env_var('DATABRICKS_HOST', 'pendiente.azuredatabricks.net') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH', '/sql/1.0/warehouses/pendiente') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN', 'pendiente') }}"
+      threads: 8

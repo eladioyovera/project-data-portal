@@ -86,10 +86,11 @@ cd frontend && npm install && npm run dev
 npm run lint && npm run typecheck && npm test && npm run build
 npx playwright install chromium && npm run e2e      # e2e contra el stack de docker compose
 
-# dbt (local, DuckDB con datos sintéticos)
-cd dbt && dbt deps && dbt build --target local
-# dbt (Databricks, requiere credenciales)
-cd dbt && dbt build --target dev
+# dbt (local, DuckDB con datos sintéticos; ADR-0019)
+cd dbt && uv sync && export DBT_PROFILES_DIR=. && uv run dbt deps && uv run dbt build --target local
+uv run python scripts/generar_sinteticos.py         # regenerar seeds (no editar los CSV a mano)
+# dbt (Databricks, requiere credenciales y DBT_HASH_SALT)
+cd dbt && uv run dbt build --target dev
 
 # Entorno local completo (frontend :3000, backend :8000, PostgreSQL :5442)
 cp .env.example .env && docker compose up --build
