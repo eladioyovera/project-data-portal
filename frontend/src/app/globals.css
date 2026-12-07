@@ -660,3 +660,146 @@ td.num,
   margin: 0;
   padding-left: 1.1rem;
 }
+
+/* Tableros (RF-17 a RF-20) */
+.dashboard-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.25rem;
+}
+.dashboard-list h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 1rem 0 1.25rem;
+}
+.toolbar .filters {
+  margin: 0;
+}
+.export p {
+  margin: 0.35rem 0 0;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 0 1.25rem;
+}
+.hero {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+.hero .figure {
+  font-size: 2.6rem;
+  margin-right: 0.4rem;
+}
+.nivel-1 {
+  --mark: var(--nivel-1);
+}
+.nivel-2 {
+  --mark: var(--nivel-2);
+}
+.nivel-3 {
+  --mark: var(--nivel-3);
+}
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 2.25rem;
+}
+.stack__segment {
+  background: var(--mark);
+  border-radius: 4px;
+  min-width: 4px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--mark);
+}
+.barlist {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.barlist th {
+  text-align: left;
+  font-weight: var(--weight-regular);
+  padding: 0.3rem 0.75rem 0.3rem 0;
+  white-space: nowrap;
+  width: 1%;
+}
+.barlist td {
+  padding: 0.3rem 0;
+}
+.barlist td.num {
+  width: 5.5rem;
+  padding-left: 0.75rem;
+}
+.barlist__bar {
+  display: block;
+  height: 14px;
+  min-width: 2px;
+  background: var(--verdegris-light);
+  border-radius: 0 4px 4px 0;
+}
+.barlist--diverging .barlist__bar--negative {
+  background: var(--cobre);
+  border-radius: 4px 0 0 4px;
+}
+.evolution {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.5rem 0 1rem;
+}
+.evolution__area {
+  fill: var(--mark);
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+.evolution__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.evolution__tick {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.evolution__hit {
+  fill: transparent;
+}
+.evolution__hit:hover {
+  fill: var(--hueso);
+  fill-opacity: 0.08;
+}
+.table-scroll {
+  overflow-x: auto;
+}
