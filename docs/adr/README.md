@@ -23,3 +23,4 @@ Proceso definido en [ADR-0000](0000-registrar-decisiones-con-adr.md). Para una d
 | [ADR-0016](0016-persistencia-por-modulo-con-alembic.md) | Persistencia por módulo con SQLAlchemy Core, Alembic y repositorios | Aceptado | 2026-12-06 |
 | [ADR-0017](0017-auditoria-fail-closed-e-inmutable.md) | Auditoría *fail-closed* e inmutable en base de datos | Aceptado | 2026-12-06 |
 | [ADR-0018](0018-identidad-visual-dark-arkmapix.md) | Identidad visual «Dark» de ARKMAPIX en registro oscuro, con tokens CSS y fuentes autoalojadas | Aceptado | 2026-12-06 |
+| [ADR-0019](0019-proyecto-dbt-datos-sinteticos-y-calidad.md) | Proyecto dbt con bronze sintético reproducible, resolución de entidades portable y calidad persistida por dbt | Aceptado | 2026-12-06 |
