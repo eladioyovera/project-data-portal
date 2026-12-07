@@ -47,6 +47,9 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # textos en español con tildes
 [tool.ruff.lint.per-file-ignores]
 "**/test_*.py" = ["S101"]
 "tests/**" = ["S101"]
+# Los repositorios del almacén arman el nombre de tabla con WarehouseClient.table(), que valida
+# el identificador; todos los valores van como parámetros (ADR-0021).
+"app/modules/*/repository.py" = ["S608"]
 
 [tool.mypy]
 python_version = "3.11"

@@ -25,7 +25,7 @@ from app.modules.auditoria import InMemoryAuditRepository, get_audit_repository
 from app.modules.pipelines.deps import get_status_cache
 from app.modules.pipelines.repository import InMemoryStatusCacheRepository
 
-pytest_plugins = ["tests.db_fixtures"]
+pytest_plugins = ["tests.db_fixtures", "tests.quality_fixtures"]
 
 
 @pytest.fixture

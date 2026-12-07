@@ -16,6 +16,13 @@ from app.core.errors import AppError, ExternalPlatformError
 from app.integrations.warehouse.port import Row
 
 _READ_ONLY = re.compile(r"^\s*(select|with)\b", re.IGNORECASE)
+_IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _identifier(value: str) -> str:
+    if not _IDENTIFIER.match(value):
+        raise ValueError(f"Identificador no válido: {value!r}")
+    return value
 
 
 class MockWarehouseClient:
@@ -34,10 +41,19 @@ class MockWarehouseClient:
     def _run(self, statement: str, parameters: Mapping[str, Any] | None) -> list[Row]:
         if not _READ_ONLY.match(statement):
             raise AppError("El almacén solo admite consultas de lectura", code="READ_ONLY")
-        with self._connect() as con:
-            cursor = con.execute(statement, dict(parameters or {}))
-            columns = [d[0] for d in cursor.description or []]
-            return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
+        try:
+            with self._connect() as con:
+                cursor = con.execute(statement, dict(parameters or {}))
+                columns = [d[0] for d in cursor.description or []]
+                return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
+        except duckdb.Error as exc:
+            # Sin detalles de DuckDB en la respuesta: pueden incluir valores de la consulta.
+            raise ExternalPlatformError(
+                "El almacén no pudo responder. ¿Se ejecutó `dbt build --target local`?"
+            ) from exc
+
+    def table(self, schema: str, name: str) -> str:
+        return f"{_identifier(schema)}.{_identifier(name)}"
 
     async def query(self, statement: str, parameters: Mapping[str, Any] | None = None) -> list[Row]:
         return await asyncio.to_thread(self._run, statement, parameters)

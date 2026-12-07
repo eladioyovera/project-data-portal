@@ -17,6 +17,9 @@ class DatabricksWarehouseClient:
         )
         self._settings = settings
 
+    def table(self, schema: str, name: str) -> str:
+        return f"{self._settings.uc_catalog}.{schema}.{name}"
+
     async def query(self, statement: str, parameters: Mapping[str, Any] | None = None) -> list[Row]:
         raise pending("Databricks SQL", "fase 4")
 
