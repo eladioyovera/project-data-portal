@@ -27,6 +27,10 @@ class TableInfo(TableSummary):
         return any(c.sensitive for c in self.columns)
 
 
+class SearchHit(TableSummary):
+    matched_columns: list[str] = []  # columnas cuyo nombre o descripción coincide
+
+
 class SchemaNode(BaseModel):
     name: str
     tables: list[TableSummary]
@@ -60,8 +64,9 @@ class CatalogClient(Protocol):
         """Linaje completo aguas arriba y abajo. Lanza NotFoundError si no existe."""
         ...
 
-    async def search(self, text: str, limit: int = 20) -> list[TableSummary]:
-        """Busca por nombre o descripción de tabla o columna."""
+    async def search(self, text: str, limit: int = 20) -> list[SearchHit]:
+        """Busca por nombre o descripción de tabla o columna (sin distinguir tildes ni
+        mayúsculas)."""
         ...
 
     async def ping(self) -> bool: ...

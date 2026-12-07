@@ -1,236 +1,70 @@
-"""Mock de Unity Catalog alineado con el modelo de datos del doc 05."""
+"""Mock de Unity Catalog generado desde el proyecto dbt (ADR-0021).
 
+Lee `mock_catalog.json`, que exporta `dbt/scripts/exportar_catalogo.py` desde los artefactos
+de dbt: las mismas tablas, columnas, etiquetas `sensible` y linaje que el modelo de datos.
+"""
+
+import json
+import unicodedata
 from collections import deque
+from functools import cache
+from pathlib import Path
+from typing import Any
 
 from app.core.errors import NotFoundError
 from app.integrations.catalog.port import (
     CatalogNode,
-    ColumnInfo,
     LineageEdge,
     LineageGraph,
     SchemaNode,
+    SearchHit,
     TableInfo,
     TableSummary,
 )
 
-C = ColumnInfo
+SNAPSHOT = Path(__file__).with_name("mock_catalog.json")
+PLACEHOLDER = "{catalogo}"
+SCHEMA_ORDER = {"bronze": 0, "silver": 1, "gold": 2}
 
 
-def _t(
-    catalog: str, schema: str, name: str, description: str, owner: str, columns: list[ColumnInfo]
-) -> TableInfo:
-    return TableInfo(
-        full_name=f"{catalog}.{schema}.{name}",
-        name=name,
-        description=description,
-        owner=owner,
-        columns=columns,
-    )
+@cache
+def _snapshot() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    return data
 
 
-def build_tables(catalog: str) -> list[TableInfo]:
-    ing, dat = "equipo-ingesta", "equipo-datos"
-    tec = [
-        C(name="_ingest_id", data_type="string"),
-        C(name="_ingest_ts", data_type="timestamp"),
-        C(name="_source_system", data_type="string"),
-    ]
-    return [
-        _t(
-            catalog,
-            "bronze",
-            "sgp_usuarios",
-            "Usuarios y hogares extraídos del SGP",
-            ing,
-            [
-                C(
-                    name="dni",
-                    data_type="string",
-                    description="Documento de identidad",
-                    sensitive=True,
-                ),
-                C(name="nombres", data_type="string", sensitive=True),
-                C(name="fecha_nacimiento", data_type="date", sensitive=True),
-                C(name="ubigeo", data_type="string"),
-                *tec,
-            ],
-        ),
-        _t(
-            catalog,
-            "bronze",
-            "sgp_proyectos",
-            "Proyectos y núcleos ejecutores del SGP",
-            ing,
-            [
-                C(name="codigo_proyecto", data_type="string"),
-                C(name="nombre", data_type="string"),
-                C(name="monto", data_type="decimal(14,2)"),
-                *tec,
-            ],
-        ),
-        _t(
-            catalog,
-            "bronze",
-            "excel_linea_base",
-            "Instrumentos de línea base y salida (Excel)",
-            ing,
-            [
-                C(name="codigo_emprendimiento", data_type="string"),
-                C(name="variable", data_type="string"),
-                C(name="valor", data_type="double"),
-                C(name="momento", data_type="string", description="base | salida"),
-                *tec,
-            ],
-        ),
-        _t(
-            catalog,
-            "bronze",
-            "drive_emprendimientos",
-            "Seguimiento de emprendimientos (Drive)",
-            ing,
-            [
-                C(name="codigo_emprendimiento", data_type="string"),
-                C(name="nivel_avance", data_type="string"),
-                *tec,
-            ],
-        ),
-        _t(
-            catalog,
-            "silver",
-            "dim_persona",
-            "Usuarios y hogares depurados (seudonimizados)",
-            dat,
-            [
-                C(name="persona_sk", data_type="bigint"),
-                C(
-                    name="documento_hash",
-                    data_type="string",
-                    description="Hash del documento",
-                    sensitive=True,
-                ),
-                C(name="ubigeo", data_type="string"),
-                C(name="fecha_registro", data_type="date"),
-            ],
-        ),
-        _t(
-            catalog,
-            "silver",
-            "dim_proyecto",
-            "Proyectos productivos",
-            dat,
-            [
-                C(name="proyecto_sk", data_type="bigint"),
-                C(name="linea", data_type="string"),
-                C(name="tipo", data_type="string"),
-                C(name="monto", data_type="decimal(14,2)"),
-            ],
-        ),
-        _t(
-            catalog,
-            "silver",
-            "dim_emprendimiento",
-            "Emprendimientos",
-            dat,
-            [
-                C(name="emprendimiento_sk", data_type="bigint"),
-                C(name="linea", data_type="string"),
-                C(name="tipo", data_type="string"),
-                C(name="nivel_avance", data_type="string"),
-            ],
-        ),
-        _t(
-            catalog,
-            "silver",
-            "fact_linea_base",
-            "Variables medidas al inicio",
-            dat,
-            [
-                C(name="emprendimiento_sk", data_type="bigint"),
-                C(name="variable", data_type="string"),
-                C(name="valor", data_type="double"),
-            ],
-        ),
-        _t(
-            catalog,
-            "silver",
-            "fact_linea_salida",
-            "Variables medidas al cierre",
-            dat,
-            [
-                C(name="emprendimiento_sk", data_type="bigint"),
-                C(name="variable", data_type="string"),
-                C(name="valor", data_type="double"),
-            ],
-        ),
-        _t(
-            catalog,
-            "gold",
-            "mart_emprendimientos_clasificacion",
-            "Emprendimientos por línea, tipo, nivel de avance, región y periodo",
-            dat,
-            [
-                C(name="linea", data_type="string"),
-                C(name="tipo", data_type="string"),
-                C(name="nivel_avance", data_type="string"),
-                C(name="region", data_type="string"),
-                C(name="periodo", data_type="string"),
-                C(name="cantidad", data_type="bigint"),
-            ],
-        ),
-        _t(
-            catalog,
-            "gold",
-            "mart_resultados_portafolio",
-            "Línea base vs. salida por variable y portafolio",
-            dat,
-            [
-                C(name="portafolio", data_type="string"),
-                C(name="variable", data_type="string"),
-                C(name="valor_base", data_type="double"),
-                C(name="valor_salida", data_type="double"),
-            ],
-        ),
-    ]
-
-
-def build_edges(catalog: str) -> list[LineageEdge]:
-    pairs = [
-        ("bronze.sgp_usuarios", "silver.dim_persona"),
-        ("bronze.sgp_proyectos", "silver.dim_proyecto"),
-        ("bronze.drive_emprendimientos", "silver.dim_emprendimiento"),
-        ("silver.dim_proyecto", "silver.dim_emprendimiento"),
-        ("bronze.excel_linea_base", "silver.fact_linea_base"),
-        ("bronze.excel_linea_base", "silver.fact_linea_salida"),
-        ("silver.dim_emprendimiento", "gold.mart_emprendimientos_clasificacion"),
-        ("silver.dim_persona", "gold.mart_emprendimientos_clasificacion"),
-        ("silver.fact_linea_base", "gold.mart_resultados_portafolio"),
-        ("silver.fact_linea_salida", "gold.mart_resultados_portafolio"),
-        ("silver.dim_emprendimiento", "gold.mart_resultados_portafolio"),
-    ]
-    return [LineageEdge(source=f"{catalog}.{s}", target=f"{catalog}.{t}") for s, t in pairs]
+def _plain(text: str) -> str:
+    """Minúsculas sin tildes, para buscar «poblacion» y encontrar «población»."""
+    decomposed = unicodedata.normalize("NFKD", text.lower())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
 
 
 class MockCatalogClient:
     def __init__(self, catalog: str = "foncodes_dev") -> None:
         self._catalog = catalog
-        self._tables = {t.full_name: t for t in build_tables(catalog)}
-        self._edges = build_edges(catalog)
+        raw = json.dumps(_snapshot()).replace(PLACEHOLDER, catalog)
+        data = json.loads(raw)
+        self._tables = {t["full_name"]: TableInfo.model_validate(t) for t in data["tables"]}
+        self._edges = [LineageEdge.model_validate(e) for e in data["edges"]]
 
     def _table(self, full_name: str) -> TableInfo:
         try:
             return self._tables[full_name]
         except KeyError:
-            raise NotFoundError(f"Tabla '{full_name}' no existe en el catálogo") from None
+            raise NotFoundError(f"La tabla '{full_name}' no existe en el catálogo") from None
 
     async def get_tree(self) -> list[CatalogNode]:
         schemas: dict[str, list[TableSummary]] = {}
         for t in self._tables.values():
             schema = t.full_name.split(".")[1]
             schemas.setdefault(schema, []).append(TableSummary(**t.model_dump(exclude={"columns"})))
+        ordered = sorted(schemas.items(), key=lambda kv: SCHEMA_ORDER.get(kv[0], 9))
         return [
             CatalogNode(
                 name=self._catalog,
-                schemas=[SchemaNode(name=s, tables=ts) for s, ts in schemas.items()],
+                schemas=[
+                    SchemaNode(name=s, tables=sorted(ts, key=lambda t: t.name)) for s, ts in ordered
+                ],
             )
         ]
 
@@ -261,18 +95,23 @@ class MockCatalogClient:
             table=full_name, upstream=upstream, downstream=downstream, edges=up_edges + down_edges
         )
 
-    async def search(self, text: str, limit: int = 20) -> list[TableSummary]:
-        needle = text.strip().lower()
+    async def search(self, text: str, limit: int = 20) -> list[SearchHit]:
+        needle = _plain(text.strip())
         if not needle:
             return []
-        hits = [
-            TableSummary(**t.model_dump(exclude={"columns"}))
-            for t in self._tables.values()
-            if needle in t.name.lower()
-            or needle in t.description.lower()
-            or any(needle in c.name.lower() or needle in c.description.lower() for c in t.columns)
-        ]
-        return hits[:limit]
+        hits: list[tuple[int, SearchHit]] = []
+        for t in self._tables.values():
+            columns = [
+                c.name
+                for c in t.columns
+                if needle in _plain(c.name) or needle in _plain(c.description)
+            ]
+            in_name = needle in _plain(t.name)
+            if in_name or columns or needle in _plain(t.description):
+                hit = SearchHit(**t.model_dump(exclude={"columns"}), matched_columns=columns)
+                hits.append((0 if in_name else 1, hit))
+        hits.sort(key=lambda h: (h[0], h[1].full_name))
+        return [h for _, h in hits[:limit]]
 
     async def ping(self) -> bool:
         return True

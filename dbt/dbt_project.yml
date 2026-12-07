@@ -31,9 +31,11 @@ seeds:
     bronze:
       +schema: bronze
       +tags: [bronze, sintetico]
+      +meta: {propietario: equipo-ingesta}
     referencia:
       +schema: silver
       +tags: [referencia]
+      +meta: {propietario: equipo-datos}
       ref_indicador_definicion:
         +schema: gold
 

@@ -8,6 +8,7 @@ models:
     config: {meta: {sensible: true}}
     columns:
       - name: persona_sk
+        description: Clave de la persona única.
         data_tests: [unique, not_null]
       - name: documento_hash
         description: SHA-256 con sal del documento (RNF-03). Nulo si ninguna fuente lo trae.
@@ -37,16 +38,19 @@ models:
           config: {severity: warn}
 
   - name: dim_ubigeo
+    description: Distritos con su provincia y departamento (ubigeo).
     columns:
       - name: ubigeo
         data_tests: [unique, not_null]
 
   - name: dim_tiempo
+    description: Calendario diario 2022–2027 con año, mes, trimestre y marca de fin de mes.
     columns:
       - name: fecha
         data_tests: [unique, not_null]
 
   - name: dim_agente
+    description: Agentes de campo del SGP.
     columns:
       - name: agente_sk
         data_tests: [unique, not_null]
@@ -57,11 +61,13 @@ models:
                 values: [Promotor, Supervisor, Yachachiq]
 
   - name: dim_nucleo_ejecutor
+    description: Núcleos ejecutores, con ubigeo y fecha de constitución.
     columns:
       - name: nucleo_sk
         data_tests: [unique, not_null]
 
   - name: dim_portafolio
+    description: Portafolios anuales desde 2022, con el periodo de sus proyectos.
     columns:
       - name: portafolio_sk
         data_tests: [unique, not_null]
@@ -69,6 +75,7 @@ models:
         data_tests: [unique, not_null]
 
   - name: dim_proyecto
+    description: Proyectos productivos con núcleo ejecutor, portafolio, monto y estado.
     columns:
       - name: proyecto_sk
         data_tests: [unique, not_null]
@@ -104,6 +111,7 @@ models:
                 fecha_posterior: fecha_fin_programada
 
   - name: dim_emprendimiento
+    description: Emprendimientos con línea, tipo y nivel de avance actual, y su responsable.
     columns:
       - name: emprendimiento_sk
         data_tests: [unique, not_null]
@@ -122,6 +130,7 @@ models:
               arguments:
                 values: [Individual, Asociativo]
       - name: nivel_avance
+        description: Nivel de avance actual según el SGP (Inicial, En desarrollo, Consolidado).
         data_tests:
           - not_null
           - accepted_values:

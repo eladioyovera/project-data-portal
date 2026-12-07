@@ -6,18 +6,74 @@ sources:
   - name: bronze
     schema: bronze
     description: Datos crudos tal como llegan de SGP, Excel y Drive.
+    config:
+      meta: {propietario: equipo-ingesta}
     tables:
       - name: sgp_usuarios
         description: Usuarios y hogares registrados en el SGP. Contiene datos personales.
         config: {meta: {sensible: true}}
+        columns:
+          - name: numero_documento
+            description: Documento de identidad tal como se registró.
+            config: {meta: {sensible: true}}
+          - name: nombres
+            config: {meta: {sensible: true}}
+          - name: apellido_paterno
+            config: {meta: {sensible: true}}
+          - name: apellido_materno
+            config: {meta: {sensible: true}}
+          - name: fecha_nacimiento
+            config: {meta: {sensible: true}}
       - name: sgp_agentes
+        description: Agentes de campo (promotores, supervisores, yachachiq) del SGP.
       - name: sgp_nucleos_ejecutores
+        description: Núcleos ejecutores registrados en el SGP.
       - name: sgp_proyectos
+        description: Proyectos productivos por núcleo ejecutor y portafolio (SGP).
       - name: sgp_emprendimientos
+        description: Emprendimientos por proyecto, con línea, tipo y nivel de avance (SGP).
       - name: sgp_desembolsos
+        description: Transferencias a los núcleos ejecutores y sus rendiciones (SGP).
       - name: excel_padron_participantes
         description: Padrón de participantes por emprendimiento (Excel). Contiene datos personales.
         config: {meta: {sensible: true}}
+        columns:
+          - name: dni
+            description: Documento de identidad tal como figura en el Excel.
+            config: {meta: {sensible: true}}
+          - name: nombre_completo
+            config: {meta: {sensible: true}}
+          - name: fecha_nac
+            config: {meta: {sensible: true}}
       - name: excel_linea_base
+        description: Instrumento de línea base por emprendimiento y variable (Excel, una hoja por portafolio).
       - name: excel_linea_salida
+        description: Instrumento de línea de salida por emprendimiento y variable (Excel).
       - name: drive_seguimiento_emprendimientos
+        description: Fichas de visita de seguimiento con el nivel de avance (Drive).
+
+  - name: silver_calidad
+    schema: silver
+    description: Tablas de calidad que escriben los hooks del proyecto (no son modelos).
+    config:
+      meta: {propietario: equipo-datos}
+    tables:
+      - name: quality_test_results
+        description: >
+          RF-09: resultado de cada prueba de dbt por ejecución, acumulado entre ejecuciones
+          (macro guardar_resultados_tests, ADR-0019).
+        columns:
+          - name: invocation_id
+            description: Identificador de la ejecución de dbt.
+          - name: ejecutado_en
+            description: Inicio de la ejecución.
+          - name: prueba
+            description: Nombre de la prueba.
+          - name: modelo
+            description: Modelo o seed al que pertenece la prueba.
+          - name: estado
+            description: pass, warn, fail, error o skipped.
+          - name: severidad
+            description: error (integridad) o warn (calidad blanda).
+          - name: fallas
+            description: Filas que no cumplen la prueba.

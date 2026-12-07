@@ -2,7 +2,7 @@
 
 from app.core.config import Settings
 from app.integrations._real_pending import pending, require_settings
-from app.integrations.catalog.port import CatalogNode, LineageGraph, TableInfo, TableSummary
+from app.integrations.catalog.port import CatalogNode, LineageGraph, SearchHit, TableInfo
 
 
 class UnityCatalogClient:
@@ -23,7 +23,7 @@ class UnityCatalogClient:
     async def get_lineage(self, full_name: str) -> LineageGraph:
         raise pending("Unity Catalog", "fase 4")
 
-    async def search(self, text: str, limit: int = 20) -> list[TableSummary]:
+    async def search(self, text: str, limit: int = 20) -> list[SearchHit]:
         raise pending("Unity Catalog", "fase 4")
 
     async def ping(self) -> bool:
